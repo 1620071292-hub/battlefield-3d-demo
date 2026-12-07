@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>轻量三维战场 · 三方案合集</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0c1624;color:#dbeaff;font-family:'Microsoft YaHei',sans-serif}#schemes{position:fixed;inset:0}.scheme-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c1624}.scheme-frame[hidden]{display:none}#loading{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center}#loading[hidden]{display:none}#loading span{font-size:12px;color:#88a9c6}
+</style></head><body><div id="loading" role="status">正在准备轻量三维战场<span>方案 1 · 环形倒计时</span></div><main id="schemes" aria-label="战场三方案演示"></main><script>let meshPromise;window.BattleResources={mesh:()=>meshPromise??=(async()=>{const response=await fetch('assets/scene.bin.gz');if(!response.ok)throw Error('场景资源下载失败，请重试。');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})()};</script><script>(function(root){
+  'use strict';
+  const frames=new Map();let active=0,requested=1;
+  const loading=document.getElementById('loading');
+  function commit(number){
+    const next=frames.get(number);
+    if(!next?.ready)return;
+    for(const [id,entry] of frames){
+      entry.frame.hidden=id!==number;
+      entry.frame.setAttribute('aria-hidden',String(id!==number));
+      entry.frame.contentWindow.BattleDemo?.suspend(id!==number);
+    }
+    active=number;
+    loading.hidden=true;
+    document.title='轻量三维战场 · 方案 '+number;
+  }
+  function switchScheme(number){
+    number=Number(number);
+    if(!Number.isInteger(number)||number<1||number>3)return false;
+    requested=number;
+    if(frames.has(number)){
+      if(frames.get(number).ready)commit(number);
+      return true;
+    }
+    const frame=document.createElement('iframe');
+    frame.title='方案 '+number+' · '+['环形倒计时','横排四队','实时排名'][number-1];
+    frame.className='scheme-frame';frame.hidden=true;frame.setAttribute('aria-hidden','true');
+    const entry={frame,ready:false};frames.set(number,entry);
+    frame.addEventListener('load',()=>{
+      if(!frame.contentWindow.BattleDemo)return;
+      entry.ready=true;frame.contentWindow.BattleDemo.suspend(true);
+      if(requested===number)commit(number);
+    });
+    frame.src='scheme-'+number+'.html';
+    document.getElementById('schemes').append(frame);
+    return true;
+  }
+  root.BattleComparison={switchScheme,activeScheme:()=>active};
+  switchScheme(1);
+})(window);
+</script></body></html>

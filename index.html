@@ -1,43 +1,36 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>轻量三维战场 · 三方案合集</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0c1624;color:#dbeaff;font-family:'Microsoft YaHei',sans-serif}#schemes{position:fixed;inset:0}.scheme-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c1624}.scheme-frame[hidden]{display:none}#loading{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center}#loading[hidden]{display:none}#loading span{font-size:12px;color:#88a9c6}
-</style></head><body><div id="loading" role="status">正在准备轻量三维战场<span>方案 1 · 环形倒计时</span></div><main id="schemes" aria-label="战场三方案演示"></main><script>let meshPromise;window.BattleResources={mesh:()=>meshPromise??=(async()=>{const response=await fetch('assets/scene.bin.gz');if(!response.ok)throw Error('场景资源下载失败，请重试。');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})()};</script><script>(function(root){
-  'use strict';
-  const frames=new Map();let active=0,requested=1;
-  const loading=document.getElementById('loading');
-  function commit(number){
-    const next=frames.get(number);
-    if(!next?.ready)return;
-    for(const [id,entry] of frames){
-      entry.frame.hidden=id!==number;
-      entry.frame.setAttribute('aria-hidden',String(id!==number));
-      entry.frame.contentWindow.BattleDemo?.suspend(id!==number);
-    }
-    active=number;
-    loading.hidden=true;
-    document.title='轻量三维战场 · 方案 '+number;
-  }
-  function switchScheme(number){
-    number=Number(number);
-    if(!Number.isInteger(number)||number<1||number>3)return false;
-    requested=number;
-    if(frames.has(number)){
-      if(frames.get(number).ready)commit(number);
-      return true;
-    }
-    const frame=document.createElement('iframe');
-    frame.title='方案 '+number+' · '+['环形倒计时','横排四队','实时排名'][number-1];
-    frame.className='scheme-frame';frame.hidden=true;frame.setAttribute('aria-hidden','true');
-    const entry={frame,ready:false};frames.set(number,entry);
-    frame.addEventListener('load',()=>{
-      if(!frame.contentWindow.BattleDemo)return;
-      entry.ready=true;frame.contentWindow.BattleDemo.suspend(true);
-      if(requested===number)commit(number);
-    });
-    frame.src='scheme-'+number+'.html';
-    document.getElementById('schemes').append(frame);
-    return true;
-  }
-  root.BattleComparison={switchScheme,activeScheme:()=>active};
-  switchScheme(1);
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>三维战场交互演示平台</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#0c1624;color:#dbeaff;font-family:'Microsoft YaHei',sans-serif}
+.platform-nav{position:fixed;left:20px;top:28px;bottom:24px;width:150px;display:flex;flex-direction:column;gap:10px;padding-top:8px;z-index:2}
+.platform-name{font-size:12px;letter-spacing:2px;color:#6483a1;margin:0 12px 16px}.platform-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:17px 17px;background:#111f30;border:1px solid #2c4158;border-radius:11px;color:#a7bed2;font:15px 'Microsoft YaHei',sans-serif;cursor:pointer;transition:background .18s,border-color .18s}.platform-tab span{font-size:10px;color:#6f8ca7}.platform-tab:hover{background:#1b2f44;border-color:#597593}.platform-tab[aria-selected=true]{background:#1c3950;border-color:#70c2df;color:#e0f4ff;box-shadow:inset 3px 0 #80d4e9}.platform-tab[aria-selected=true] span{color:#8ec4d1}.platform-tab:focus-visible{outline:3px solid #aff5d9;outline-offset:3px}
+.platform-nav-foot{margin-top:auto;padding:12px;font-size:10px;color:#536f89;line-height:1.9}#schemes{position:fixed;inset:0 0 0 186px}.scheme-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c1624}.scheme-frame[hidden]{display:none}#loading{position:fixed;inset:0 0 0 186px;display:grid;place-content:center;gap:12px;text-align:center}#loading[hidden]{display:none}#loading span{font-size:12px;color:#88a9c6}
+@media(max-width:1100px){.platform-nav{left:12px;width:118px}.platform-name{font-size:10px;letter-spacing:1px}.platform-tab{padding:15px 12px;font-size:14px}.platform-nav-foot{padding-left:5px}#schemes,#loading{left:142px}}
+@media(max-width:700px){.platform-nav{left:0;top:0;right:0;bottom:auto;width:auto;height:68px;padding:9px 12px;flex-direction:row;gap:9px;background:#0c1624;border-bottom:1px solid #253a50}.platform-name,.platform-nav-foot{display:none}.platform-tab{height:48px;flex:1;padding:8px 14px;flex-direction:row;align-items:center;justify-content:center;gap:9px;border-radius:8px}.platform-tab span{font-size:9px}#schemes,#loading{left:0;top:68px}}
+</style></head><body>
+<nav class="platform-nav" aria-label="演示页面"><div class="platform-name">战场演示平台</div><div role="tablist" aria-label="页面切换" style="display:contents"><button id="mainTab" class="platform-tab" role="tab" data-page="main" aria-selected="true">主界面<span>三套方案</span></button><button id="buildingTab" class="platform-tab" role="tab" data-page="building" aria-selected="false" tabindex="-1" aria-controls="buildingView">点击建筑<span>滑动交互</span></button></div><div class="platform-nav-foot">点击页签切换<br>各页面独立保留进度</div></nav>
+<div id="loading" role="status">正在准备轻量三维战场<span>主界面 · 点击建筑</span></div><main id="schemes" aria-label="战场交互演示页面"></main><script>let meshPromise;window.BattleResources={mesh:()=>meshPromise??=(async()=>{const response=await fetch('assets/scene.bin.gz');if(!response.ok)throw Error('场景资源下载失败，请重试。');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})()};</script><script>(function(root){
+ 'use strict';
+ const frames=new Map(),tabs=[...document.querySelectorAll('[data-page]')],loading=document.getElementById('loading');let active=0,requested=1,lastMain=1;
+ function commit(id){const entry=frames.get(id);if(!entry?.ready)return;
+  for(const [key,item] of frames){item.frame.hidden=key!==id;item.frame.setAttribute('aria-hidden',String(key!==id));item.frame.contentWindow.BattleDemo?.suspend(key!==id);}
+  active=id;loading.hidden=true;const page=id==='building'?'building':'main';
+  tabs.forEach(tab=>{const chosen=tab.dataset.page===page;tab.setAttribute('aria-selected',String(chosen));tab.tabIndex=chosen?0:-1;});
+  document.getElementById('mainTab').setAttribute('aria-controls','schemeView'+lastMain);
+  document.title=page==='building'?'三维战场 · 点击建筑':'三维战场 · 方案 '+id;
+ }
+ function loadView(id){requested=id;if(frames.has(id)){if(frames.get(id).ready)commit(id);return true;}
+  const frame=document.createElement('iframe');frame.className='scheme-frame';frame.id=id==='building'?'buildingView':'schemeView'+id;frame.title=id==='building'?'点击建筑 · 三维滑动交互':'三维战场方案 '+id;
+  frame.setAttribute('role','tabpanel');frame.setAttribute('aria-labelledby',id==='building'?'buildingTab':'mainTab');frame.hidden=true;frame.setAttribute('aria-hidden','true');
+  const entry={frame,ready:false};frames.set(id,entry);
+  frame.addEventListener('load',()=>{if(!frame.contentWindow.BattleDemo)return;entry.ready=true;frame.contentWindow.BattleDemo.suspend(true);if(requested===id)commit(id);});
+  if(root.SCHEME_DOCUMENTS)frame.srcdoc=id==='building'?root.BUILDING_DOCUMENT:root.SCHEME_DOCUMENTS[id-1];
+  else frame.src=(id==='building'?'building.html':'scheme-'+id+'.html')+'?v=acc68fa81957';
+  document.getElementById('schemes').append(frame);return true;
+ }
+ function route(id){const hash=id==='building'?'#building':'#scheme-'+id;if(location.hash!==hash)history.pushState(null,'',hash);return loadView(id);}
+ function switchScheme(id){id=Number(id);if(!Number.isInteger(id)||id<1||id>3)return false;lastMain=id;return route(id);}
+ function switchPage(page){if(!['main','building'].includes(page))return false;return route(page==='building'?'building':lastMain);}
+ function readRoute(){const match=location.hash.match(/^#scheme-([123])$/);if(match)lastMain=Number(match[1]);loadView(location.hash==='#building'?'building':lastMain);}
+ tabs.forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page));tab.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs.find(t=>t!==tab);next.focus();switchPage(next.dataset.page);}});});
+ addEventListener('popstate',readRoute);addEventListener('hashchange',readRoute);
+ root.BattleComparison={switchScheme,switchPage,activeScheme:()=>active==='building'?lastMain:active,activePage:()=>active==='building'?'building':'main'};readRoute();
 })(window);
 </script></body></html>

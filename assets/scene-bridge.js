@@ -8,6 +8,6 @@
  $('scenePan').onclick=()=>mode(false);$('sceneRotate').onclick=()=>mode(true);$('sceneMinus').onclick=()=>scene?.zoom(-1);$('scenePlus').onclick=()=>scene?.zoom(1);document.querySelectorAll('[data-scene-preset]').forEach(b=>b.onclick=()=>scene?.preset(Number(b.dataset.scenePreset)));
  const observer=new ResizeObserver(()=>scene?.resize());observer.observe($('stageWrap'));addEventListener('resize',()=>scene?.resize());document.addEventListener('visibilitychange',()=>scene?.suspend(suspended||document.hidden));
  setInterval(()=>{if(ready&&!suspended){const percent=Math.round(145/scene.state().cameraDistance*100)+'%';if($('sceneZoom').textContent!==percent)$('sceneZoom').textContent=percent;}},250);
- window.BattleScene={state:()=>scene?.state()||null,mode,preset:p=>scene?.preset(p),zoom:s=>scene?.zoom(s),suspend,isSuspended:()=>suspended};
+ window.BattleScene={state:()=>scene?.state()||null,mode,preset:p=>scene?.preset(p),zoom:s=>scene?.zoom(s),project:p=>scene?.project(p),stop:()=>scene?.stop(),composeBuilding:(x,y)=>scene?.composeBuilding(x,y),suspend,isSuspended:()=>suspended};
  const previous=BattleDemo.suspend;BattleDemo.suspend=value=>{previous(value);suspend(value);};
 })();

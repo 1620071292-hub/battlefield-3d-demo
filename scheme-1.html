@@ -115,6 +115,27 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 .scene-modes button[aria-pressed=true]{background:#255b62;border-color:#7ad8c6;color:#bdffef}.scene-zoom{display:flex;gap:12px;align-items:center;margin:11px 0}.scene-zoom button{width:43px;height:34px;padding:0!important;font-size:18px!important}.scene-zoom output{flex:1;text-align:center;color:#d5eee8;font-size:18px;font-variant-numeric:tabular-nums}
 .scene-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.scene-presets button{padding:8px 3px!important}.scene-help{font-size:10px;line-height:1.8;color:#9cbdc7;margin:12px 0 0}
 @media(max-width:730px){.stage-wrap{position:relative;top:0}.side .scene-panel{display:block}.scene-modes button{min-height:44px}.scene-presets button{min-height:42px}.scene-help{font-size:11px}}
+/* Gold orbit from the supplied reference, redrawn along the square button edge. */
+.relocate{overflow:visible}
+.relocate-fx{position:absolute;inset:-11px;width:92px;height:92px;pointer-events:none;user-select:none;animation:relocate-glow-cycle 4.1s ease-in-out infinite}
+.relocate-fx *{pointer-events:none}
+.relocate-fx-border{position:absolute;inset:0;width:92px;height:92px;overflow:visible;fill:none}
+.relocate-fx-halo{stroke:#ff8a16;stroke-width:9;opacity:.72;filter:blur(4px)}
+.relocate-fx-outer{stroke:#ffb32f;stroke-width:1.2;opacity:.62}
+.relocate-fx-gold{stroke:#ffbe24;stroke-width:4.5;filter:drop-shadow(0 0 3px #ff8c00)}
+.relocate-fx-core{stroke:#fff4ac;stroke-width:1.65}
+.relocate-fx-trail{stroke:#fffde0;stroke-width:2.8;stroke-dasharray:12 13 8 17;stroke-linecap:round;animation:relocate-edge-travel 2.32s linear infinite}
+.relocate-fx-runner{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff9c4;box-shadow:0 0 3px 1px #ffe884,0 0 7px 2px #ffa126;offset-path:path('M 17 10 H 75 Q 82 10 82 17 V 75 Q 82 82 75 82 H 17 Q 10 82 10 75 V 17 Q 10 10 17 10 Z');offset-anchor:center;animation:relocate-square-orbit 2.32s linear infinite;animation-delay:var(--phase)}
+.relocate-fx-runner:nth-of-type(2){width:3px;height:3px}.relocate-fx-runner:nth-of-type(4){width:4px;height:4px}
+.relocate-fx-spark{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff4b0;box-shadow:0 0 4px #ffd85a;animation:relocate-spark 1.6s ease-out infinite;animation-delay:var(--phase)}
+.relocate>img{animation:relocate-icon-glow 4.1s ease-in-out infinite}
+html[data-relocate-paused=true] .relocate-fx,html[data-relocate-paused=true] .relocate-fx *,html[data-relocate-paused=true] .relocate>img{animation-play-state:paused!important}
+@keyframes relocate-square-orbit{to{offset-distance:100%}}
+@keyframes relocate-edge-travel{to{stroke-dashoffset:-100}}
+@keyframes relocate-glow-cycle{0%,15%,100%{opacity:0}27%,45%,72%{opacity:1}58%,86%{opacity:.8}94%{opacity:.6}}
+@keyframes relocate-icon-glow{0%,15%,100%{filter:none}30%,80%{filter:drop-shadow(0 0 2px #ffb331) drop-shadow(0 0 5px #fba32988)}}
+@keyframes relocate-spark{0%{opacity:0;transform:translateY(2px) scale(.4)}25%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-9px) scale(.25)}}
+@media(prefers-reduced-motion:reduce){.relocate-fx,.relocate-fx *,.relocate>img{animation:none!important}.relocate-fx{opacity:.8}.relocate-fx-runner,.relocate-fx-spark,.relocate-fx-trail{display:none}}
 </style>
 </head>
 <body>
@@ -134,7 +155,18 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   </button>
   <button class="icon-button defense" data-action="defense" aria-label="City Defense"><img data-img="Button_Defense" alt="City Defense"><span class="icon-tip">City Defense</span></button>
   <button class="icon-button heal" id="healButton" data-action="heal" aria-label="Heal Troops"><img data-img="Button_Heal" alt="Heal Troops"><span class="icon-tip">Heal Troops</span></button>
-  <button class="icon-button relocate" data-action="relocate" aria-label="Relocate"><img data-img="Button_Relocate" alt="Relocate"><span class="icon-tip">Relocate</span></button>
+  <button class="icon-button relocate" data-action="relocate" aria-label="Relocate"><img data-img="Button_Relocate" alt="Relocate"><span class="icon-tip">Relocate</span><span class="relocate-fx" aria-hidden="true">
+ <svg class="relocate-fx-border" viewBox="0 0 92 92" focusable="false">
+  <rect class="relocate-fx-halo" x="10" y="10" width="72" height="72" rx="7"/>
+  <rect class="relocate-fx-outer" x="7" y="7" width="78" height="78" rx="9"/>
+  <rect class="relocate-fx-gold" x="10" y="10" width="72" height="72" rx="7"/>
+  <rect class="relocate-fx-core" x="10" y="10" width="72" height="72" rx="7"/>
+  <rect class="relocate-fx-trail" x="10" y="10" width="72" height="72" rx="7" pathLength="100"/>
+ </svg>
+ <i class="relocate-fx-runner" style="--phase:0s"></i><i class="relocate-fx-runner" style="--phase:-.58s"></i><i class="relocate-fx-runner" style="--phase:-1.16s"></i><i class="relocate-fx-runner" style="--phase:-1.74s"></i>
+ <i class="relocate-fx-spark" style="--x:21px;--y:6px;--phase:-.25s"></i><i class="relocate-fx-spark" style="--x:87px;--y:33px;--phase:-.9s"></i><i class="relocate-fx-spark" style="--x:62px;--y:86px;--phase:-1.35s"></i><i class="relocate-fx-spark" style="--x:3px;--y:63px;--phase:-.55s"></i>
+</span>
+</button>
   <button class="icon-button mail" data-action="mail" aria-label="View mail"><img data-img="Button_Mail" alt="Mail"><i class="unread-dot" id="unreadDot"></i><span class="icon-tip">Battle Mail</span></button>
   <button class="base" data-action="base" aria-label="Return to Base">BASE</button>
   <button class="chat" data-action="chat" aria-label="Open chat"><span class="chat-tabs"><i></i><i></i></span><div class="chat-lines" id="chatLines"></div></button>
@@ -395,4 +427,13 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   window.BattleDemo={suspend:value=>{hostSuspended=Boolean(value);previous=performance.now();if(!hostSuspended){fit();render();}},snapshot:()=>engine.snapshot(),setLiveData:data=>{engine.setLive(data);flush();render();},reset:()=>{actions.reset();render();}};
 })();
 </script>
-<script src="assets/scene-native.js?v=9ecbcdffedef"></script><script src="assets/scene-bridge.js?v=eecdf8939961"></script></body></html>
+<script src="assets/scene-native.js?v=9ecbcdffedef"></script><script src="assets/scene-bridge.js?v=eecdf8939961"></script><script>(function(){
+ 'use strict';
+ let suspended=true;
+ function update(){document.documentElement.dataset.relocatePaused=String(suspended||document.hidden);}
+ const previous=BattleDemo.suspend;
+ BattleDemo.suspend=function(value){previous(value);suspended=Boolean(value);update();};
+ document.addEventListener('visibilitychange',update);
+ update();
+})();
+</script></body></html>

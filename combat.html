@@ -390,7 +390,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
  <details><summary>展开全部组件时间轴</summary><p class="editor-hint">点击行选中组件；点击条带可定位时间。</p><div id="entryTracks" class="editor-tracks"></div></details>
  <div class="editor-actions"><button id="entryResetOne">还原当前组件</button><button id="entryResetAll">还原全部参数</button><button id="entrySave" class="accent">保存参数</button><button id="entryExport">导出参数</button><button id="entryImport">导入参数</button><button id="entryUndo">撤销上次修改</button></div>
  <input id="entryImportFile" type="file" accept=".json,application/json" hidden>
- <p id="entrySaveState" class="editor-status" role="status">当前为默认参数。保存后，下次在本浏览器打开时自动沿用。</p>
+ <p id="entrySaveState" class="editor-status" role="status">当前为动效交互部门已确认的入场参数：60 帧/秒，共 1.34 秒。修改后可保存到本浏览器。</p>
  <div class="editor-group control-row"><button id="designIntroReplay">重播入场并开局</button><button id="designIntroSkip">进入回合</button></div>
  <p class="design-note">预览结束会停在末帧，方便继续调节；点击“重播入场并开局”可看入场与正式回合的衔接。</p>
 </div>
@@ -750,6 +750,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
  const labels={timer:'倒计时圆环',blue:'蓝队 · 左上',yellow:'黄队 · 右上',green:'绿队 · 左下',red:'红队 · 右下',march:'行军队列',troops:'我的兵力',minimap:'小地图',chat:'聊天面板',base:'返回基地',defense:'配置城防',heal:'治疗伤兵',relocate:'迁城',mail:'邮件'};
  const defaults={version:1,fps:FPS,tracks:{timer:{start:0,duration:25.2,easing:'back',strength:1.1,curve:[.22,1,.36,1]}}};
  for(const [key,[start,duration]] of Object.entries(tracks))defaults.tracks[key]={start:+(start*FPS).toFixed(3),duration:+(duration*FPS).toFixed(3),easing:['march','troops','minimap'].includes(key)?'out':'back',strength:['blue','green','yellow','red'].includes(key)?.9:1.55,curve:[.22,1,.36,1]};
+ Object.assign(defaults,{"version":1,"fps":60,"tracks":{"timer":{"start":0,"duration":25.2,"easing":"back","strength":1.1,"curve":[0.22,1,0.36,1]},"blue":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"yellow":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"green":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"red":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"march":{"start":48,"duration":19.2,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"troops":{"start":50.4,"duration":15.6,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"minimap":{"start":54.6,"duration":18,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"chat":{"start":58.8,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"base":{"start":60.6,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"defense":{"start":54.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"heal":{"start":57.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"relocate":{"start":60.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"mail":{"start":61.2,"duration":16.8,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]}}});
  const clone=value=>JSON.parse(JSON.stringify(value));
  function validateConfig(value){
   if(!value||value.version!==1||value.fps!==FPS||!value.tracks)throw new Error('参数格式不正确，请使用本面板导出的文件。');

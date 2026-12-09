@@ -269,6 +269,12 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 .scheme1-popup-like[aria-pressed=true] img{opacity:1;transform:scale(1.18)}
 @media(prefers-reduced-motion:reduce){.scheme1-popup-like img{transition:none}}
 
+.relocate{overflow:visible;pointer-events:none}
+.relocate .relocate-effect{position:absolute;left:-39px;top:-36px;width:144px;height:144px;max-width:none;pointer-events:none;z-index:2}
+.relocate[data-effect-active=true] .icon-tip{opacity:0}
+.side .relocate-note{font-size:11px;line-height:1.8;color:#bbaa91;margin:10px 0 0}
+.side #relocateState{color:#ffd795}
+
 </style>
 </head>
 <body>
@@ -284,7 +290,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   </button>
   <button class="icon-button defense" data-action="defense" aria-label="City Defense"><img data-img="Button_Defense" alt="City Defense"><span class="icon-tip">City Defense</span></button>
   <button class="icon-button heal" id="healButton" data-action="heal" aria-label="Heal Troops"><img data-img="Button_Heal" alt="Heal Troops"><span class="icon-tip">Heal Troops</span></button>
-  <button class="icon-button relocate" data-action="relocate" aria-label="Relocate"><img data-img="Button_Relocate" alt="Relocate"><span class="icon-tip">Relocate</span></button>
+  <div class="icon-button relocate"><img data-img="Button_Relocate" alt="Relocate"><canvas id="relocateEffect" class="relocate-effect" width="144" height="144" aria-hidden="true" hidden></canvas></div>
   <button class="icon-button mail" data-action="mail" aria-label="View mail"><img data-img="Button_Mail" alt="Mail"><i class="unread-dot" id="unreadDot"></i><span class="icon-tip">Battle Mail</span></button>
   <button class="base" data-action="base" aria-label="Return to Base"><img data-img="Button_Base" alt="Return to Base"></button>
   <button class="chat" data-action="chat" aria-label="Open chat"><span class="chat-tabs"><i></i><i></i></span><div class="chat-lines" id="chatLines"></div></button>
@@ -361,6 +367,8 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
  <div class="control-row"><button id="combatOpen" class="accent">点击建筑</button><button id="combatPause">暂停演示</button></div>
  <button id="combatRestart" class="fullscreen">重新开始完整流程</button><button id="combatKillOnce" class="fullscreen">单独播放一次击杀</button>
 </div>
+<div class="control-panel combat-relocate-panel"><div class="panel-label">迁城按钮特效</div><div class="control-row"><button id="relocatePlay" class="accent" disabled>播放迁城特效</button><button id="relocateStop" disabled>结束特效</button></div><p id="relocateState" class="relocate-note" role="status">正在准备迁城特效</p><p class="relocate-note">点击播放后，金色边框持续高亮，亮点沿边框环绕，粒子不断向外扩散。末段持续播放，点击“结束特效”才消失。</p></div>
+
 <div class="control-panel combat-help"><div class="panel-label">操作方式</div><p>按住建筑直接滑动，或点开建筑后再从绿色圆环滑动。滑到下方旗子按钮，松手打开编队。</p><p>左右滑动三张卡片，松手后居中吸附。两侧卡片缩小至八成并压暗，也可点击下方序号切换。</p><p>点击出征：八秒进度、三次击杀；胜利字在半秒内上飘消失后，进入已占领，数字增长，蓝旗落下发光晃动。</p><p>键盘：方向键切换编队，回车出征，退出键返回建筑。</p><button data-action="zoom" class="fullscreen">放大 / 适应画面</button></div>
 <div class="combat-legacy" hidden><div class="eyebrow">战场交互动效 · 点击建筑</div><h1>建筑交互演示</h1><p>点击场景中的蓝色建筑，展开信息板与功能按钮。拖动时，绿色液体跟随手指，滑到按钮边缘后包裹高亮。</p>
 <div class="control-panel occupy-panel">
@@ -740,7 +748,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   }
   const actions={
     recallFirst:()=>{if(engine.queues.length){engine.recall(engine.queues[0].id);flush();}else toast('No active march to recall.');},
-    defense,heal,relocate:()=>map(true),map:()=>map(false),mail,chat,queues,
+    defense,heal,map:()=>map(false),mail,chat,queues,
     addQueue:()=>{engine.addQueue();flush();},scout:()=>{map(false);$('modalTitle').textContent='Scout Target';},close:closeModal,
     base:()=>{closeModal();locate(340,1015,'My Base');$('background').classList.add('focus-base');setTimeout(()=>$('background').classList.remove('focus-base'),1500);toast('Returned to base view');},
     finish:()=>{engine.finish();flush();},
@@ -1221,6 +1229,7 @@ try {
  }
  function reset(){release();flow.reset();carousel.select(1);paused=false;lastPoints=-1;window.BuildingInteraction.reset();syncMenu();render();}
  function render(){
+  window.RelocateEffect?.sync();
   const s=flow.snapshot(),capture=window.BuildingCapture.snapshot(),choosing=s.stage==='formation',occupied=s.stage==='occupied';
   stage.dataset.combatStage=s.stage;stage.dataset.combatPaused=String(suspended||paused);
   dialog.hidden=!choosing;$('combatFlag').hidden=$('combatOccupied').hidden=!occupied;
@@ -1279,11 +1288,114 @@ try {
   command:id=>{if(id==='rally')openFormation();},reset,
   suspend:value=>{suspended=Boolean(value);if(suspended)release();syncMenu();render();},
   isPaused:()=>paused,isChoosing:()=>flow.stage==='formation',
-  step:(seconds,gamePaused)=>{flow.step(seconds,window.BuildingCapture.snapshot(),gamePaused||paused||suspended);if(lastStage!==flow.stage)syncMenu();render();},
+  step:(seconds,gamePaused)=>{const frozen=gamePaused||paused||suspended;flow.step(seconds,window.BuildingCapture.snapshot(),frozen);window.RelocateEffect?.step(seconds,frozen);if(lastStage!==flow.stage)syncMenu();render();},
   snapshot:()=>({...flow.snapshot(),carousel:carousel.snapshot(),paused,suspended,ready}),
   selectFormation:choose,march,back
  };
  syncMenu();renderCards();render();
 })();
 </script>
+<script>window.RELOCATE_ASSETS={"meta":{"frames":4,"width":144,"height":144,"columns":5,"persistentFrame":4,"offsetX":-39,"offsetY":-36,"buttonWidth":69,"buttonHeight":69,"duration":1.05,"keyframes":[[0,0],[0.07,1],[0.22,2],[0.46,3]],"sourceCrop":[76,100,220,244],"sourceButtonOrigin":[115,136],"extraction":"Minimum-alpha source-over difference against the unlit first frame; outside pixels are transparent.","reconstructionMaxError":[0,0,0,0],"sources":[{"name":"\u8fc1\u57ce01.png","sha256":"c735d1ff19eb43f29e5a9923db8c4e2276bf4e44753d304286f766ea7ca42617"},{"name":"\u8fc1\u57ce02.png","sha256":"6b254d6aa5bd9fce78c3a6fa286f6c1fd17d5bf088409a11b6abcd73722d1557"},{"name":"\u8fc1\u57ce03.png","sha256":"2ce9a9e682739fb32e59cd51692a9aae8ed364f460741023ec93b1807ba1d9ae"},{"name":"\u8fc1\u57ce04.png","sha256":"f92aeb12f37f063ed7f7bc6e061b7943c2be798a9b4ac937dfb48fa3e51c18ab"}]},"atlas":"assets/6cb8671149a3fc85.webp"};</script><script>(function(root){
+ 'use strict';
+ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+ // Clockwise perimeter of the 69px rounded button, in atlas-cell coordinates.
+ function borderPoint(progress){
+  const radius=18,straight=33,arc=Math.PI*radius/2,side=straight+arc;
+  const distance=((progress%1+1)%1)*side*4,index=Math.floor(distance/side),part=distance-index*side;
+  let x,y,nx,ny;
+  if(part<straight){x=-16.5+part;y=-34.5;nx=0;ny=-1;}
+  else{const angle=-Math.PI/2+(part-straight)/radius;nx=Math.cos(angle);ny=Math.sin(angle);x=16.5+radius*nx;y=-16.5+radius*ny;}
+  for(let i=0;i<index;i++){[x,y]=[-y,x];[nx,ny]=[-ny,nx];}
+  return {x:73.5+x,y:70.5+y,nx,ny};
+ }
+ function particlesAt(time){
+  return Array.from({length:14},(_,i)=>{
+   const life=1.05+(i%4)*.12,phase=((time/life+i/14)%1+1)%1;
+   const origin=borderPoint(i*.61803398875),distance=3+25*phase;
+   return {x:origin.x+origin.nx*distance,y:origin.y+origin.ny*distance,
+    radius:1.2+(i%4)*.4,alpha:smooth(phase/.12)*Math.pow(1-phase,1.3),phase};
+  });
+ }
+ class RelocateSequence{
+  constructor(meta,reduced=false){this.meta=meta;this.reduced=reduced;this.duration=meta.duration;this.cancel();}
+  start(){this.elapsed=0;this.cycles=0;this.active=true;}
+  cancel(){this.elapsed=0;this.cycles=0;this.active=false;}
+  step(seconds,paused=false){
+   if(!this.active||paused||!Number.isFinite(seconds)||seconds<=0)return;
+   const total=this.elapsed+seconds,cycles=Math.floor((total+1e-9)/this.duration);
+   this.elapsed=Math.max(0,total-cycles*this.duration);this.cycles+=cycles;
+  }
+  snapshot(){
+   const total=this.cycles*this.duration+this.elapsed;
+   const state={active:this.active,elapsed:this.elapsed,duration:this.duration,cycles:this.cycles,total,a:0,b:0,mix:0,sustain:0,particles:[]};
+   if(!this.active)return state;
+   if(this.reduced)return {...state,a:1,b:1};
+   const keys=this.meta.keyframes;
+   const sustain=smooth((total-.22)/.24),particles=particlesAt(total);
+   if(total>=keys.at(-1)[0])return {...state,a:3,b:3,sustain:1,particles};
+   let next=1;while(next<keys.length-1&&total>keys[next][0])next++;
+   const from=keys[next-1],to=keys[next];
+   return {...state,a:from[1],b:to[1],mix:smooth((total-from[0])/(to[0]-from[0])),sustain,particles};
+  }
+ }
+ const api={RelocateSequence,borderPoint};if(typeof module==='object'&&module.exports)module.exports=api;root.RelocateCore=api;
+})(typeof window==='object'?window:globalThis);
+</script><script>(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id),button=document.querySelector('.relocate'),canvas=$('relocateEffect'),status=$('relocateState'),playButton=$('relocatePlay'),stopButton=$('relocateStop');
+ const meta=RELOCATE_ASSETS.meta,model=new RelocateCore.RelocateSequence(meta,matchMedia('(prefers-reduced-motion: reduce)').matches),ctx=canvas.getContext('2d'),atlas=new Image();
+ let ready=false,failed=false,lastState='';
+ canvas.width=meta.width;canvas.height=meta.height;canvas.style.left=meta.offsetX+'px';canvas.style.top=meta.offsetY+'px';
+ function blocked(){
+  const entry=window.DesignEntrance?.snapshot(),combat=window.CombatDemo?.snapshot();
+  return !entry?.ready||!entry.done||entry.mode==='preview'||!combat?.ready||combat.paused||combat.suspended||combat.stage==='formation'||Boolean(window.BattleDemo?.snapshot().paused);
+ }
+ function sync(){
+  const locked=blocked();
+  playButton.disabled=!ready||locked||model.active;stopButton.disabled=!model.active;
+  const message=failed?'特效加载失败，请刷新重试':!ready?'正在准备迁城特效':model.active?(locked?'迁城特效已暂停':'边框持续高亮 · 粒子持续扩散'):locked?'界面就绪后可播放':'点击“播放迁城特效”开始';
+  if(message!==lastState){lastState=message;status.textContent=message;}
+ }
+ function light(x,y,radius,alpha){
+  const halo=radius*2.5,gradient=ctx.createRadialGradient(x,y,0,x,y,halo);
+  gradient.addColorStop(0,'#fff8ce');gradient.addColorStop(.3,'#ffe692');gradient.addColorStop(.55,'#ffbc4388');gradient.addColorStop(1,'#ff8a0000');
+  ctx.globalAlpha=alpha;ctx.fillStyle=gradient;ctx.beginPath();ctx.arc(x,y,halo,0,Math.PI*2);ctx.fill();
+ }
+ function draw(){
+  const s=model.snapshot();ctx?.clearRect(0,0,meta.width,meta.height);canvas.hidden=!s.active;button.dataset.effectActive=String(s.active);
+  if(ready&&s.active){
+   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=(1-s.mix)*(1-s.sustain);
+   ctx.drawImage(atlas,s.a*meta.width,0,meta.width,meta.height,0,0,meta.width,meta.height);
+   // Add premultiplied RGBA contributions, avoiding source-over opacity dips.
+   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=s.mix*(1-s.sustain);
+   ctx.drawImage(atlas,s.b*meta.width,0,meta.width,meta.height,0,0,meta.width,meta.height);
+   if(s.sustain>0){
+    ctx.globalAlpha=s.sustain;ctx.drawImage(atlas,meta.persistentFrame*meta.width,0,meta.width,meta.height,0,0,meta.width,meta.height);
+    ctx.globalCompositeOperation='source-over';
+    for(const p of s.particles)light(p.x,p.y,p.radius,p.alpha*s.sustain);
+    // A small travelling highlight traces the border without dimming the base.
+    for(let i=0;i<12;i++){const p=RelocateCore.borderPoint(s.total/1.6-i*.006);light(p.x,p.y,1.3,(1-i/12)*.55*s.sustain);}
+   }
+   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  }
+  sync();
+ }
+ function cancel(){model.cancel();draw();}
+ function play(){
+  if(!ready||blocked()||model.active)return false;
+  model.start();draw();return true;
+ }
+ window.RelocateEffect={play,stop:cancel,cancel,sync,
+  step(seconds,paused=false){
+   if(ready&&!paused&&!blocked())model.step(seconds);
+   draw();
+  },
+  snapshot:()=>({...model.snapshot(),ready,failed})
+ };
+ playButton.addEventListener('click',play);stopButton.addEventListener('click',cancel);
+ atlas.onload=()=>{ready=Boolean(ctx)&&atlas.naturalWidth===meta.width*meta.columns&&atlas.naturalHeight===meta.height;failed=!ready;draw();};
+ atlas.onerror=()=>{ready=false;failed=true;model.cancel();draw();};
+ atlas.src=RELOCATE_ASSETS.atlas;sync();
+})();
+</script><script>window.DesignEntrance?.subscribe?.(()=>window.RelocateEffect?.sync());</script>
 <script src="assets/motion-page-bridge.js?v=1fc4f4601d82"></script></body></html>

@@ -255,6 +255,20 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 @keyframes formationOpen{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.combat-formation{animation:none}.formation-card{transition:none}}
 
+/* PSD coordinates (127,385) account for the existing -85px menu offset. */
+.battle[data-combat-stage] .occupy-card.scheme1-popup{left:212px;top:470px;width:452px;height:415px;background:none;border:0;border-radius:0;box-shadow:none}
+.scheme1-popup-skin{position:absolute;inset:0;display:block;width:452px;height:415px;pointer-events:none;user-select:none}
+.scheme1-popup button{position:absolute;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.scheme1-popup button:focus-visible{outline:3px solid #37c8ff;outline-offset:3px}
+.scheme1-popup-share{left:389px;top:24px;width:51px;height:55px;border-radius:11px}
+.scheme1-popup-info{left:393px;top:115px;width:52px;height:55px;border-radius:50%}
+.scheme1-popup-like{left:131px;top:318px;width:187px;height:48px;border-radius:24px}
+.scheme1-popup-like span{position:absolute;left:0;top:6px;width:136px;height:35px;display:grid;place-items:center;background:#fffcf5;color:#545870;font:27px/35px AW-Saira-Black,sans-serif;opacity:0}
+.scheme1-popup-like img{position:absolute;left:146px;top:10px;width:36px;height:32px;opacity:0;transform:scale(1);transition:transform .18s ease,opacity .12s ease;pointer-events:none}
+.scheme1-popup-like[aria-pressed=true] span{opacity:1}
+.scheme1-popup-like[aria-pressed=true] img{opacity:1;transform:scale(1.18)}
+@media(prefers-reduced-motion:reduce){.scheme1-popup-like img{transition:none}}
+
 </style>
 </head>
 <body>
@@ -298,12 +312,15 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   <defs><mask id="occupyGroundMask"><rect width="750" height="1624" fill="white"/><path d="M343 980 L382 965 L386 912 L410 888 L450 880 L477 910 L486 974 L525 992 L544 1038 L548 1124 L520 1150 L425 1164 L345 1140 L310 1100 L310 1020 Z" fill="black"/></mask></defs>
   <g mask="url(#occupyGroundMask)"><ellipse class="occupy-ground-glow" cx="424" cy="1080" rx="170" ry="99"/><ellipse class="occupy-ground-edge" cx="424" cy="1080" rx="170" ry="99"/></g>
  </svg>
- <section class="occupy-card" aria-label="Building information"><img class="combat-info-skin" data-occupy-img="InfoPanelSkin" alt="">
-  <div class="occupy-card-header"><img data-occupy-img="InfoHeader" class="occupy-header-art" alt=""><img data-occupy-img="OwnerAvatar" class="occupy-owner" alt="Building owner"><button id="occupyShare" class="occupy-share" aria-label="Mark building"><img data-occupy-img="Share" alt=""></button></div>
-  <div class="occupy-owner-row"><h2>#397 [IBB]WestBB</h2><button id="occupyInfo" class="occupy-info" aria-label="View building details">i</button></div>
-  <dl class="occupy-stats"><div><dt>Combat Power</dt><dd>452,930,964</dd></div><div><dt>Kills</dt><dd>32,674,022</dd></div><div><dt>Alliance</dt><dd>[IBB]BIG BOSS</dd></div></dl>
-  <button id="occupyLike" class="occupy-like" aria-pressed="false"><span>Tap to Like</span><img data-occupy-img="Heart" alt=""></button>
+ <section class="occupy-card scheme1-popup" aria-label="Building information">
+  <img class="scheme1-popup-skin" data-occupy-img="PopupSkin" alt="" aria-hidden="true" width="452" height="415">
+  <h2 class="sr-only">#397 [IBB]WestBB</h2>
+  <dl class="sr-only"><dt>Combat Power</dt><dd>452,930,964</dd><dt>Kills</dt><dd>32,674,022</dd><dt>Alliance</dt><dd>[IBB]BIG BOSS</dd></dl>
+  <button id="occupyShare" class="scheme1-popup-share" aria-label="Mark building" title="Mark building"></button>
+  <button id="occupyInfo" class="scheme1-popup-info" aria-label="View building details" title="View building details"></button>
+  <button id="occupyLike" class="scheme1-popup-like" aria-pressed="false"><span>Tap to Like</span><img data-occupy-img="PopupHeart" alt="" aria-hidden="true" width="36" height="32"></button>
  </section>
+
  <svg class="occupy-liquid" viewBox="0 0 750 1624" aria-hidden="true">
   <circle cx="423" cy="1022" r="71" fill="#152f354a"/>
   <g id="occupyLiquidShape" fill="#b1ff26"><path id="occupyBridge"/><circle id="occupyDrop" cx="423" cy="1022" r="18"/></g>
@@ -998,7 +1015,7 @@ try {
  $('entryUndo').disabled=true;refreshFields(true);refreshTracks();
 })();
 </script>
-<script>window.COMBAT_ASSETS={"BattleIcon": "assets/dcbb82ff686bb2d4.webp", "BlueFlag": "assets/7b727f268a03bc51.webp", "EnergyBar": "assets/258376b475e125ed.webp", "Formation1": "assets/4dde3049931f660a.webp", "Formation2": "assets/cb2e58137cae7af7.webp", "Formation3": "assets/4dde3049931f660a.webp", "Heart": "assets/2583e45473820044.webp", "InfoHeader": "assets/dca8d58ec3761208.webp", "InfoPanelSkin": "assets/b19da4fba1b82431.webp", "OccupiedAvatar": "assets/982d3a3815c9466c.webp", "OccupiedIcon": "assets/786815453f89673c.webp", "OccupiedPlate": "assets/aea94cb6d9b5fa8a.webp", "OwnerAvatar": "assets/abbb90e6964fd20e.webp", "RallyIcon": "assets/0a03e024ce0b02f2.webp", "ScoutIcon": "assets/de92a05161d7f711.webp", "Share": "assets/22a3da0a415b4691.png"};window.OCCUPY_ASSETS=window.COMBAT_ASSETS;</script><script>(function(root){
+<script>window.COMBAT_ASSETS={"BattleIcon":"assets/dcbb82ff686bb2d4.webp","BlueFlag":"assets/7b727f268a03bc51.webp","EnergyBar":"assets/258376b475e125ed.webp","Formation1":"assets/4dde3049931f660a.webp","Formation2":"assets/cb2e58137cae7af7.webp","Formation3":"assets/4dde3049931f660a.webp","OccupiedAvatar":"assets/982d3a3815c9466c.webp","OccupiedIcon":"assets/786815453f89673c.webp","OccupiedPlate":"assets/aea94cb6d9b5fa8a.webp","RallyIcon":"assets/0a03e024ce0b02f2.webp","ScoutIcon":"assets/de92a05161d7f711.webp","PopupSkin":"assets/97ad2de90df883f4.webp","PopupHeart":"assets/2583e45473820044.webp"};window.OCCUPY_ASSETS=window.COMBAT_ASSETS;</script><script>(function(root){
  'use strict';
  const CENTER={x:423,y:1022},RADIUS=71;
  const OPTIONS=[{id:'battle',en:'BATTLE',cn:'战斗',x:280.5,y:1146},{id:'rally',en:'RALLY',cn:'集结',x:421.5,y:1200},{id:'scout',en:'SCOUT',cn:'侦查',x:562.5,y:1146}];

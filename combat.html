@@ -275,6 +275,16 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 .side .relocate-note{font-size:11px;line-height:1.8;color:#bbaa91;margin:10px 0 0}
 .side #relocateState{color:#ffd795}
 
+.combat-blue-ground{position:absolute;inset:0;width:750px;height:1624px;z-index:2;pointer-events:none;overflow:visible}
+.combat-blue-ground[data-visible=false]{display:none!important}
+.battle[data-combat-stage] #captureRing{display:none!important}
+.battle[data-combat-stage] .combat-occupied{left:256px;top:1031px}
+.battle[data-combat-stage] .occupied-plate{opacity:1;z-index:0}
+.occupied-light-window{position:absolute;left:3px;top:3px;width:198px;height:92px;overflow:hidden;border-radius:3px;z-index:1;pointer-events:none;isolation:isolate}
+.occupied-blue-gradient{position:absolute;inset:0;width:198px;height:92px}
+.occupied-blue-sweep{position:absolute;left:0;top:1px;width:87px;height:90px;max-width:none;mix-blend-mode:screen;will-change:transform,opacity}
+.battle[data-combat-stage] .occupied-icon,.battle[data-combat-stage] .occupied-points,.battle[data-combat-stage] .occupied-name{z-index:2}
+
 </style>
 </head>
 <body>
@@ -295,17 +305,23 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
   <button class="base" data-action="base" aria-label="Return to Base"><img data-img="Button_Base" alt="Return to Base"></button>
   <button class="chat" data-action="chat" aria-label="Open chat"><span class="chat-tabs"><i></i><i></i></span><div class="chat-lines" id="chatLines"></div></button>
   <div class="location" id="location"><span>Located</span></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<svg id="combatBlueGround" class="combat-blue-ground" viewBox="0 0 750 1624" aria-hidden="true" data-visible="false">
+ <defs><mask id="combatBlueGroundMask" maskUnits="userSpaceOnUse" x="0" y="0" width="750" height="1624" style="mask-type:luminance"><rect width="750" height="1624" fill="white"/><image href="assets/08ccde06b5fd6d48.webp" x="159" y="745" width="387" height="286"/></mask></defs>
+ <g mask="url(#combatBlueGroundMask)">
+  <g id="combatGroundBase"><image href="assets/f38579ad17ee2dff.webp" x="67" y="787" width="559" height="401"/></g>
+  <g id="combatGroundRipple1" opacity="0"><image href="assets/f38579ad17ee2dff.webp" x="67" y="787" width="559" height="401"/></g>
+  <g id="combatGroundRipple2" opacity="0"><image href="assets/f38579ad17ee2dff.webp" x="67" y="787" width="559" height="401"/></g>
+ </g>
+</svg>
+
 <button id="captureTarget" class="capture-target" aria-label="Attack Tech Center, eight-second capture" title="Click Tech Center to attack"><span>Click to attack</span></button>
 <div id="captureLayer" class="capture-layer" aria-hidden="true" hidden>
- <svg id="captureRing" class="capture-ring" viewBox="0 0 750 1624" aria-hidden="true">
-  <defs><mask id="captureGroundMask"><rect width="750" height="1624" fill="white"/><path d="M343 980 L382 965 L386 912 L410 888 L450 880 L477 910 L486 974 L525 992 L544 1038 L548 1124 L520 1150 L425 1164 L345 1140 L310 1100 L310 1020 Z" fill="black"/></mask></defs>
-  <g mask="url(#captureGroundMask)"><ellipse class="capture-ring-halo" cx="424" cy="1080" rx="170" ry="99"/><ellipse class="capture-ring-line" cx="424" cy="1080" rx="170" ry="99"/><ellipse id="captureSweep" class="capture-ring-sweep" cx="424" cy="1080" rx="179" ry="105" pathLength="100" stroke-dasharray="12 13"/></g>
- </svg>
+ <svg id="captureRing" aria-hidden="true" hidden><g id="captureSweep"></g></svg>
  <img id="captureAvatar" class="capture-avatar" alt="Attacking commander">
  <canvas id="captureKill" class="capture-kill" width="456" height="200" aria-hidden="true"></canvas>
  <div id="captureInfo" class="capture-info"><img id="capturePlate" class="capture-plate" alt=""><img id="captureGainIcon" class="capture-gain-icon" alt=""><span class="capture-gain">+10/s</span><div id="captureProgress" class="capture-progress" role="progressbar" aria-label="Capture progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="captureFill"></i><span id="captureTime">00:00:08</span></div><span class="capture-name">Tech Center</span></div>
  <img id="combatFlag" class="combat-flag" data-combat-img="BlueFlag" alt="Captured blue-team flag" hidden>
-<div id="combatOccupied" class="combat-occupied" hidden><img data-combat-img="OccupiedPlate" class="occupied-plate" alt=""><img data-combat-img="OccupiedIcon" class="occupied-icon" alt=""><span id="combatOccupiedPoints" class="occupied-points">12</span><span class="occupied-name">Tech Center</span></div>
+<div id="combatOccupied" class="combat-occupied" hidden><img data-combat-img="OccupiedPlate" class="occupied-plate" alt=""><div class="occupied-light-window" aria-hidden="true"><img class="occupied-blue-gradient" data-combat-img="OccupiedGradient" alt=""><img id="combatScoreSweep" class="occupied-blue-sweep" data-combat-img="OccupiedSweep" alt=""></div><img data-combat-img="OccupiedIcon" class="occupied-icon" alt=""><span id="combatOccupiedPoints" class="occupied-points">12</span><span class="occupied-name">Tech Center</span></div>
 
  <img id="captureVictory" class="capture-victory" alt="VICTORY" hidden>
 </div>
@@ -314,10 +330,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 
 <button id="occupyTarget" class="occupy-target" aria-label="Open Tech Center actions" aria-expanded="false" aria-controls="occupyMenu"><span>Tap or hold to interact</span></button>
 <div id="occupyMenu" class="occupy-menu" hidden>
- <svg class="occupy-ground" viewBox="0 0 750 1624" aria-hidden="true">
-  <defs><mask id="occupyGroundMask"><rect width="750" height="1624" fill="white"/><path d="M343 980 L382 965 L386 912 L410 888 L450 880 L477 910 L486 974 L525 992 L544 1038 L548 1124 L520 1150 L425 1164 L345 1140 L310 1100 L310 1020 Z" fill="black"/></mask></defs>
-  <g mask="url(#occupyGroundMask)"><ellipse class="occupy-ground-glow" cx="424" cy="1080" rx="170" ry="99"/><ellipse class="occupy-ground-edge" cx="424" cy="1080" rx="170" ry="99"/></g>
- </svg>
+ 
  <section class="occupy-card scheme1-popup" aria-label="Building information">
   <img class="scheme1-popup-skin" data-occupy-img="PopupSkin" alt="" aria-hidden="true" width="452" height="415">
   <h2 class="sr-only">#397 [IBB]WestBB</h2>
@@ -1023,7 +1036,7 @@ try {
  $('entryUndo').disabled=true;refreshFields(true);refreshTracks();
 })();
 </script>
-<script>window.COMBAT_ASSETS={"BattleIcon":"assets/dcbb82ff686bb2d4.webp","BlueFlag":"assets/7b727f268a03bc51.webp","EnergyBar":"assets/258376b475e125ed.webp","Formation1":"assets/4dde3049931f660a.webp","Formation2":"assets/cb2e58137cae7af7.webp","Formation3":"assets/4dde3049931f660a.webp","OccupiedAvatar":"assets/982d3a3815c9466c.webp","OccupiedIcon":"assets/786815453f89673c.webp","OccupiedPlate":"assets/aea94cb6d9b5fa8a.webp","RallyIcon":"assets/0a03e024ce0b02f2.webp","ScoutIcon":"assets/de92a05161d7f711.webp","PopupSkin":"assets/97ad2de90df883f4.webp","PopupHeart":"assets/2583e45473820044.webp"};window.OCCUPY_ASSETS=window.COMBAT_ASSETS;</script><script>(function(root){
+<script>window.COMBAT_ASSETS={"BattleIcon":"assets/dcbb82ff686bb2d4.webp","BlueFlag":"assets/7b727f268a03bc51.webp","EnergyBar":"assets/258376b475e125ed.webp","Formation1":"assets/4dde3049931f660a.webp","Formation2":"assets/cb2e58137cae7af7.webp","Formation3":"assets/4dde3049931f660a.webp","OccupiedAvatar":"assets/982d3a3815c9466c.webp","OccupiedIcon":"assets/786815453f89673c.webp","OccupiedPlate":"assets/76c7e18405a80848.webp","RallyIcon":"assets/0a03e024ce0b02f2.webp","ScoutIcon":"assets/de92a05161d7f711.webp","PopupSkin":"assets/97ad2de90df883f4.webp","PopupHeart":"assets/2583e45473820044.webp","OccupiedGradient":"assets/ef17eba0658471c6.webp","OccupiedSweep":"assets/bd14100091fc83a5.webp"};window.OCCUPY_ASSETS=window.COMBAT_ASSETS;</script><script>(function(root){
  'use strict';
  const CENTER={x:423,y:1022},RADIUS=71;
  const OPTIONS=[{id:'battle',en:'BATTLE',cn:'战斗',x:280.5,y:1146},{id:'rally',en:'RALLY',cn:'集结',x:421.5,y:1200},{id:'scout',en:'SCOUT',cn:'侦查',x:562.5,y:1146}];
@@ -1229,7 +1242,7 @@ try {
  }
  function reset(){release();flow.reset();carousel.select(1);paused=false;lastPoints=-1;window.BuildingInteraction.reset();syncMenu();render();}
  function render(){
-  window.RelocateEffect?.sync();
+  window.RelocateEffect?.sync();window.OccupationEffects?.sync();
   const s=flow.snapshot(),capture=window.BuildingCapture.snapshot(),choosing=s.stage==='formation',occupied=s.stage==='occupied';
   stage.dataset.combatStage=s.stage;stage.dataset.combatPaused=String(suspended||paused);
   dialog.hidden=!choosing;$('combatFlag').hidden=$('combatOccupied').hidden=!occupied;
@@ -1398,4 +1411,41 @@ try {
  atlas.src=RELOCATE_ASSETS.atlas;sync();
 })();
 </script><script>window.DesignEntrance?.subscribe?.(()=>window.RelocateEffect?.sync());</script>
+<script>(function(root){
+ 'use strict';
+ const cycle=(time,period)=>((time%period)+period)%period/period;
+ function pose(combat,capture,menuOpen,reduced=false){
+  const stage=combat.stage,occupied=stage==='occupied';
+  const visible=occupied||stage==='attacking'||stage==='formation'||(stage==='building'&&menuOpen);
+  const breathing=(stage==='attacking'&&capture.phase==='capturing')||Boolean(capture.manualKillActive);
+  const time=capture.manualKillActive?capture.killProgress*.7:capture.elapsed||0;
+  const p=cycle(time,1.65),wave=Math.sin(Math.PI*p)**2;
+  const ripples=[0,.5].map(offset=>{const phase=(p+offset)%1;return {scale:1+.13*phase,opacity:breathing&&!reduced?.34*Math.sin(Math.PI*phase)**2:0};});
+  const sweep=cycle(combat.occupiedElapsed||0,2.4);
+  return {visible,breathing,occupied,baseScale:breathing&&!reduced?1+.012*wave:1,baseOpacity:breathing&&!reduced?1-.12*wave:1,ripples,
+   sweepX:reduced?63:-90+290*sweep,sweepOpacity:occupied?(reduced?.72:Math.sin(Math.PI*sweep)**.6):0};
+ }
+ const api={pose};root.OccupationFxCore=api;if(typeof module==='object'&&module.exports)module.exports=api;
+})(typeof window==='object'?window:globalThis);
+</script><script>(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id),ground=$('combatBlueGround'),base=$('combatGroundBase'),ripples=[$('combatGroundRipple1'),$('combatGroundRipple2')],sweep=$('combatScoreSweep');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let last=null;
+ const transform=scale=>'translate(346.5 987.5) scale('+scale.toFixed(5)+') translate(-346.5 -987.5)';
+ function sync(){
+  const combat=window.CombatDemo?.snapshot(),capture=window.BuildingCapture?.snapshot(),entry=window.DesignEntrance?.snapshot();
+  if(!combat||!capture)return;
+  const next=OccupationFxCore.pose(combat,capture,Boolean(window.BuildingInteraction?.snapshot().open),reduced);
+  ground.setAttribute('data-visible',String(next.visible&&Boolean(entry?.ready&&entry.done)));
+  base.setAttribute('transform',transform(next.baseScale));base.style.opacity=String(next.baseOpacity);
+  ripples.forEach((node,index)=>{const p=next.ripples[index];node.setAttribute('transform',transform(p.scale));node.style.opacity=String(p.opacity);});
+  sweep.style.transform='translateX('+next.sweepX.toFixed(3)+'px)';sweep.style.opacity=String(next.sweepOpacity);
+  ground.dataset.phase=next.breathing?'breathing':next.visible?'steady':'hidden';last=next;
+ }
+ window.OccupationEffects={sync,snapshot:()=>last};
+ window.DesignEntrance?.subscribe?.(sync);
+ sync();
+})();
+</script>
 <script src="assets/motion-page-bridge.js?v=1fc4f4601d82"></script></body></html>

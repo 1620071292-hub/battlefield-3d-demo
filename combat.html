@@ -390,7 +390,7 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
  <details><summary>展开全部组件时间轴</summary><p class="editor-hint">点击行选中组件；点击条带可定位时间。</p><div id="entryTracks" class="editor-tracks"></div></details>
  <div class="editor-actions"><button id="entryResetOne">还原当前组件</button><button id="entryResetAll">还原全部参数</button><button id="entrySave" class="accent">保存参数</button><button id="entryExport">导出参数</button><button id="entryImport">导入参数</button><button id="entryUndo">撤销上次修改</button></div>
  <input id="entryImportFile" type="file" accept=".json,application/json" hidden>
- <p id="entrySaveState" class="editor-status" role="status">当前为动效交互部门已确认的入场参数：60 帧/秒，共 1.34 秒。修改后可保存到本浏览器。</p>
+ <p id="entrySaveState" class="editor-status" role="status">当前默认参数：行军队列至邮件的 9 个组件从第 35 帧开始，完整入场约 0.91 秒。修改后可保存到本浏览器。</p>
  <div class="editor-group control-row"><button id="designIntroReplay">重播入场并开局</button><button id="designIntroSkip">进入回合</button></div>
  <p class="design-note">预览结束会停在末帧，方便继续调节；点击“重播入场并开局”可看入场与正式回合的衔接。</p>
 </div>
@@ -745,12 +745,12 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
 </script>
 <script>(function(root){
  'use strict';
- const FPS=60,DURATION=1.34,clamp=t=>Math.max(0,Math.min(1,t));
+ const FPS=60,DURATION=0.9133333333333334,clamp=t=>Math.max(0,Math.min(1,t));
  const tracks={blue:[.24,.34],yellow:[.24,.34],green:[.28,.34],red:[.28,.34],march:[.80,.32],troops:[.84,.26],minimap:[.91,.30],chat:[.98,.32],base:[1.01,.32],defense:[.91,.27],heal:[.96,.27],relocate:[1.01,.27],mail:[1.02,.28]};
  const labels={timer:'倒计时圆环',blue:'蓝队 · 左上',yellow:'黄队 · 右上',green:'绿队 · 左下',red:'红队 · 右下',march:'行军队列',troops:'我的兵力',minimap:'小地图',chat:'聊天面板',base:'返回基地',defense:'配置城防',heal:'治疗伤兵',relocate:'迁城',mail:'邮件'};
  const defaults={version:1,fps:FPS,tracks:{timer:{start:0,duration:25.2,easing:'back',strength:1.1,curve:[.22,1,.36,1]}}};
  for(const [key,[start,duration]] of Object.entries(tracks))defaults.tracks[key]={start:+(start*FPS).toFixed(3),duration:+(duration*FPS).toFixed(3),easing:['march','troops','minimap'].includes(key)?'out':'back',strength:['blue','green','yellow','red'].includes(key)?.9:1.55,curve:[.22,1,.36,1]};
- Object.assign(defaults,{"version":1,"fps":60,"tracks":{"timer":{"start":0,"duration":25.2,"easing":"back","strength":1.1,"curve":[0.22,1,0.36,1]},"blue":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"yellow":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"green":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"red":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"march":{"start":48,"duration":19.2,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"troops":{"start":50.4,"duration":15.6,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"minimap":{"start":54.6,"duration":18,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"chat":{"start":58.8,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"base":{"start":60.6,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"defense":{"start":54.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"heal":{"start":57.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"relocate":{"start":60.6,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"mail":{"start":61.2,"duration":16.8,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]}}});
+ Object.assign(defaults,{"version":1,"fps":60,"tracks":{"timer":{"start":0,"duration":25.2,"easing":"back","strength":1.1,"curve":[0.22,1,0.36,1]},"blue":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"yellow":{"start":14.4,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"green":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"red":{"start":16.8,"duration":20.4,"easing":"back","strength":0.9,"curve":[0.22,1,0.36,1]},"march":{"start":35,"duration":19.2,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"troops":{"start":35,"duration":15.6,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"minimap":{"start":35,"duration":18,"easing":"out","strength":1.55,"curve":[0.22,1,0.36,1]},"chat":{"start":35,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"base":{"start":35,"duration":19.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"defense":{"start":35,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"heal":{"start":35,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"relocate":{"start":35,"duration":16.2,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]},"mail":{"start":35,"duration":16.8,"easing":"back","strength":1.55,"curve":[0.22,1,0.36,1]}}});
  const clone=value=>JSON.parse(JSON.stringify(value));
  function validateConfig(value){
   if(!value||value.version!==1||value.fps!==FPS||!value.tracks)throw new Error('参数格式不正确，请使用本面板导出的文件。');
@@ -877,10 +877,35 @@ h1,h2,h3,b,strong,.march-head,.add-label,.primary,.secondary,.mini-control,.team
  let config=api.getConfig(),selected='timer',history=[],drag=null,graph=null;
  const rows={},curveFields=['entryX1','entryY1','entryX2','entryY2'];
  function status(message,error=false){$('entrySaveState').textContent=message;$('entrySaveState').dataset.error=String(error);}
- try{
-  const saved=localStorage.getItem(KEY);
-  if(saved){config=core.validateConfig(JSON.parse(saved));api.setConfig(config,false);status('已载入你上次保存的参数。');}
- }catch(error){status('保存的参数无法读取，已使用默认值。可重新保存或导入参数。',true);}
+// Apply this requested edit once, preserving every other saved animation value.
+// A separate marker lets subsequent manual edits survive reloads.
+try {
+ const revision='battle-design-entrance-start35-20261209';
+ const saved=localStorage.getItem(KEY);
+ const pending=localStorage.getItem(revision)!=='1';
+ let next;
+ try { next=saved?core.validateConfig(JSON.parse(saved)):core.defaults(); }
+ catch(error) { next=core.defaults(); }
+ if(pending){
+  for(const key of ['march','troops','minimap','chat','base','defense','heal','relocate','mail'])next.tracks[key].start=35;
+ }
+ config=next;
+ api.setConfig(config,false);
+ if(pending){
+  try {
+   localStorage.setItem(KEY,JSON.stringify(config));
+   localStorage.setItem(revision,'1');
+   status('已保存：行军队列至邮件的 9 个组件，起始帧均为 35。');
+  } catch(error) {
+   status('已应用 35 帧设置，但浏览器未允许保存。可导出参数保留当前设置。',true);
+  }
+ } else if(saved) {
+  status('已载入保存的参数。');
+ }
+} catch(error) {
+ status('保存的参数无法读取，已使用当前默认值。可重新保存或导出参数。',true);
+}
+
  function remember(){history.push(api.getConfig());if(history.length>80)history.shift();$('entryUndo').disabled=false;}
  function edit(mutator,record=true){
   const next=api.getConfig();mutator(next);

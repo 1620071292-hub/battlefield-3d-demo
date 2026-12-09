@@ -24,7 +24,7 @@
   const entry={frame,ready:false};frames.set(id,entry);
   frame.addEventListener('load',()=>{if(!frame.contentWindow.BattleDemo)return;entry.ready=true;frame.contentWindow.BattleDemo.suspend(true);if(requested===id)commit(id);});
   if(root.SCHEME_DOCUMENTS)frame.srcdoc=id==='design'?root.DESIGN_DOCUMENT:id==='combat'?root.COMBAT_DOCUMENT:root.SCHEME_DOCUMENTS[id-1];
-  else frame.src=(typeof id==='string'?id+'.html':'scheme-'+id+'.html')+'?v=2f2d71ac4909';
+  else frame.src=(typeof id==='string'?id+'.html':'scheme-'+id+'.html')+'?v=c29385e7157d';
   document.getElementById('schemes').append(frame);return true;
  }
  function route(id){const hash=typeof id==='string'?'#'+id:'#scheme-'+id;if(location.hash!==hash)history.pushState(null,'',hash);return loadView(id);}

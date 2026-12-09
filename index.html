@@ -4,33 +4,35 @@
 .platform-nav-foot{margin-top:auto;padding:12px;font-size:10px;color:#536f89;line-height:1.9}#schemes{position:fixed;inset:0 0 0 186px}.scheme-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0c1624}.scheme-frame[hidden]{display:none}#loading{position:fixed;inset:0 0 0 186px;display:grid;place-content:center;gap:12px;text-align:center}#loading[hidden]{display:none}#loading span{font-size:12px;color:#88a9c6}
 @media(max-width:1100px){.platform-nav{left:12px;width:118px}.platform-name{font-size:10px;letter-spacing:1px}.platform-tab{padding:15px 12px;font-size:14px}.platform-nav-foot{padding-left:5px}#schemes,#loading{left:142px}}
 @media(max-width:700px){.platform-nav{left:0;top:0;right:0;bottom:auto;width:auto;height:68px;padding:9px 12px;flex-direction:row;gap:9px;background:#0c1624;border-bottom:1px solid #253a50}.platform-name,.platform-nav-foot{display:none}.platform-tab{height:48px;flex:1;padding:8px 14px;flex-direction:row;align-items:center;justify-content:center;gap:9px;border-radius:8px}.platform-tab span{font-size:9px}#schemes,#loading{left:0;top:68px}}
+@media(max-width:700px){.platform-tab{min-width:0;padding:8px 5px;font-size:12px;white-space:nowrap}.platform-tab span{display:none}}
 </style></head><body>
-<nav class="platform-nav" aria-label="演示页面"><div class="platform-name">战场演示平台</div><div role="tablist" aria-label="页面切换" style="display:contents"><button id="mainTab" class="platform-tab" role="tab" data-page="main" aria-selected="true">主界面<span>三套方案</span></button><button id="buildingTab" class="platform-tab" role="tab" data-page="building" aria-selected="false" tabindex="-1" aria-controls="buildingView">点击建筑<span>滑动交互</span></button></div><div class="platform-nav-foot">点击页签切换<br>各页面独立保留进度</div></nav>
-<div id="loading" role="status">正在准备轻量三维战场<span>主界面 · 点击建筑</span></div><main id="schemes" aria-label="战场交互演示页面"></main><script>let meshPromise;window.BattleResources={mesh:()=>meshPromise??=(async()=>{const response=await fetch('assets/scene.bin.gz');if(!response.ok)throw Error('场景资源下载失败，请重试。');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})()};</script><script>(function(root){
+<nav class="platform-nav" aria-label="演示页面"><div class="platform-name">战场演示平台</div><div role="tablist" aria-label="页面切换" style="display:contents"><button id="mainTab" class="platform-tab" role="tab" data-page="main" aria-selected="true">主界面<span>三套方案</span></button><button id="designTab" class="platform-tab" role="tab" data-page="design" aria-selected="false" tabindex="-1" aria-controls="designView">主界面设计稿<span>入场与回合演示</span></button><button id="combatTab" class="platform-tab" role="tab" data-page="combat" aria-selected="false" tabindex="-1" aria-controls="combatView">战斗<span>出征 · 击杀 · 占领</span></button></div><div class="platform-nav-foot">点击页签切换<br>各页面独立保留进度</div></nav>
+<div id="loading" role="status">正在准备战场演示<span>主界面 · 设计稿 · 战斗</span></div><main id="schemes" aria-label="战场交互演示页面"></main><script>let meshPromise;window.BattleResources={mesh:()=>meshPromise??=(async()=>{const response=await fetch('assets/scene.bin.gz');if(!response.ok)throw Error('场景资源下载失败，请重试。');return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})()};</script><script>(function(root){
  'use strict';
  const frames=new Map(),tabs=[...document.querySelectorAll('[data-page]')],loading=document.getElementById('loading');let active=0,requested=1,lastMain=1;
+ const pageNames={design:'主界面设计稿 · 入场与回合演示',combat:'战斗 · 出征与占领'};
  function commit(id){const entry=frames.get(id);if(!entry?.ready)return;
   for(const [key,item] of frames){item.frame.hidden=key!==id;item.frame.setAttribute('aria-hidden',String(key!==id));item.frame.contentWindow.BattleDemo?.suspend(key!==id);}
-  active=id;loading.hidden=true;const page=id==='building'?'building':'main';
+  active=id;loading.hidden=true;const page=typeof id==='string'?id:'main';
   tabs.forEach(tab=>{const chosen=tab.dataset.page===page;tab.setAttribute('aria-selected',String(chosen));tab.tabIndex=chosen?0:-1;});
   document.getElementById('mainTab').setAttribute('aria-controls','schemeView'+lastMain);
-  document.title=page==='building'?'三维战场 · 点击建筑':'三维战场 · 方案 '+id;
+  document.title=page==='main'?'三维战场 · 方案 '+id:'战场演示 · '+pageNames[page];
  }
  function loadView(id){requested=id;if(frames.has(id)){if(frames.get(id).ready)commit(id);return true;}
-  const frame=document.createElement('iframe');frame.className='scheme-frame';frame.id=id==='building'?'buildingView':'schemeView'+id;frame.title=id==='building'?'点击建筑 · 三维滑动交互':'三维战场方案 '+id;
-  frame.setAttribute('role','tabpanel');frame.setAttribute('aria-labelledby',id==='building'?'buildingTab':'mainTab');frame.hidden=true;frame.setAttribute('aria-hidden','true');
+  const frame=document.createElement('iframe');frame.className='scheme-frame';frame.id=typeof id==='string'?id+'View':'schemeView'+id;frame.title=pageNames[id]||'三维战场方案 '+id;
+  frame.setAttribute('role','tabpanel');frame.setAttribute('aria-labelledby',typeof id==='string'?id+'Tab':'mainTab');frame.hidden=true;frame.setAttribute('aria-hidden','true');
   const entry={frame,ready:false};frames.set(id,entry);
   frame.addEventListener('load',()=>{if(!frame.contentWindow.BattleDemo)return;entry.ready=true;frame.contentWindow.BattleDemo.suspend(true);if(requested===id)commit(id);});
-  if(root.SCHEME_DOCUMENTS)frame.srcdoc=id==='building'?root.BUILDING_DOCUMENT:root.SCHEME_DOCUMENTS[id-1];
-  else frame.src=(id==='building'?'building.html':'scheme-'+id+'.html')+'?v=acc68fa81957';
+  if(root.SCHEME_DOCUMENTS)frame.srcdoc=id==='design'?root.DESIGN_DOCUMENT:id==='combat'?root.COMBAT_DOCUMENT:root.SCHEME_DOCUMENTS[id-1];
+  else frame.src=(typeof id==='string'?id+'.html':'scheme-'+id+'.html')+'?v=e75d0f1b9bae';
   document.getElementById('schemes').append(frame);return true;
  }
- function route(id){const hash=id==='building'?'#building':'#scheme-'+id;if(location.hash!==hash)history.pushState(null,'',hash);return loadView(id);}
+ function route(id){const hash=typeof id==='string'?'#'+id:'#scheme-'+id;if(location.hash!==hash)history.pushState(null,'',hash);return loadView(id);}
  function switchScheme(id){id=Number(id);if(!Number.isInteger(id)||id<1||id>3)return false;lastMain=id;return route(id);}
- function switchPage(page){if(!['main','building'].includes(page))return false;return route(page==='building'?'building':lastMain);}
- function readRoute(){const match=location.hash.match(/^#scheme-([123])$/);if(match)lastMain=Number(match[1]);loadView(location.hash==='#building'?'building':lastMain);}
- tabs.forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page));tab.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs.find(t=>t!==tab);next.focus();switchPage(next.dataset.page);}});});
+ function switchPage(page){if(!['main','design','combat'].includes(page))return false;return route(page==='main'?lastMain:page);}
+ function readRoute(){const match=location.hash.match(/^#scheme-([123])$/);if(match)lastMain=Number(match[1]);let page=location.hash.slice(1);if(page==='building'){page='combat';history.replaceState(null,'','#combat');}loadView(pageNames[page]?page:lastMain);}
+ tabs.forEach(tab=>{tab.addEventListener('click',()=>switchPage(tab.dataset.page));tab.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const delta=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs.at(-1):tabs[(tabs.indexOf(tab)+delta+tabs.length)%tabs.length];next.focus();switchPage(next.dataset.page);}});});
  addEventListener('popstate',readRoute);addEventListener('hashchange',readRoute);
- root.BattleComparison={switchScheme,switchPage,activeScheme:()=>active==='building'?lastMain:active,activePage:()=>active==='building'?'building':'main'};readRoute();
+ root.BattleComparison={switchScheme,switchPage,activeScheme:()=>typeof active==='string'?lastMain:active,activePage:()=>typeof active==='string'?active:'main'};readRoute();
 })(window);
 </script></body></html>

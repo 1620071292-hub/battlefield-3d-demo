@@ -9,7 +9,7 @@
   const descriptions = {
     idle: '点击中央建筑查看信息，或按住建筑拖向红色战斗按钮。',
     menu: '两个按钮沿半透明圆环快速滑入。点击红色战斗按钮选择编队。',
-    formation: '主界面底部 UI 暂时隐藏。选择四组编队之一，点击 MARCH OUT。',
+    formation: '主界面底部 UI 暂时隐藏。选择前三组编队之一，点击 MARCH OUT。第四组保持锁定。',
     attacking: '蓝色倒计时持续 8 秒，期间播放两次击杀特效。',
     victory: '战斗已结束，Victory 显现后向上渐隐。',
     capturing: '蓝队开始占领，半透明信息框亮起蓝色内发光，进度持续 8 秒。',
@@ -67,7 +67,7 @@
       $('pause').textContent = s.paused ? '继续' : '暂停'; $('pause').disabled = !ready; $('step').disabled = !s.paused;
       $('advance').textContent = { idle: '点击建筑', menu: '选择出征编队', formation: 'MARCH OUT · 出征', attacking: '战斗进行中', victory: '正在胜利结算', capturing: '正在建立占领', occupied: '已占领 · 持续累积积分' }[s.phase]; $('advance').disabled = s.locked || !['idle', 'menu', 'formation'].includes(s.phase);
       $('phaseProgress').style.width = (!s.entrance.done ? s.entrance.elapsed / s.entrance.duration : s.phase === 'victory' ? s.phaseTime / m.config.victorySeconds : s.progress) * 100 + '%';
-      $('phaseTime').textContent = ['attacking', 'capturing'].includes(s.phase) ? s.remaining.toFixed(1) + ' 秒' : s.phase === 'occupied' ? s.points.toLocaleString('en-US') + ' 积分' : s.phase === 'formation' ? '编队 ' + (s.formation + 1) + ' / 4' : s.phase === 'menu' ? '双按钮 · 0.24 秒滑入' : '750 × 1624';
+      $('phaseTime').textContent = ['attacking', 'capturing'].includes(s.phase) ? s.remaining.toFixed(1) + ' 秒' : s.phase === 'occupied' ? s.points.toLocaleString('en-US') + ' 积分' : s.phase === 'formation' ? '编队 ' + (s.formation + 1) + ' / 3 · 第四组锁定' : s.phase === 'menu' ? '双按钮 · 0.24 秒滑入' : '750 × 1624';
       $('phaseDetail').textContent = ['attacking', 'victory'].includes(s.phase) ? `击杀 ${s.killCount} / 2` : s.phase === 'capturing' ? '进度走满后开始计分' : s.phase === 'occupied' ? '+10 / 秒' : '入场不消耗回合时间';
       document.querySelectorAll('.phase-list [data-phase]').forEach(b => { const active = b.dataset.phase === (phaseMap[s.phase] || s.phase); b.classList.toggle('current', active); b.setAttribute('aria-current', active ? 'step' : 'false'); });
       $('introFrame').textContent = (s.entrance.elapsed * 60).toFixed(1) + ' 帧'; $('introDuration').textContent = '共 ' + (s.entrance.duration * 60).toFixed(1) + ' 帧'; if (document.activeElement !== $('introScrub')) $('introScrub').value = s.entrance.elapsed / s.entrance.duration * 1000;

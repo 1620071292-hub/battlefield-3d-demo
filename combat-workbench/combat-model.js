@@ -3,6 +3,7 @@
   const Entrance = root.DesignEntranceCore || require('./entrance.js');
   const Hud = root.BattleEngine || require('./hud-model.js').BattleEngine;
   const PHASES = ['idle', 'menu', 'formation', 'attacking', 'victory', 'capturing', 'occupied'];
+  const FORMATION_CENTERS = [122.5, 292.5, 461.5, 630.5];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = p => { p = clamp(p); return p * p * (3 - 2 * p); };
   const DEFAULT_FLOW = Object.freeze({ battleSeconds: 8, victorySeconds: .65, captureSeconds: 8, pointsPerSecond: 10, initialPoints: 12, killStarts: [.3, 4.1], killSeconds: .7 });
@@ -43,6 +44,7 @@
     setReady(value = true) { this.ready = value; this.entrance.ready = value; }
     reset(notify = true) {
       this.phase = 'idle'; this.phaseTime = 0; this.formation = 1; this.energy = 120;
+      this.formationSwitchTime = 1; this.formationArrowFrom = FORMATION_CENTERS[1]; this.formationDirection = 0;
       this.killCount = 0; this.manualKill = null; this.suppressedKills = new Set(); this.playedKills = new Set();
       this.paused = false; this.liked = false; this.hud.reset(); this.entrance.restart(); this.phaseSerial++;
       if (notify) this.emit('reset');
@@ -57,10 +59,20 @@
       else this.emit('notice', { text: '侦察完成：科技中心，敌方战力 452,930,964。' });
       return true;
     }
-    chooseFormation(index) { if (this.locked || this.phase !== 'formation' || !Number.isInteger(index) || index < 0 || index > 3) return false; this.formation = index; this.emit('formationchange', { formation: index }); return true; }
+    get formationMotion() {
+      const p = clamp(this.formationSwitchTime / .22), ease = 1 - (1 - p) ** 3;
+      return { arrowX: this.formationArrowFrom + (FORMATION_CENTERS[this.formation] - this.formationArrowFrom) * ease,
+        progress: p, x: this.formationDirection * 12 * Math.sin(Math.PI * p), y: 5 * Math.sin(Math.PI * p), opacity: 1 - .18 * Math.sin(Math.PI * p) };
+    }
+    chooseFormation(index) {
+      if (this.locked || this.phase !== 'formation' || !Number.isInteger(index) || index < 0 || index > 2) return false;
+      if (index === this.formation) return true;
+      this.formationArrowFrom = this.formationMotion.arrowX; this.formationDirection = Math.sign(index - this.formation);
+      this.formation = index; this.formationSwitchTime = 0; this.emit('formationchange', { formation: index }); return true;
+    }
     back() { if (this.locked || this.phase !== 'formation') return false; this.transition('menu'); return true; }
     march() {
-      if (this.locked || this.phase !== 'formation') return false;
+      if (this.locked || this.phase !== 'formation' || this.formation > 2) return false;
       if (this.energy < 10) { this.emit('notice', { text: '能量不足，请先补充能量。' }); return false; }
       this.energy -= 10; this.killCount = 0; this.playedKills.clear(); this.suppressedKills.clear(); this.manualKill = null;
       this.transition('attacking'); this.emit('march', { formation: this.formation }); return true;
@@ -96,7 +108,7 @@
       const scaled = seconds * this.speed;
       const dt = this.entrance.step(scaled);
       if (dt <= 1e-10 || this.entrance.mode === 'preview') return;
-      if (this.phase === 'formation') { this.phaseTime += dt; return; }
+      if (this.phase === 'formation') { this.phaseTime += dt; this.formationSwitchTime += dt; return; }
       this.hud.step(dt);
       for (const event of this.hud.drain()) this.emit('hud', {kind:event.type,text:event.text});
       if (this.relocateActive) this.relocateTime += dt;
@@ -121,7 +133,7 @@
     }
     snapshot() {
       const timed = this.phase === 'attacking' ? this.config.battleSeconds : this.phase === 'capturing' ? this.config.captureSeconds : 0;
-      return { phase: this.phase, phaseTime: this.phaseTime, phaseSerial: this.phaseSerial, formation: this.formation, energy: this.energy, killCount: this.killCount, kill: this.kill, points: this.points,
+      return { phase: this.phase, phaseTime: this.phaseTime, phaseSerial: this.phaseSerial, formation: this.formation, formationMotion: this.formationMotion, energy: this.energy, killCount: this.killCount, kill: this.kill, points: this.points,
         remaining: timed ? Math.max(0, timed - this.phaseTime) : 0, progress: timed ? clamp(this.phaseTime / timed) : ['occupied', 'victory'].includes(this.phase) ? 1 : 0,
         ready: this.ready, paused: this.paused, suspended: this.suspended, locked: this.locked, urgent: this.urgent,
         relocateActive: this.relocateActive, relocateTime: this.relocateTime, entrance: this.entrance.snapshot(), hud: this.hud.snapshot() };

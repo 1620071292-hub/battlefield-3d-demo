@@ -434,11 +434,11 @@
         138,
         137
       ],
-      "source": "主界面-方案1.psd",
+      "source": "敌方城堡.psb",
       "layers": [
-        465
+        466
       ],
-      "notes": "PSD arc normalized to complete track for a live progress mask; urgent track tinted red as requested."
+      "notes": "Original PSD ring radius; material matched to user reference; live arc mask without quarter-turn repetition."
     },
     "timer-red-face": {
       "file": "timer-red-face.webp",
@@ -470,11 +470,11 @@
         138,
         137
       ],
-      "source": "主界面-方案1.psd",
+      "source": "敌方城堡.psb",
       "layers": [
-        475
+        476
       ],
-      "notes": "PSD arc normalized to complete track for a live progress mask; urgent track tinted red as requested."
+      "notes": "Original PSD ring radius; material matched to user reference; live arc mask without quarter-turn repetition."
     },
     "building-popup": {
       "file": "building-popup.webp",
@@ -583,7 +583,7 @@
       "layers": [
         57
       ],
-      "notes": ""
+      "notes": "Original panel with its pointer extracted into a movable layer."
     },
     "formation-energy": {
       "file": "formation-energy.webp",
@@ -671,8 +671,7 @@
       ],
       "source": "选择出征编队.psb",
       "layers": [
-        24,
-        22
+        15
       ],
       "notes": ""
     },
@@ -996,6 +995,198 @@
       "rows": 4,
       "frames": 26,
       "source": "existing combat transparent animation"
+    },
+    "team-yellow-track": {
+      "file": "team-yellow-track.webp",
+      "rect": [
+        361,
+        108,
+        734,
+        126
+      ],
+      "size": [
+        373,
+        18
+      ],
+      "source": "主界面-方案1.psd",
+      "layers": [
+        421
+      ],
+      "notes": ""
+    },
+    "team-yellow-fill": {
+      "file": "team-yellow-fill.webp",
+      "rect": [
+        361,
+        108,
+        734,
+        126
+      ],
+      "size": [
+        373,
+        18
+      ],
+      "source": "主界面-方案1.psd",
+      "layers": [
+        422
+      ],
+      "notes": ""
+    },
+    "formation-1-base": {
+      "file": "formation-1-base.webp",
+      "rect": [
+        35,
+        1386,
+        209,
+        1537
+      ],
+      "size": [
+        174,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        48
+      ],
+      "notes": ""
+    },
+    "formation-1-front": {
+      "file": "formation-1-front.webp",
+      "rect": [
+        35,
+        1386,
+        209,
+        1537
+      ],
+      "size": [
+        174,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        48
+      ],
+      "notes": ""
+    },
+    "formation-2-base": {
+      "file": "formation-2-base.webp",
+      "rect": [
+        205,
+        1386,
+        397,
+        1537
+      ],
+      "size": [
+        192,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        38
+      ],
+      "notes": ""
+    },
+    "formation-2-front": {
+      "file": "formation-2-front.webp",
+      "rect": [
+        205,
+        1386,
+        397,
+        1537
+      ],
+      "size": [
+        192,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        38
+      ],
+      "notes": ""
+    },
+    "formation-3-base": {
+      "file": "formation-3-base.webp",
+      "rect": [
+        373,
+        1386,
+        561,
+        1537
+      ],
+      "size": [
+        188,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        30
+      ],
+      "notes": ""
+    },
+    "formation-3-front": {
+      "file": "formation-3-front.webp",
+      "rect": [
+        373,
+        1386,
+        561,
+        1537
+      ],
+      "size": [
+        188,
+        151
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        30
+      ],
+      "notes": ""
+    },
+    "formation-selection": {
+      "file": "formation-selection.webp",
+      "rect": [
+        207,
+        1416,
+        383,
+        1532
+      ],
+      "size": [
+        176,
+        116
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        43
+      ],
+      "notes": ""
+    },
+    "formation-arrow": {
+      "file": "formation-arrow.webp",
+      "rect": [
+        269,
+        1358,
+        314,
+        1386
+      ],
+      "size": [
+        45,
+        28
+      ],
+      "source": "选择出征编队.psb",
+      "layers": [
+        58
+      ],
+      "notes": "Independent PSD panel pointer; centered on the selected formation."
+    },
+    "relocate-atlas": {
+      "file": "relocate-atlas.png",
+      "size": [
+        720,
+        144
+      ],
+      "columns": 5,
+      "frames": 5,
+      "source": "previous approved relocation handoff",
+      "notes": "Byte-identical original PNG atlas, including color profile."
     }
-  }
+  },
+  "revision": "20261210-r2"
 }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10141c"><title>战斗交互工作台 · 750 × 1624</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151e2b'/%3E%3Cpath d='m7 9 9 5 9-5v14l-9-5-9 5z' fill='%23efbe75'/%3E%3C/svg%3E"><link rel="stylesheet" href="workbench.css"></head>
+<body>
+  <header class="app-header"><div class="identity"><span class="brand-mark" aria-hidden="true">▥</span><div><h1>战斗交互工作台</h1><p>独立场景 <span>／</span> 750 × 1624</p></div></div><div class="header-meta"><span class="source-tag">新版 PSD</span><span id="readyState" class="ready-state"><i></i>准备素材</span></div></header>
+  <main class="workspace">
+    <section class="preview-panel" id="previewPanel" aria-label="战斗场景预览">
+      <div class="preview-toolbar"><span><i class="preview-dot"></i>场景预览</span><div><span id="previewState">界面入场</span><button id="fullscreen" title="全屏预览" aria-label="全屏预览">⤢</button></div></div>
+      <div class="preview-canvas"><div id="battleMount"></div></div>
+      <div class="preview-footer"><span>750 × 1624 <i>·</i> 等比显示</span><span>点击建筑开始 <span class="key">Esc</span> 返回</span></div>
+    </section>
+    <aside class="inspector" aria-label="演示与动画控制">
+      <nav class="inspector-tabs" aria-label="工作台面板"><button data-tab="flow" aria-selected="true">流程与播放</button><button data-tab="entrance" aria-selected="false">入场动画</button><button data-tab="assets" aria-selected="false">资源与接入</button></nav>
+      <section class="tab-panel" data-panel="flow">
+        <div class="current-state"><span class="eyebrow">当前阶段</span><h2 id="phaseTitle">准备战场</h2><p id="phaseDescription">正在载入新版 PSD 资源。</p><div class="phase-meter"><i id="phaseProgress"></i></div><div class="phase-metrics"><span id="phaseTime">—</span><span id="phaseDetail">两次击杀 · 两段 8 秒进度</span></div></div>
+        <div class="playback"><button id="advance" class="primary">点击建筑</button><div class="secondary-actions"><button id="pause">暂停</button><button id="reset">重播全部</button><select id="speed" aria-label="演示速度"><option value="1">1× 速度</option><option value="2">2× 速度</option><option value="4">4× 速度</option></select></div></div>
+        <div class="section-heading"><h3>流程预览</h3><span>点击查看对应阶段</span></div>
+        <ol class="phase-list">
+          <li><button data-phase="idle"><span class="step-number">01</span><span><b>主界面</b><small>保留原入场与控件交互</small></span><i>↗</i></button></li>
+          <li><button data-phase="menu"><span class="step-number">02</span><span><b>敌方城堡</b><small>信息面板 · 双按钮沿圆环滑入</small></span><i>↗</i></button></li>
+          <li><button data-phase="formation"><span class="step-number">03</span><span><b>选择出征编队</b><small>底部四组编队自由切换</small></span><i>↗</i></button></li>
+          <li><button data-phase="attacking"><span class="step-number">04</span><span><b>建筑易主 · 击杀</b><small>8 秒战斗 · 两次击杀 · 胜利上飘</small></span><i>↗</i></button></li>
+          <li><button data-phase="capturing"><span class="step-number">05</span><span><b>已占领 · 进度阶段</b><small>蓝色内发光 · 8 秒占领进度</small></span><i>↗</i></button></li>
+          <li><button data-phase="occupied"><span class="step-number">06</span><span><b>已占领 · 积分阶段</b><small>上升粒子 · 飘动蓝旗 · 积分累积</small></span><i>↗</i></button></li>
+        </ol>
+        <div class="utilities"><div class="section-heading"><h3>特效与检查</h3><span id="fxState">迁城未播放</span></div><div class="utility-grid"><button id="urgent">查看 10 秒红色预警</button><button id="kill">单独播放击杀</button><button id="relocatePlay">播放迁城特效</button><button id="relocateStop">结束迁城特效</button></div><button id="step" class="text-button" disabled>暂停时推进 0.1 秒 →</button></div>
+      </section>
+      <section class="tab-panel" data-panel="entrance" hidden>
+        <div class="section-heading entrance-heading"><div><span class="eyebrow">保留当前参数</span><h2>入场动画</h2></div><span id="saveState" class="saved">已载入</span></div>
+        <p class="panel-help">60 帧 / 秒，支持小数帧。后续九个组件的默认起始帧均为 35。</p>
+        <div class="intro-preview"><div><b id="introFrame">0.0 帧</b><span id="introDuration">—</span></div><input type="range" id="introScrub" min="0" max="1000" value="0" aria-label="入场动画预览帧"><div class="secondary-actions"><button id="introPlay">播放预览</button><button id="introPause">停住</button><button id="introReplay">重播入场</button></div></div>
+        <div class="parameter-table"><div class="parameter-head"><span>组件</span><span>起始帧</span><span>持续帧</span><span>缓动 / 强度</span></div><div id="parameterRows"></div></div>
+        <div class="parameter-actions"><button id="saveParameters" class="primary">保存参数</button><button id="resetParameters">恢复默认</button></div><div class="secondary-actions import-actions"><button id="exportParameters">导出 JSON</button><button id="importParameters">导入 JSON</button><input type="file" id="parameterFile" accept="application/json,.json" hidden></div><p class="panel-note">保存只影响这个独立工作台。拖动预览会冻结战斗，预览末帧保持停住。</p>
+      </section>
+      <section class="tab-panel" data-panel="assets" hidden>
+        <span class="eyebrow">工作台资源</span><h2>新版 PSD 分层资源</h2><p class="panel-help">场景、控件与特效分别管理，后续可以封装为前端直接调用的组件包。</p><div class="asset-sources"><div><b>主界面-方案1</b><span>全部主界面控件 · 时间 2 预警资源</span></div><div><b>敌方城堡</b><span>建筑信息面板 · 两个圆形按钮</span></div><div><b>选择出征编队</b><span>出征弹板 · 四组头像 · 能量栏</span></div><div><b>建筑易主-击杀</b><span>战斗信息 · 击杀 · Victory</span></div><div><b>已占领-前60秒</b><span>按本次要求播放 8 秒占领进度</span></div><div><b>已占领-满60秒</b><span>积分底板 · 粒子 · 小蓝旗</span></div></div>
+        <div class="integration-card"><h3>独立调用入口</h3><pre><code>const demo = BattleWorkbench.mount(
+  document.querySelector('#battle'),
+  { assetBase: './assets/' }
+);
+
+demo.on('march', ({ formation }) =&gt; {
+  // 使用当前选择的编队
+});
+
+demo.pause(true);
+demo.destroy();</code></pre><button id="copyExample">复制调用示例</button></div><p class="panel-note">这一版交付独立工作台与模块源码。正式组件包的框架和发布形式，后续可按你的前端项目确定。</p>
+      </section>
+    </aside>
+  </main>
+  <div class="workbench-toast" id="workbenchToast" role="status" aria-live="polite" hidden></div>
+  <script src="assets.js"></script><script src="defaults.js"></script><script src="entrance.js"></script><script src="hud-model.js"></script><script src="combat-model.js"></script><script src="component.js"></script><script src="workbench.js"></script>
+</body></html>

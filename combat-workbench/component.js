@@ -18,7 +18,7 @@
       this.queueExpanded = true; this.drag = null; this.hover = -1; this.externalSuspended = false; this.destroyed = false;
       this.shadow.innerHTML = `<link rel="stylesheet" href="${escape(new URL('component.css?v=' + (this.assets.revision || '1'), options.baseURL || baseURL).href)}"><div class="viewport"><div class="stage" role="region" aria-label="750 × 1624 战斗演示" data-phase="idle">${this.markup()}</div><div class="loading" role="status">正在准备战场…</div></div>`;
       this.nodes = Object.fromEntries([...this.shadow.querySelectorAll('[data-node]')].map(el => [el.dataset.node, el]));
-      this.stage = this.shadow.querySelector('.stage'); this.loading = this.shadow.querySelector('.loading');
+      this.stage = this.shadow.querySelector('.stage'); this.stage.dataset.entranceOnly = String(!!options.entranceOnly); this.loading = this.shadow.querySelector('.loading');
       this.wire(); this.resize = new ResizeObserver(() => this.fit()); this.resize.observe(host); this.fit();
       this.offNotice = this.model.on('notice', event => this.toast(event.text));
       this.offHud = this.model.on('hud', event => { if (event.kind === 'finish') this.toast(event.text); });
@@ -28,13 +28,37 @@
     record(key) { const r = this.assets.assets[key]; if (!r) throw Error('Unknown asset: ' + key); return r; }
     assetURL(file) { const url = new URL(file, this.assetBase); url.searchParams.set('v', this.assets.revision || '1'); return url.href; }
     rectStyle(rect) { return `left:${rect[0]}px;top:${rect[1]}px;width:${rect[2] - rect[0]}px;height:${rect[3] - rect[1]}px`; }
-    art(key, attrs = '', rect = null) { const r = this.record(key); return `<img ${/\bclass=/.test(attrs) ? '' : 'class="art"'} src="${escape(this.assetURL(r.file))}" alt="" draggable="false" style="${this.rectStyle(rect || r.rect)}" ${attrs}>`; }
+    art(key, attrs = '', rect = null) {
+      const r = this.record(key), stack = this.assets.layered?.[key];
+      if (stack) {
+        const frame = r.rect, target = rect || frame, sx = (target[2]-target[0])/(frame[2]-frame[0]), sy = (target[3]-target[1])/(frame[3]-frame[1]);
+        return `<span ${/\bclass=/.test(attrs) ? '' : 'class="art layer-stack"'} data-component="${key}" style="${this.rectStyle(target)}" ${attrs}>${stack.parts.map(part => {
+          const a=this.record(part), b=a.rect, local=[(b[0]-frame[0])*sx,(b[1]-frame[1])*sy,(b[2]-frame[0])*sx,(b[3]-frame[1])*sy];
+          const node=part==='team-yellow-progress'?' data-node="yellow-progress"':'';
+          return this.art(part, `data-part="${escape(part)}" data-role="${a.role}"${node}`, local);
+        }).join('')}</span>`;
+      }
+      return `<img ${/\bclass=/.test(attrs) ? '' : 'class="art"'} data-asset="${key}" src="${escape(this.assetURL(r.file))}" alt="" draggable="false" style="${this.rectStyle(rect || r.rect)}" ${attrs}>`;
+    }
+    sourceArt(key, attrs, origin) { const r=this.record(key).rect; return this.art(key,attrs,[r[0]-origin[0],r[1]-origin[1],r[2]-origin[0],r[3]-origin[1]]); }
+    sourceText(key, node, origin=[0,0], attrs='') {
+      const t=this.assets.dynamicText[key], st=t.styles.RunArray[0].StyleSheet.StyleSheetData;
+      const family=t.fonts[st.Font || 0].Name.includes('Fine')?'BattleFine':'BattleBlack';
+      const j=t.paragraphs.RunArray[0].ParagraphSheet.Properties.Justification || 0;
+      const color=t.fill || st.FillColor.Values.slice(1).map(v=>Math.round(v*255));
+      const tr=[...t.transform]; tr[0]*=st.HorizontalScale || 1;tr[3]*=st.VerticalScale || 1;tr[4]-=origin[0];tr[5]-=origin[1];
+      const stroke=t.stroke ? `stroke="rgb(${t.stroke.color.join(',')})" stroke-width="${t.stroke.size*2}"` : 'stroke="none"';
+      const fx=t.shadow, fid=`text-shadow-${this.id}-${node}`;
+      const filter=fx?`<defs><filter id="${fid}" x="-30%" y="-50%" width="160%" height="220%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="${fx.size*fx.spread/Math.abs(tr[0])} ${fx.size*fx.spread/Math.abs(tr[3])}"/><feGaussianBlur stdDeviation="${fx.size*(1-fx.spread)/2}"/><feOffset dx="${-Math.cos(fx.angle*Math.PI/180)*fx.distance/tr[0]}" dy="${Math.sin(fx.angle*Math.PI/180)*fx.distance/tr[3]}"/><feFlood flood-color="rgb(${fx.color.join(',')})" flood-opacity="${fx.opacity}"/><feComposite operator="in" in2="SourceAlpha" result="unused"/><feMerge><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`:'';
+      const shadowFilter=filter.replace('<feOffset dx=', '<feOffset result="offsetAlpha" dx=').replace('in2="SourceAlpha" result="unused"','in2="offsetAlpha" result="shadow"').replace('<feMerge><feMergeNode in="SourceGraphic"/>','<feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/>');
+      return `<svg class="source-text" data-text="${key}" data-role="text" width="750" height="1624" aria-hidden="true" ${attrs}>${shadowFilter}<text data-node="${node}" transform="matrix(${tr.join(' ')})" font-family="${family}" font-size="${st.FontSize}" font-weight="400" text-anchor="${j===2?'middle':j===1?'end':'start'}" fill="rgb(${color.join(',')})" ${stroke} ${fx?`filter="url(#${fid})"`:''}>${escape(t.text.trim())}</text></svg>`;
+    }
     hit(name, label, rect, extra = '') { return `<button class="hit" data-action="${name}" aria-label="${escape(label)}" style="${this.rectStyle(rect)}" ${extra}></button>`; }
     markup() {
       let teams = '';
       for (const [i, key] of ['green', 'blue', 'yellow', 'red'].entries()) {
         const r = this.record('team-' + key).rect, right = i > 1;
-        teams += `<button class="team ${right ? 'right' : 'left'}" data-intro="${key}" data-node="team-${key}" data-action="team-${i}" aria-label="为${['绿', '蓝', '黄', '红'][i]}队增加积分" style="${this.rectStyle(r)}">${this.art('team-' + key, 'data-plate', [0, 0, r[2] - r[0], r[3] - r[1]])}<b class="team-score" data-node="score-${key}"></b><span class="team-rate" data-node="rate-${key}"></span>${key === 'yellow' ? this.art('team-yellow-track', 'class="art team-progress"', [0,55,373,73]) + this.art('team-yellow-fill', 'class="art team-progress" data-node="yellow-progress"', [0,55,373,73]) : ''}${this.art('crown', 'class="art crown"', [right ? 128 : 207, -1, right ? 164 : 243, 26])}${key === 'blue' ? this.art('my-team', '', [159, 8, 175, 27]) : ''}</button>`;
+        teams += `<button class="team ${right ? 'right' : 'left'}" data-intro="${key}" data-node="team-${key}" data-action="team-${i}" aria-label="为${['绿', '蓝', '黄', '红'][i]}队增加积分" style="${this.rectStyle(r)}">${this.art('team-' + key, '', [0, 0, r[2] - r[0], r[3] - r[1]])}${this.sourceText('score-'+key,'score-'+key,r)}${this.sourceText('rate-'+key,'rate-'+key,r)}${this.art('crown', 'class="art crown"', [right ? 128 : 207, -1, right ? 164 : 243, 26])}${key === 'blue' ? this.art('my-team', '', [159, 8, 175, 27]) : ''}</button>`;
       }
       return `${this.art('background', 'class="art background"')}
         ${this.hit('building', '点击或按住拖动敌方城堡', [175, 686, 532, 1105], 'data-building')}
@@ -42,16 +66,16 @@
           ${teams}
           <button class="timer" data-intro="timer" data-action="pause" aria-label="暂停或继续回合" style="left:293px;top:48px;width:165px;height:150px">
             ${this.art('timer-base', '', [0, 0, 165, 150])}
-            ${this.art('timer-gold-face', 'data-node="timer-face-gold"', [20, 13, 149, 137])}${this.art('timer-red-face', 'data-node="timer-face-red"', [20, 13, 149, 137])}
-            ${this.art('timer-gold-ring', 'data-node="timer-ring-gold"', [14, 7, 152, 144])}${this.art('timer-red-ring', 'data-node="timer-ring-red"', [14, 7, 152, 144])}
-            <b class="timer-digits" data-node="timer-digits">00:48</b>
+            ${this.sourceArt('timer-gold-face', 'data-node="timer-face-gold"', [293,48])}${this.sourceArt('timer-red-face', 'data-node="timer-face-red"', [293,48])}
+            ${this.sourceArt('timer-gold-ring', 'data-node="timer-ring-gold"', [293,48])}${this.sourceArt('timer-red-ring', 'data-node="timer-ring-red"', [293,48])}
+            ${this.sourceArt('timer-gold-label','data-node="timer-label-gold"',[293,48])}${this.sourceArt('timer-red-label','data-node="timer-label-red"',[293,48])}${this.sourceText('timer-gold','timer-digits',[293,48],'data-node="timer-text-gold"')}${this.sourceText('timer-red','timer-digits-red',[293,48],'data-node="timer-text-red"')}
           </button>
           <section class="march" data-intro="march" style="left:18px;top:202px;width:267px;height:275px">
-            ${this.art('queue-header', '', [0, 0, 267, 49])}${this.hit('queue-toggle', '展开或收起行军队列', [0, 0, 267, 49])}<b class="queue-count" data-node="queue-count">1/4</b>
-            <div data-node="queue-body" class="queue-body">${this.art('queue-body', '', [1, 49, 267, 221])}<div class="queue-fill" data-node="queue-fill"></div><b class="queue-time" data-node="queue-time">00:00:18</b>${this.hit('recall', '召回第一支队伍', [219, 90, 260, 133])}${this.hit('queue-add', '添加行军队列', [1, 143, 267, 221])}</div>
-            ${this.art('scout-row', '', [0, 226, 267, 275])}${this.hit('investigation', '打开侦察报告', [0, 226, 267, 275])}<b class="scout-count">0/1</b>
+            ${this.art('queue-header', '', [0, 0, 267, 49])}${this.hit('queue-toggle', '展开或收起行军队列', [0, 0, 267, 49])}${this.sourceText('queue-count','queue-count',[18,202])}
+            <div data-node="queue-body" class="queue-body">${this.art('queue-body', '', [1, 49, 267, 221])}${this.sourceArt('queue-progress','class="art queue-fill" data-node="queue-fill"',[18,202])}${this.sourceText('queue-time','queue-time',[18,202])}${this.hit('recall', '召回第一支队伍', [219, 90, 260, 133])}${this.hit('queue-add', '添加行军队列', [1, 143, 267, 221])}</div>
+            ${this.art('scout-row', '', [0, 226, 267, 275])}${this.hit('investigation', '打开侦察报告', [0, 226, 267, 275])}${this.sourceText('scout-count','scout-count',[18,202])}
           </section>
-          <button class="troops" data-intro="troops" data-action="troops" aria-label="查看兵力" style="left:508px;top:199px;width:227px;height:55px">${this.art('troops', '', [0, 0, 227, 55])}<b data-node="troops-text">39.8K/56.8K</b></button>
+          <button class="troops" data-intro="troops" data-action="troops" aria-label="查看兵力" style="left:508px;top:199px;width:227px;height:55px">${this.art('troops', '', [0, 0, 227, 55])}${this.sourceText('troops-text','troops-text',[508,199])}</button>
           <button class="minimap" data-intro="minimap" data-action="map" aria-label="查看战场地图" style="left:542px;top:262px;width:193px;height:193px">${this.art('minimap', '', [0, 0, 193, 193])}</button>
           <div class="bottom-hud">
             ${['defense', 'heal', 'relocate', 'mail'].map((key, i) => { const r = this.record(key).rect; return `<button class="hud-icon ${key}" data-intro="${key}" data-action="${key}" aria-label="${['城防设置', '治疗伤兵', '迁城展示', '战场邮件'][i]}" style="${this.rectStyle(r)}">${this.art(key, '', [0, 0, r[2] - r[0], r[3] - r[1]])}${key === 'relocate' ? '<canvas data-node="relocate-canvas" class="relocate-canvas" width="144" height="144"></canvas>' : ''}${key === 'mail' ? '<b class="mail-badge" data-node="mail-badge">3</b>' : ''}</button>`; }).join('')}
@@ -68,8 +92,8 @@
           <svg class="drag-link" data-node="drag-link" viewBox="0 0 750 1624" aria-hidden="true"><path data-node="drag-path"/><circle data-node="drag-dot" r="15"/></svg>
         </div>
         <div class="actor" data-node="actor" hidden>${this.art('garrison')}${this.art('attack-avatar', 'data-node="attack-avatar"')}${this.art('occupation-avatar', 'data-node="occupation-avatar"')}
-          <div class="capture-info" data-node="capture-info">${this.art('attack-plate', 'data-node="attack-plate"')}${this.art('occupation-plate', 'data-node="occupation-plate"')}<div class="capture-inner-glow" data-node="capture-glow"></div>${this.art('gain-icon')}<b class="gain-label">+10/s</b>${this.art('capture-bar')}<div class="capture-fill" data-node="capture-fill"></div><b class="capture-time" data-node="capture-time">00:00:08</b><b class="building-name" style="top:1129px">Tech Center</b></div>
-          <div class="occupied-info" data-node="occupied-info">${this.art('score-plate')}<canvas class="score-particles" data-node="score-particles" width="256" height="170"></canvas>${this.art('score-flag')}<b class="score-total" data-node="score-total">12</b><b class="building-name" style="top:1105px">Tech Center</b></div>
+          <div class="capture-info" data-node="capture-info">${this.art('attack-plate', 'data-node="attack-plate"')}${this.art('occupation-plate', 'data-node="occupation-plate"')}<div class="capture-inner-glow" data-node="capture-glow"></div>${this.art('gain-icon')}${this.sourceText('gain-label','gain-label')}${this.art('capture-bar')}<div class="capture-fill" data-node="capture-fill"></div>${this.sourceText('capture-time','capture-time')}${this.sourceText('capture-name','capture-name')}</div>
+          <div class="occupied-info" data-node="occupied-info">${this.art('score-plate')}<canvas class="score-particles" data-node="score-particles" width="256" height="170"></canvas>${this.art('score-flag')}${this.sourceText('score-total','score-total')}${this.sourceText('occupied-name','occupied-name')}</div>
           <canvas class="small-flag" data-node="small-flag" width="90" height="100"></canvas>
         </div>
         <canvas class="kill-canvas" data-node="kill-canvas" width="456" height="200" hidden></canvas>${this.art('kill-badge', 'data-node="kill-static" hidden')}${this.art('victory', 'data-node="victory" hidden')}
@@ -77,28 +101,30 @@
           <button class="formation-back" data-action="back">‹ 返回建筑</button>${this.art('formation-backdrop')}<div class="formation-panel-motion" data-node="formation-panel-motion">${this.art('formation-panel')}${this.art('formation-arrow', 'data-node="formation-arrow"')}
           ${this.hit('march', 'MARCH OUT，派出选中的编队', [255, 1235, 498, 1340])}${this.hit('formation-settings', '查看当前编队设置', [568, 1248, 641, 1327])}
           </div>${[1, 2, 3, 4].map(n => { const key = 'formation-' + n, r = this.record(n === 4 ? key : key + '-base').rect, center = [122.5,292.5,461.5,630.5][n-1]; return `<button class="formation-choice" data-action="formation-${n - 1}" data-node="formation-${n - 1}" aria-label="${n === 4 ? '第 4 编队已锁定' : '选择第 ' + n + ' 编队'}" aria-pressed="false" ${n === 4 ? 'disabled aria-disabled="true"' : ''} style="${this.rectStyle(r)}">${n === 4 ? this.art(key, '', [0,0,r[2]-r[0],r[3]-r[1]]) : this.art(key + '-base', 'class="art formation-base"', [0,0,r[2]-r[0],r[3]-r[1]]) + this.art('formation-selection', 'class="art formation-selection"', [center-85.5-r[0],1416-r[1],center+90.5-r[0],1532-r[1]]) + this.art(key + '-front', 'class="art formation-front"', [0,0,r[2]-r[0],r[3]-r[1]])}</button>`; }).join('')}
-          ${this.art('formation-energy')}${this.hit('energy', '补充编队能量', [571, 1536, 632, 1602])}<b class="formation-energy-value" data-node="energy">120</b><span class="formation-caption" data-node="formation-caption">当前选择：编队 2</span>
+          ${this.art('formation-energy')}${this.hit('energy', '补充编队能量', [571, 1536, 632, 1602])}${this.sourceText('energy','energy')}<span class="formation-caption" data-node="formation-caption">当前选择：编队 2</span>
         </div>
         <div class="modal-layer" data-node="modal" hidden><button class="modal-backdrop" data-action="modal-close" aria-label="关闭弹窗"></button><section class="aux-panel" role="dialog" aria-modal="true" aria-labelledby="aux-title-${this.id}"><button class="aux-close" data-action="modal-close" aria-label="关闭">×</button><h2 id="aux-title-${this.id}" data-node="modal-title"></h2><div class="aux-body" data-node="modal-body"></div><div class="aux-actions" data-node="modal-actions"></div></section></div>
         <div class="toast" data-node="toast" role="status" aria-live="polite" hidden></div>`;
     }
     async load() {
       try {
-        await Promise.all(Object.entries(this.assets.assets).map(async ([key, value]) => {
+        const used = new Set([...this.shadow.querySelectorAll('[data-asset]')].map(node => node.dataset.asset));
+        for (const key of ['small-flag','kill-atlas','relocate-atlas','minimap']) used.add(key);
+        await Promise.all(Object.entries(this.assets.assets).filter(([key])=>used.has(key)).map(async ([key, value]) => {
           const img = new Image(); img.src = this.assetURL(value.file); await img.decode(); this.images.set(key, img);
         }));
         const link = this.shadow.querySelector('link');
         if (!link.sheet) await new Promise((resolve, reject) => { link.onload = resolve; link.onerror = () => reject(Error('样式载入失败')); });
         await Promise.all(['Black', 'Fine'].map(name => { const face = new FontFace('Battle' + name, `url("${new URL('fonts/' + name + '.ttf', this.assetBase).href}")`); return face.load().then(f => document.fonts.add(f)); }));
         if (this.destroyed) return this;
-        this.model.setReady(); this.loading.hidden = true; this.render(); this.model.emit('ready'); return this;
+        this.model.setReady(); if (this.options.entranceOnly) this.model.entrance.play(); this.loading.hidden = true; this.render(); this.model.emit('ready'); return this;
       } catch (error) { this.loading.textContent = '素材载入失败，请刷新重试。'; this.model.emit('error', { message: error.message }); throw error; }
     }
     wire() {
       const signal = this.abort.signal;
       this.shadow.addEventListener('click', e => {
         const target = e.target.closest('[data-action]'); if (!target || target.disabled) return;
-        const action = target.dataset.action;
+        if (this.options.entranceOnly) return; const action = target.dataset.action;
         if (action === 'close-building' && this.justDragged) { this.justDragged = false; return; }
         this.action(action);
       }, { signal });
@@ -119,6 +145,7 @@
     trapFocus(e, container) { const focus = [...container.querySelectorAll('button,input,textarea')].filter(el => !el.disabled && el.offsetParent !== null); const i = focus.indexOf(this.shadow.activeElement); if (e.shiftKey && i <= 0) { focus.at(-1)?.focus(); e.preventDefault(); } else if (!e.shiftKey && i === focus.length - 1) { focus[0]?.focus(); e.preventDefault(); } }
     point(e) { const r = this.stage.getBoundingClientRect(); return { x: (e.clientX - r.left) * 750 / r.width, y: (e.clientY - r.top) * 1624 / r.height }; }
     pointerDown(e) {
+      if (this.options.entranceOnly) return;
       if (e.button !== 0 || e.isPrimary === false || e.target.closest('button')?.disabled || this.model.locked || !this.nodes.modal.hidden) return;
       const p = this.point(e), action = e.target.closest('[data-action]')?.dataset.action;
       if ((action === 'building' || (action === 'close-building' && p.x > 175 && p.x < 532 && p.y > 686 && p.y < 1040)) && this.model.openBuilding()) {
@@ -187,7 +214,7 @@
     toast(text) { this.nodes.toast.textContent = text; this.nodes.toast.hidden = false; this.toastTime = 2.6; }
     fit() { const r = this.host.getBoundingClientRect(); const scale = Math.max(.01, Math.min(r.width / 750, r.height / 1624)); this.stage.style.transform = `translate(-50%,-50%) scale(${scale})`; this.scale = scale; }
     setText(key, value) { if (this.lastText.get(key) === value) return; this.nodes[key].textContent = value; this.lastText.set(key, value); }
-    show(key, value) { this.nodes[key].hidden = !value; }
+    show(key, value) { const node=this.nodes[key]; node.hidden = !value; node.toggleAttribute?.('hidden', !value); }
     loop(time) {
       if (this.destroyed) return;
       const delta = Math.min(.12, Math.max(0, (time - this.last) / 1000)); this.last = time; this.model.step(delta);
@@ -201,10 +228,10 @@
       ['green', 'blue', 'yellow', 'red'].forEach((key, i) => { this.setText('score-' + key, Math.floor(m.hud.scores[i]).toLocaleString('en-US')); this.setText('rate-' + key, '+' + Math.floor(m.hud.rates[i]) + '/s'); this.nodes['team-' + key].classList.toggle('leader', m.hud.leader === i); });
       const remain = Math.max(0, m.hud.duration - m.hud.elapsed), mask = `conic-gradient(#000 0deg ${remain / m.hud.duration * 360}deg,transparent ${remain / m.hud.duration * 360}deg 360deg)`;
       this.nodes['yellow-progress'].style.clipPath = `inset(0 ${100 * (1 - clamp(m.hud.scores[2] / Math.max(...m.hud.scores)))}% 0 0)`;
-      this.setText('timer-digits', '00:' + String(Math.ceil(remain)).padStart(2, '0'));
-      for (const color of ['gold', 'red']) { this.show('timer-face-' + color, (color === 'red') === m.urgent); this.show('timer-ring-' + color, (color === 'red') === m.urgent); this.nodes['timer-ring-' + color].style.maskImage = mask; this.nodes['timer-ring-' + color].style.webkitMaskImage = mask; }
-      this.setText('queue-count', m.hud.queues.length + '/4'); const queue = m.hud.queues[0]; this.setText('queue-time', queue ? '00:00:' + String(Math.ceil(queue.remaining)).padStart(2, '0') : 'READY'); this.nodes['queue-fill'].style.width = (queue ? 128 * (1 - queue.remaining / queue.total) : 0) + 'px'; this.show('queue-body', this.queueExpanded);
-      this.setText('troops-text', (m.hud.troops / 1000).toFixed(1) + 'K/56.8K'); this.setText('mail-badge', m.hud.unread ? String(m.hud.unread) : ''); this.setText('chat-lines', m.hud.messages.slice(-3).map(v => v.name + ': ' + v.text).join('\n'));
+      this.setText('timer-digits', '00:' + String(Math.ceil(remain)).padStart(2, '0')); this.setText('timer-digits-red', '00:' + String(Math.ceil(remain)).padStart(2, '0'));
+      for (const color of ['gold', 'red']) { this.show('timer-label-'+color,(color==='red')===m.urgent); this.show('timer-text-'+color,(color==='red')===m.urgent); this.show('timer-face-' + color, (color === 'red') === m.urgent); this.show('timer-ring-' + color, (color === 'red') === m.urgent); const node=this.nodes['timer-ring-'+color], r=this.record('timer-'+color+'-ring').rect; const ringMask=`conic-gradient(from 0deg at ${375.5-r[0]}px ${123-r[1]}px,#000 0deg ${remain/m.hud.duration*360}deg,transparent ${remain/m.hud.duration*360}deg 360deg)`; node.style.maskImage=ringMask;node.style.webkitMaskImage=ringMask; }
+      this.setText('queue-count', m.hud.queues.length + '/4'); const queue = m.hud.queues[0]; this.setText('queue-time', queue ? '00:00:' + String(Math.ceil(queue.remaining)).padStart(2, '0') : 'READY'); this.nodes['queue-fill'].style.clipPath = `inset(0 ${queue ? 100 * queue.remaining / queue.total : 100}% 0 0)`; this.show('queue-body', this.queueExpanded);
+      this.setText('troops-text', (m.hud.troops / 1000).toFixed(1) + 'K/56.8K'); this.setText('mail-badge', m.hud.unread ? String(m.hud.unread) : ''); const chat=m.hud.messages.slice(-3).map(v=>`<span>${v.name==='MUMU'?'<em>'+escape(v.name)+'</em>':escape(v.name)}: ${escape(v.text)}</span>`).join(''); if(this.lastText.get('chat-lines')!==chat){this.nodes['chat-lines'].innerHTML=chat;this.lastText.set('chat-lines',chat);}
       this.show('building-menu', phase === 'menu'); this.show('formation', phase === 'formation'); this.show('actor', ['attacking', 'victory', 'capturing', 'occupied'].includes(phase));
       const entered = 1 - (1 - clamp(m.phaseTime / .2)) ** 3;
       this.nodes['building-popup'].style.opacity = entered; this.nodes['building-popup'].style.transform = `translateY(${(1 - entered) * 14}px) scale(${.97 + .03 * entered})`;
@@ -226,7 +253,7 @@
       this.show('small-flag', phase === 'occupied'); if (phase === 'occupied') { this.drawScore(m.phaseTime); this.drawFlag(m.phaseTime); }
       this.show('victory', phase === 'victory'); if (phase === 'victory') { const p = m.phaseTime / m.config.victorySeconds, enter = smooth(m.phaseTime / .1); this.nodes.victory.style.opacity = enter * (1 - smooth((p - .26) / .74)); this.nodes.victory.style.transform = `translateY(${20 * (1 - enter) -  60 * smooth(p)}px) scale(${.9 + .1 * enter})`; }
       this.drawKill(s.kill); this.drawRelocation(m.relocateTime, m.relocateActive);
-      const formation = phase === 'formation'; this.shadow.querySelectorAll('.hud [data-action]').forEach(button => { button.disabled = button.dataset.action === 'pause' ? !m.ready || !s.entrance.done : m.locked || formation; });
+      const formation = phase === 'formation'; this.shadow.querySelectorAll('.hud [data-action]').forEach(button => { button.disabled = this.options.entranceOnly || (button.dataset.action === 'pause' ? !m.ready || !s.entrance.done : m.locked || formation); });
       this.host.dataset.phase = phase; this.host.dataset.formation = m.formation; this.host.dataset.killCount = m.killCount; this.host.dataset.points = m.points; this.host.dataset.bottomUi = formation ? 'hidden' : 'visible';
     }
     drawKill(state) {
@@ -277,5 +304,5 @@
     configureEntrance(config) { this.model.entrance.configure(config); }
     destroy() { if (this.destroyed) return; this.destroyed = true; cancelAnimationFrame(this.frame); this.abort.abort(); this.resize.disconnect(); this.offNotice(); this.offHud(); this.offPhase(); this.model.destroy(); this.shadow.replaceChildren(); this.images.clear(); }
   }
-  root.BattleWorkbench = Object.freeze({ version: '1.0.0', width: 750, height: 1624, labels, mount: (host, options) => new CombatView(host, options) });
+  root.BattleWorkbench = Object.freeze({ version: '1.1.0', width: 750, height: 1624, labels, mount: (host, options) => new CombatView(host, options) });
 })(window);

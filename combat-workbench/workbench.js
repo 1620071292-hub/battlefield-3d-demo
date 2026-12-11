@@ -5,6 +5,18 @@
   function notice(text) { $('workbenchToast').textContent = text; $('workbenchToast').hidden = false; toastUntil = performance.now() + 3400; }
   try { const saved = localStorage.getItem(key); if (saved) entrance = DesignEntranceCore.validateConfig(JSON.parse(saved)); } catch (_) { notice('已使用工程默认入场参数。'); }
   const demo = BattleWorkbench.mount($('battleMount'), { entrance }); window.combatWorkbench = demo;
+  const intro = BattleWorkbench.mount($('entranceMount'), { entrance, entranceOnly:true }); window.entranceWorkbench = intro;
+  let view = 'combat'; intro.suspend(true);
+  function configureBoth(config) { demo.configureEntrance(config); intro.configureEntrance(config); }
+  function changeView(next) {
+    view=next; const isIntro=next==='entrance'; demo.suspend(isIntro);intro.suspend(!isIntro);
+    $('battleMount').hidden=isIntro;$('entranceMount').hidden=!isIntro;
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===view));
+    document.querySelector('[data-tab=flow]').hidden=isIntro;document.querySelector('[data-tab=entrance]').hidden=!isIntro;
+    $('viewTitle').textContent=isIntro?'主界面入场动画':'战斗交互';changeTab(isIntro?'entrance':'flow');
+    requestAnimationFrame(()=>{(isIntro?intro:demo).fit();});
+  }
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));
   const names = { timer: '倒计时', blue: '蓝队', yellow: '黄队', green: '绿队', red: '红队', march: '行军队列', troops: '兵力', minimap: '小地图', chat: '聊天', base: '基地', defense: '城防', heal: '治疗', relocate: '迁城', mail: '邮件' };
   const descriptions = {
     idle: '点击中央建筑查看信息，或按住建筑拖向红色战斗按钮。',
@@ -43,21 +55,21 @@
     document.querySelectorAll('[data-track]').forEach(row => { const t = {}; for (const field of ['start', 'duration', 'strength']) t[field] = Number(row.querySelector(`[data-value=${field}]`).value); t.easing = row.querySelector('[data-value=easing]').value; t.curve = [...row.querySelectorAll('[data-curve]')].map(i => Number(i.value)); config.tracks[row.dataset.track] = t; });
     return DesignEntranceCore.validateConfig(config);
   }
-  function apply() { try { const config = read(); demo.configureEntrance(config); return config; } catch (error) { notice(error.message); return null; } }
+  function apply() { try { const config = read(); configureBoth(config); return config; } catch (error) { notice(error.message); return null; } }
   function saved() { dirty = false; $('saveState').textContent = '已保存'; $('saveState').classList.remove('dirty'); }
   populate(entrance);
   $('saveParameters').onclick = () => { const config = apply(); if (!config) return; try { localStorage.setItem(key, JSON.stringify(config)); saved(); notice('入场参数已保存，下次打开这个工作台仍会保留'); } catch (_) { notice('当前浏览器无法保存本地设置，请导出 JSON 留存。'); } };
-  $('resetParameters').onclick = () => { entrance = JSON.parse(JSON.stringify(defaults)); demo.configureEntrance(entrance); populate(entrance); try { localStorage.removeItem(key); } catch (_) {} saved(); $('saveState').textContent = '工程默认'; notice('已恢复九个组件从第 35 帧入场的默认参数'); };
-  $('introScrub').oninput = e => { if (dirty && !apply()) return; demo.model.seekEntrance(Number(e.target.value) / 1000 * demo.model.entrance.duration); };
-  $('introPlay').onclick = () => { if (!apply()) return; demo.model.paused = false; demo.model.entrance.play(); };
-  $('introPause').onclick = () => demo.model.entrance.pause();
-  $('introReplay').onclick = () => { if (!apply()) return; demo.model.paused = false; demo.model.replayEntrance(); };
+  $('resetParameters').onclick = () => { entrance = JSON.parse(JSON.stringify(defaults)); configureBoth(entrance); populate(entrance); try { localStorage.removeItem(key); } catch (_) {} saved(); $('saveState').textContent = '工程默认'; notice('已恢复九个组件从第 35 帧入场的默认参数'); };
+  $('introScrub').oninput = e => { if (dirty && !apply()) return; intro.model.seekEntrance(Number(e.target.value) / 1000 * intro.model.entrance.duration); };
+  $('introPlay').onclick = () => { if (!apply()) return; intro.model.paused = false; intro.model.entrance.play(); };
+  $('introPause').onclick = () => intro.model.entrance.pause();
+  $('introReplay').onclick = () => { if (!apply()) return; intro.model.paused = false; intro.model.seekEntrance(0); intro.model.entrance.play(); };
   function download(name, value) { const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   $('exportParameters').onclick = () => { const config = apply(); if (config) download('战斗工作台-入场参数.json', config); };
   $('importParameters').onclick = () => $('parameterFile').click();
-  $('parameterFile').onchange = async e => { const file = e.target.files[0]; if (!file) return; try { const config = DesignEntranceCore.validateConfig(JSON.parse(await file.text())); demo.configureEntrance(config); populate(config); dirty = true; $('saveState').textContent = '待保存'; $('saveState').classList.add('dirty'); notice('参数已导入，可预览后保存'); } catch (error) { notice(error.message || '参数文件无效'); } e.target.value = ''; };
+  $('parameterFile').onchange = async e => { const file = e.target.files[0]; if (!file) return; try { const config = DesignEntranceCore.validateConfig(JSON.parse(await file.text())); configureBoth(config); populate(config); dirty = true; $('saveState').textContent = '待保存'; $('saveState').classList.add('dirty'); notice('参数已导入，可预览后保存'); } catch (error) { notice(error.message || '参数文件无效'); } e.target.value = ''; };
   $('copyExample').onclick = async () => { try { await navigator.clipboard.writeText(document.querySelector('.integration-card code').textContent); notice('调用示例已复制'); } catch (_) { notice('可以直接选中示例文字复制。'); } };
-  demo.ready.then(() => { $('readyState').classList.add('ready'); $('readyState').lastChild.textContent = '已就绪'; }).catch(error => { $('readyState').textContent = '载入失败'; notice(error.message); });
+  Promise.all([demo.ready,intro.ready]).then(() => { $('readyState').classList.add('ready'); $('readyState').lastChild.textContent = '已就绪'; }).catch(error => { $('readyState').textContent = '载入失败'; notice(error.message); });
   const phaseMap = { victory: 'attacking' }; let lastUI = 0;
   function sync(time) {
     if (time - lastUI > 80) {
@@ -70,7 +82,7 @@
       $('phaseTime').textContent = ['attacking', 'capturing'].includes(s.phase) ? s.remaining.toFixed(1) + ' 秒' : s.phase === 'occupied' ? s.points.toLocaleString('en-US') + ' 积分' : s.phase === 'formation' ? '编队 ' + (s.formation + 1) + ' / 3 · 第四组锁定' : s.phase === 'menu' ? '双按钮 · 0.24 秒滑入' : '750 × 1624';
       $('phaseDetail').textContent = ['attacking', 'victory'].includes(s.phase) ? `击杀 ${s.killCount} / 2` : s.phase === 'capturing' ? '进度走满后开始计分' : s.phase === 'occupied' ? '+10 / 秒' : '入场不消耗回合时间';
       document.querySelectorAll('.phase-list [data-phase]').forEach(b => { const active = b.dataset.phase === (phaseMap[s.phase] || s.phase); b.classList.toggle('current', active); b.setAttribute('aria-current', active ? 'step' : 'false'); });
-      $('introFrame').textContent = (s.entrance.elapsed * 60).toFixed(1) + ' 帧'; $('introDuration').textContent = '共 ' + (s.entrance.duration * 60).toFixed(1) + ' 帧'; if (document.activeElement !== $('introScrub')) $('introScrub').value = s.entrance.elapsed / s.entrance.duration * 1000;
+      const e=intro.snapshot().entrance; $('introFrame').textContent = (e.elapsed * 60).toFixed(1) + ' 帧'; $('introDuration').textContent = '共 ' + (e.duration * 60).toFixed(1) + ' 帧'; if (document.activeElement !== $('introScrub')) $('introScrub').value = e.elapsed / e.duration * 1000; if(view==='entrance') $('previewState').textContent=e.playing?'正在播放入场':e.done?'入场末帧':'预览已停住';
       $('fxState').textContent = s.relocateActive ? '迁城持续播放' : '迁城未播放';
       if (time > toastUntil) $('workbenchToast').hidden = true;
     }

@@ -8,3 +8,21 @@
 .modal-layer{position:absolute;inset:0;z-index:30}.modal-backdrop{position:absolute;inset:0;width:100%;height:100%;background:#06102099;backdrop-filter:blur(3px)}.aux-panel{position:absolute;left:65px;top:460px;width:620px;padding:34px;border:1px solid #6482a34a;border-radius:18px;background:#172637;box-shadow:0 20px 100px #0007;color:#eef6fe}.aux-panel h2{margin:0 45px 24px 0;font-size:30px}.aux-close{position:absolute;right:20px;top:15px;font-size:38px;color:#a5bfd8}.aux-body{font-size:24px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.aux-actions{display:flex;gap:12px;margin-top:26px}.aux-actions:empty{display:none}.aux-actions button{padding:10px 24px;border:1px solid #6686a5;border-radius:7px;background:#314e6a;font-size:22px}.aux-actions button[aria-pressed=true]{background:#397eae}.aux-actions input{min-width:0;flex:1;padding:10px;background:#0b1928;border:1px solid #607b95;border-radius:7px;color:white;font-size:22px}.modal-map{display:block;width:250px;height:250px;margin:22px auto 0}.toast{position:absolute;left:100px;top:1180px;width:550px;z-index:50;padding:19px 25px;background:#152735ed;border:1px solid #8cc4e34a;border-radius:12px;color:#f3faff;font-size:23px;line-height:1.5;text-align:center;box-shadow:0 5px 20px #0003}.loading{position:absolute;inset:0;z-index:100;display:grid;place-items:center;color:#c7d2e3;background:#11151cf5;font-size:15px}
 .team[data-node=team-yellow],.team[data-node=team-blue]{z-index:2}
 @media(prefers-reduced-motion:reduce){.team .art[data-plate],.formation-choice{transition:none}}
+
+/* Native PSD pieces keep independent geometry, text and artwork layers. */
+:host{font-synthesis:none}b{font-weight:400}.layer-stack{overflow:visible;pointer-events:none}
+.source-text{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;font-synthesis:none;max-width:none}
+
+.team .art[data-role=plate]{transition:width .18s,left .18s}
+.team.leader.left [data-part$="-plate"]{width:385px!important;left:-12px!important}
+.team.leader.right [data-part$="-plate"]{width:385px!important}
+.queue-fill{background:none;border-radius:0;height:28px;max-width:none}
+.chat-lines{font:22.035px/31px BattleFine,Arial,sans-serif;top:35px;color:#fff;transform:scaleY(.95);transform-origin:top left}
+
+
+.stage[data-entrance-only=true] .hud button,.stage[data-entrance-only=true] [data-building]{pointer-events:none;cursor:default}
+
+.source-text text{paint-order:stroke fill;stroke-linejoin:round}
+
+.chat-lines>span{display:block}.chat-lines em{font-style:normal;color:#ffc444}
+

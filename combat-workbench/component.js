@@ -49,8 +49,7 @@
       const tr=[...t.transform]; tr[0]*=st.HorizontalScale || 1;tr[3]*=st.VerticalScale || 1;tr[4]-=origin[0];tr[5]-=origin[1];
       const stroke=t.stroke ? `stroke="rgb(${t.stroke.color.join(',')})" stroke-width="${t.stroke.size*2}"` : 'stroke="none"';
       const fx=t.shadow, fid=`text-shadow-${this.id}-${node}`;
-      const filter=fx?`<defs><filter id="${fid}" x="-30%" y="-50%" width="160%" height="220%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="${fx.size*fx.spread/Math.abs(tr[0])} ${fx.size*fx.spread/Math.abs(tr[3])}"/><feGaussianBlur stdDeviation="${fx.size*(1-fx.spread)/2}"/><feOffset dx="${-Math.cos(fx.angle*Math.PI/180)*fx.distance/tr[0]}" dy="${Math.sin(fx.angle*Math.PI/180)*fx.distance/tr[3]}"/><feFlood flood-color="rgb(${fx.color.join(',')})" flood-opacity="${fx.opacity}"/><feComposite operator="in" in2="SourceAlpha" result="unused"/><feMerge><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`:'';
-      const shadowFilter=filter.replace('<feOffset dx=', '<feOffset result="offsetAlpha" dx=').replace('in2="SourceAlpha" result="unused"','in2="offsetAlpha" result="shadow"').replace('<feMerge><feMergeNode in="SourceGraphic"/>','<feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/>');
+      const shadowFilter=fx?`<defs><filter id="${fid}" x="-30%" y="-50%" width="160%" height="220%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="${fx.size*fx.spread/Math.abs(tr[0])} ${fx.size*fx.spread/Math.abs(tr[3])}"/><feGaussianBlur stdDeviation="${fx.size*(1-fx.spread)/2}"/><feOffset result="offsetAlpha" dx="${-Math.cos(fx.angle*Math.PI/180)*fx.distance/tr[0]}" dy="${Math.sin(fx.angle*Math.PI/180)*fx.distance/tr[3]}"/><feFlood flood-color="rgb(${fx.color.join(',')})" flood-opacity="${fx.opacity}"/><feComposite operator="in" in2="offsetAlpha" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`:'';
       return `<svg class="source-text" data-text="${key}" data-role="text" width="750" height="1624" aria-hidden="true" ${attrs}>${shadowFilter}<text data-node="${node}" transform="matrix(${tr.join(' ')})" font-family="${family}" font-size="${st.FontSize}" font-weight="400" text-anchor="${j===2?'middle':j===1?'end':'start'}" fill="rgb(${color.join(',')})" ${stroke} ${fx?`filter="url(#${fid})"`:''}>${escape(t.text.trim())}</text></svg>`;
     }
     hit(name, label, rect, extra = '') { return `<button class="hit" data-action="${name}" aria-label="${escape(label)}" style="${this.rectStyle(rect)}" ${extra}></button>`; }
@@ -58,7 +57,10 @@
       let teams = '';
       for (const [i, key] of ['green', 'blue', 'yellow', 'red'].entries()) {
         const r = this.record('team-' + key).rect, right = i > 1;
-        teams += `<button class="team ${right ? 'right' : 'left'}" data-intro="${key}" data-node="team-${key}" data-action="team-${i}" aria-label="为${['绿', '蓝', '黄', '红'][i]}队增加积分" style="${this.rectStyle(r)}">${this.art('team-' + key, '', [0, 0, r[2] - r[0], r[3] - r[1]])}${this.sourceText('score-'+key,'score-'+key,r)}${this.sourceText('rate-'+key,'rate-'+key,r)}${this.art('crown', 'class="art crown"', [right ? 128 : 207, -1, right ? 164 : 243, 26])}${key === 'blue' ? this.art('my-team', '', [159, 8, 175, 27]) : ''}</button>`;
+        const score=this.assets.dynamicText['score-'+key].bbox, blueScore=this.assets.dynamicText['score-blue'].bbox;
+        const crownOrigin=[r[0]-score[0]+blueScore[0],r[1]-score[1]+blueScore[1]];
+        const plateWidth=this.record('team-'+key+'-plate').size[0];
+        teams += `<button class="team ${right ? 'right' : 'left'}" data-intro="${key}" data-node="team-${key}" data-action="team-${i}" aria-label="为${['绿', '蓝', '黄', '红'][i]}队增加积分" style="${this.rectStyle(r)};--lead-scale:${1+12/plateWidth}">${this.art('team-' + key, '', [0, 0, r[2] - r[0], r[3] - r[1]])}${this.sourceText('score-'+key,'score-'+key,r)}${this.sourceText('rate-'+key,'rate-'+key,r)}${this.sourceArt('crown','class="art crown"',crownOrigin)}${key === 'blue' ? this.sourceArt('my-team','',r) : ''}</button>`;
       }
       return `${this.art('background', 'class="art background"')}
         ${this.hit('building', '点击或按住拖动敌方城堡', [175, 686, 532, 1105], 'data-building')}
@@ -66,7 +68,7 @@
           ${teams}
           <button class="timer" data-intro="timer" data-action="pause" aria-label="暂停或继续回合" style="left:293px;top:48px;width:165px;height:150px">
             ${this.art('timer-base', '', [0, 0, 165, 150])}
-            ${this.sourceArt('timer-gold-face', 'data-node="timer-face-gold"', [293,48])}${this.sourceArt('timer-red-face', 'data-node="timer-face-red"', [293,48])}
+            ${this.sourceArt('timer-red-face', 'data-node="timer-face-red"', [293,48])}
             ${this.sourceArt('timer-gold-ring', 'data-node="timer-ring-gold"', [293,48])}${this.sourceArt('timer-red-ring', 'data-node="timer-ring-red"', [293,48])}
             ${this.sourceArt('timer-gold-label','data-node="timer-label-gold"',[293,48])}${this.sourceArt('timer-red-label','data-node="timer-label-red"',[293,48])}${this.sourceText('timer-gold','timer-digits',[293,48],'data-node="timer-text-gold"')}${this.sourceText('timer-red','timer-digits-red',[293,48],'data-node="timer-text-red"')}
           </button>
@@ -79,8 +81,8 @@
           <button class="minimap" data-intro="minimap" data-action="map" aria-label="查看战场地图" style="left:542px;top:262px;width:193px;height:193px">${this.art('minimap', '', [0, 0, 193, 193])}</button>
           <div class="bottom-hud">
             ${['defense', 'heal', 'relocate', 'mail'].map((key, i) => { const r = this.record(key).rect; return `<button class="hud-icon ${key}" data-intro="${key}" data-action="${key}" aria-label="${['城防设置', '治疗伤兵', '迁城展示', '战场邮件'][i]}" style="${this.rectStyle(r)}">${this.art(key, '', [0, 0, r[2] - r[0], r[3] - r[1]])}${key === 'relocate' ? '<canvas data-node="relocate-canvas" class="relocate-canvas" width="144" height="144"></canvas>' : ''}${key === 'mail' ? '<b class="mail-badge" data-node="mail-badge">3</b>' : ''}</button>`; }).join('')}
-            <button class="chat" data-intro="chat" data-action="chat" aria-label="打开联盟聊天" style="left:15px;top:1464px;width:724px;height:144px">${this.art('chat', '', [0, 0, 724, 144])}<span data-node="chat-lines" class="chat-lines"></span></button>
-            <button class="base" data-intro="base" data-action="base" aria-label="返回基地" style="left:13px;top:1476px;width:141px;height:132px">${this.art('base', '', [0, 0, 141, 132])}</button>
+            <button class="chat" data-intro="chat" data-action="chat" aria-label="打开联盟聊天" style="${this.rectStyle(this.record('chat').rect)}">${this.sourceArt('chat','',this.record('chat').rect)}<span class="chat-messages">${[0,1,2].map(i=>this.sourceText('chat-'+i,'chat-'+i,this.record('chat').rect)).join('')}</span></button>
+            <button class="base" data-intro="base" data-action="base" aria-label="返回基地" style="${this.rectStyle(this.record('base').rect)}">${this.sourceArt('base','',this.record('base').rect)}</button>
           </div>
         </div>
         <div class="building-menu" data-node="building-menu" hidden>
@@ -203,7 +205,7 @@
     modal(kind, title, text) {
       this.modalReturn = this.shadow.activeElement; this.nodes['modal-title'].textContent = title; this.nodes['modal-body'].textContent = text; this.nodes['modal-actions'].replaceChildren();
       if (kind === 'mail') this.model.hud.unread = 0;
-      if (kind === 'map') { const img = new Image(); img.src = this.images.get('minimap').src; img.alt = '战场小地图'; img.className = 'modal-map'; this.nodes['modal-body'].append(img); }
+      if (kind === 'map') { const img = document.createElement('img'); img.src = this.images.get('minimap').src; img.alt = '战场小地图'; img.className = 'modal-map'; this.nodes['modal-body'].append(img); }
       if (kind === 'defense') for (const [value, label] of [['counter', '反击'], ['guard', '驻守'], ['protect', '保护']]) {
         const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', this.model.hud.defense === value); b.onclick = () => { this.model.hud.defense = value; this.toast('城防已设为：' + label); this.closeModal(); }; this.nodes['modal-actions'].append(b);
       }
@@ -225,13 +227,34 @@
       const m = this.model, phase = m.phase, s = m.snapshot(); this.stage.dataset.phase = phase; this.stage.dataset.paused = String(m.paused || m.suspended); this.stage.dataset.ready = String(!m.locked); this.stage.dataset.urgent = String(m.urgent);
       const pose = root.DesignEntranceCore.stateAt(m.entrance.elapsed, this.reduced, m.entrance.config);
       this.shadow.querySelectorAll('[data-intro]').forEach(node => { const key = node.dataset.intro, p = key === 'timer' ? pose.timer : pose.items[key]; node.style.transform = `translate(${p.x || 0}px,${p.y || 0}px) scale(${p.scale})`; node.style.opacity = p.opacity; node.style.clipPath = p.clip ? `inset(0 0 ${p.clip}% 0)` : ''; });
-      ['green', 'blue', 'yellow', 'red'].forEach((key, i) => { this.setText('score-' + key, Math.floor(m.hud.scores[i]).toLocaleString('en-US')); this.setText('rate-' + key, '+' + Math.floor(m.hud.rates[i]) + '/s'); this.nodes['team-' + key].classList.toggle('leader', m.hud.leader === i); });
-      const remain = Math.max(0, m.hud.duration - m.hud.elapsed), mask = `conic-gradient(#000 0deg ${remain / m.hud.duration * 360}deg,transparent ${remain / m.hud.duration * 360}deg 360deg)`;
-      this.nodes['yellow-progress'].style.clipPath = `inset(0 ${100 * (1 - clamp(m.hud.scores[2] / Math.max(...m.hud.scores)))}% 0 0)`;
+      ['green', 'blue', 'yellow', 'red'].forEach((key, i) => {
+        this.setText('score-' + key, Math.floor(m.hud.scores[i]).toLocaleString('en-US'));
+        this.setText('rate-' + key, '+' + Math.floor(m.hud.rates[i]) + '/s');
+        const team=this.nodes['team-'+key];
+        team.classList.toggle('leader',m.hud.leader===i);
+        team.classList.toggle('ahead',m.hud.leader===i && m.hud.scores.every((score,j)=>i===j || score<m.hud.scores[i]));
+      });
+      const remain = Math.max(0, m.hud.duration - m.hud.elapsed);
+      this.nodes['yellow-progress'].style.clipPath = `inset(0 0 0 ${100 * (1 - clamp(m.hud.scores[2] / Math.max(1,...m.hud.scores)))}%)`;
       this.setText('timer-digits', '00:' + String(Math.ceil(remain)).padStart(2, '0')); this.setText('timer-digits-red', '00:' + String(Math.ceil(remain)).padStart(2, '0'));
-      for (const color of ['gold', 'red']) { this.show('timer-label-'+color,(color==='red')===m.urgent); this.show('timer-text-'+color,(color==='red')===m.urgent); this.show('timer-face-' + color, (color === 'red') === m.urgent); this.show('timer-ring-' + color, (color === 'red') === m.urgent); const node=this.nodes['timer-ring-'+color], r=this.record('timer-'+color+'-ring').rect; const ringMask=`conic-gradient(from 0deg at ${375.5-r[0]}px ${123-r[1]}px,#000 0deg ${remain/m.hud.duration*360}deg,transparent ${remain/m.hud.duration*360}deg 360deg)`; node.style.maskImage=ringMask;node.style.webkitMaskImage=ringMask; }
+      this.show('timer-face-red',m.urgent);
+      for (const color of ['gold', 'red']) {
+        const visible=(color==='red')===m.urgent;
+        this.show('timer-label-'+color,visible); this.show('timer-text-'+color,visible); this.show('timer-ring-'+color,visible);
+        const node=this.nodes['timer-ring-'+color], r=this.record('timer-'+color+'-ring').rect, angle=remain/m.hud.duration*360;
+        const ringMask=`conic-gradient(from 0deg at ${375.5-r[0]}px ${123-r[1]}px,#000 0deg ${angle}deg,transparent ${angle}deg 360deg)`;
+        node.style.maskImage=ringMask;node.style.webkitMaskImage=ringMask;
+      }
       this.setText('queue-count', m.hud.queues.length + '/4'); const queue = m.hud.queues[0]; this.setText('queue-time', queue ? '00:00:' + String(Math.ceil(queue.remaining)).padStart(2, '0') : 'READY'); this.nodes['queue-fill'].style.clipPath = `inset(0 ${queue ? 100 * queue.remaining / queue.total : 100}% 0 0)`; this.show('queue-body', this.queueExpanded);
-      this.setText('troops-text', (m.hud.troops / 1000).toFixed(1) + 'K/56.8K'); this.setText('mail-badge', m.hud.unread ? String(m.hud.unread) : ''); const chat=m.hud.messages.slice(-3).map(v=>`<span>${v.name==='MUMU'?'<em>'+escape(v.name)+'</em>':escape(v.name)}: ${escape(v.text)}</span>`).join(''); if(this.lastText.get('chat-lines')!==chat){this.nodes['chat-lines'].innerHTML=chat;this.lastText.set('chat-lines',chat);}
+      this.setText('troops-text', (m.hud.troops / 1000).toFixed(1) + 'K/56.8K'); this.setText('mail-badge', m.hud.unread ? String(m.hud.unread) : '');
+      const messages=m.hud.messages.slice(-3);
+      for(let i=0;i<3;i++){
+        const msg=messages[i], key='chat-'+i, id=msg?.id ?? -1;
+        if(this.lastText.get(key)===id) continue;
+        const nameColor=msg?.name==='MUMU'?'#ffc444':'white';
+        this.nodes[key].innerHTML=msg?`<tspan fill="${nameColor}">${escape(msg.name)}</tspan><tspan fill="white" xml:space="preserve">${msg.name==='MUMU'?' : ':':  '}${escape(msg.text)}</tspan>`:'';
+        this.lastText.set(key,id);
+      }
       this.show('building-menu', phase === 'menu'); this.show('formation', phase === 'formation'); this.show('actor', ['attacking', 'victory', 'capturing', 'occupied'].includes(phase));
       const entered = 1 - (1 - clamp(m.phaseTime / .2)) ** 3;
       this.nodes['building-popup'].style.opacity = entered; this.nodes['building-popup'].style.transform = `translateY(${(1 - entered) * 14}px) scale(${.97 + .03 * entered})`;

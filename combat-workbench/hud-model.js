@@ -7,7 +7,7 @@
     {key:'red',name:'Red Team',color:'#ff595f',logo:'Logo_Red'}
   ];
   const CHAT = [
-    ['MUMU','Rally complete. Ready to move!'],['Bkiaooy','Advance toward the armory.'],['Harrils','Roger that. Reinforcements on the way!'],
+    ['MUMU','so beautiful...'],['Bkiaooy','link'],['Harrils','come here'],
     ['MUMU','Outpost secured!'],['SnowWolf','Hold formation. Keep sending support.'],['Scout','Enemy spotted. Defend the base.'],
     ['Commander','Scores are rising. Keep pushing!'],['Ally','Wounded troops have returned to base.']
   ];
@@ -15,8 +15,8 @@
     constructor(){this.reset();}
     reset(){
       this.elapsed=0;this.duration=48;this.speed=1;this.paused=false;this.ended=false;this.demo=true;
-      this.scores=[38000,38600,37800,37600];this.rates=[1040,140,140,140];this.bonuses=[0,0,0,0];
-      this.leader=1;this.winner=null;this.queues=[{id:1,remaining:18,total:18}];this.queueSerial=1;
+      this.scores=[38070,38070,38070,38070];this.rates=[140,140,140,140];this.bonuses=[0,0,0,0];
+      this.leader=1;this.winner=null;this.queues=[{id:1,remaining:18,total:54}];this.queueSerial=1;
       this.troops=39800;this.maxTroops=56800;this.healing=false;this.defense='counter';
       this.messages=CHAT.slice(0,3).map((m,i)=>({id:i,name:m[0],text:m[1]}));this.chatSerial=3;this.chatIndex=3;this.chatClock=0;
       this.unread=3;this.destination=null;this.events=[];

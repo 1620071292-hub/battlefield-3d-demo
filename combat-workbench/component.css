@@ -13,9 +13,10 @@
 :host{font-synthesis:none}b{font-weight:400}.layer-stack{overflow:visible;pointer-events:none}
 .source-text{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;font-synthesis:none;max-width:none}
 
-.team .art[data-role=plate]{transition:width .18s,left .18s}
-.team.leader.left [data-part$="-plate"]{width:385px!important;left:-12px!important}
-.team.leader.right [data-part$="-plate"]{width:385px!important}
+.team [data-part$="-plate"]{transition:transform .18s;transform-origin:left center}
+.team.left [data-part$="-plate"]{transform-origin:right center}
+.team.ahead [data-part$="-plate"]{transform:scaleX(var(--lead-scale))}
+@media(prefers-reduced-motion:reduce){.team [data-part$="-plate"]{transition:none}}
 .queue-fill{background:none;border-radius:0;height:28px;max-width:none}
 .chat-lines{font:22.035px/31px BattleFine,Arial,sans-serif;top:35px;color:#fff;transform:scaleY(.95);transform-origin:top left}
 
@@ -24,5 +25,6 @@
 
 .source-text text{paint-order:stroke fill;stroke-linejoin:round}
 
-.chat-lines>span{display:block}.chat-lines em{font-style:normal;color:#ffc444}
+.chat-messages{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
+.march .queue-fill{width:128px!important}
 

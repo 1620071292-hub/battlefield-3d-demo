@@ -1,5 +1,5 @@
 {
-  "revision": "20261211-r3",
+  "revision": "20261214-plan2",
   "canvas": [
     750,
     1624
@@ -7,10 +7,10 @@
   "components": {
     "defense": {
       "rect": [
-        13,
-        1174,
-        99,
-        1260
+        21,
+        1182,
+        91,
+        1252
       ],
       "parts": [
         "defense-plate",
@@ -19,10 +19,10 @@
     },
     "heal": {
       "rect": [
-        13,
-        1264,
-        99,
-        1350
+        21,
+        1272,
+        91,
+        1342
       ],
       "parts": [
         "heal-plate",
@@ -31,10 +31,10 @@
     },
     "relocate": {
       "rect": [
-        13,
-        1354,
-        99,
-        1440
+        21,
+        1362,
+        91,
+        1432
       ],
       "parts": [
         "relocate-plate",
@@ -43,10 +43,10 @@
     },
     "mail": {
       "rect": [
-        654,
-        1354,
-        740,
-        1440
+        662,
+        1362,
+        732,
+        1432
       ],
       "parts": [
         "mail-plate",
@@ -55,10 +55,10 @@
     },
     "chat": {
       "rect": [
-        15,
+        18,
         1464,
-        750,
-        1624
+        739,
+        1608
       ],
       "parts": [
         "chat-plate",
@@ -67,10 +67,10 @@
     },
     "base": {
       "rect": [
-        0,
-        1450,
-        175,
-        1624
+        14,
+        1476,
+        154,
+        1608
       ],
       "parts": [
         "base-plate",
@@ -80,10 +80,10 @@
     },
     "minimap": {
       "rect": [
-        532,
-        249,
-        746,
-        466
+        542,
+        262,
+        735,
+        455
       ],
       "parts": [
         "minimap-plate",
@@ -122,7 +122,7 @@
     },
     "queue-body": {
       "rect": [
-        18,
+        19,
         251,
         285,
         423
@@ -151,10 +151,10 @@
     },
     "troops": {
       "rect": [
-        495,
-        190,
-        750,
-        260
+        508,
+        199,
+        735,
+        254
       ],
       "parts": [
         "troops-plate",
@@ -169,9 +169,9 @@
         126
       ],
       "parts": [
-        "team-blue-plate",
         "team-blue-track",
         "team-blue-progress",
+        "team-blue-plate",
         "team-blue-icon",
         "team-blue-text-448"
       ]
@@ -184,9 +184,9 @@
         192
       ],
       "parts": [
-        "team-green-plate",
         "team-green-track",
         "team-green-progress",
+        "team-green-plate",
         "team-green-icon",
         "team-green-text-453"
       ]
@@ -199,9 +199,9 @@
         126
       ],
       "parts": [
-        "team-yellow-plate",
         "team-yellow-track",
         "team-yellow-progress",
+        "team-yellow-plate",
         "team-yellow-icon",
         "team-yellow-text-438"
       ]
@@ -214,23 +214,24 @@
         192
       ],
       "parts": [
-        "team-red-plate",
         "team-red-track",
         "team-red-progress",
+        "team-red-plate",
         "team-red-icon",
         "team-red-text-443"
       ]
     },
     "timer-base": {
       "rect": [
-        275,
-        35,
-        477,
-        210
+        293,
+        48,
+        458,
+        198
       ],
       "parts": [
         "timer-base-plate",
-        "timer-base-disc"
+        "timer-base-disc",
+        "timer-base-center"
       ]
     },
     "building-popup": {
@@ -608,8 +609,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 446,
+      "source": "主界面-方案2.psd",
+      "layer": 148,
+      "layerId": 1113,
       "shadow": {
         "color": [
           0,
@@ -795,8 +797,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 447
+      "source": "主界面-方案2.psd",
+      "layer": 149,
+      "layerId": 1114
     },
     "score-green": {
       "text": "38,070",
@@ -970,8 +973,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 451,
+      "source": "主界面-方案2.psd",
+      "layer": 153,
+      "layerId": 1119,
       "shadow": {
         "color": [
           0,
@@ -1157,8 +1161,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 452
+      "source": "主界面-方案2.psd",
+      "layer": 154,
+      "layerId": 1120
     },
     "score-yellow": {
       "text": "38,070",
@@ -1332,8 +1337,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 436,
+      "source": "主界面-方案2.psd",
+      "layer": 138,
+      "layerId": 1078,
       "shadow": {
         "color": [
           0,
@@ -1519,8 +1525,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 437
+      "source": "主界面-方案2.psd",
+      "layer": 139,
+      "layerId": 1079
     },
     "score-red": {
       "text": "38,070",
@@ -1694,8 +1701,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 441,
+      "source": "主界面-方案2.psd",
+      "layer": 143,
+      "layerId": 1091,
       "shadow": {
         "color": [
           0,
@@ -1881,8 +1889,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 442
+      "source": "主界面-方案2.psd",
+      "layer": 144,
+      "layerId": 1092
     },
     "timer-gold": {
       "text": " 18:42",
@@ -2056,8 +2065,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 470,
+      "source": "主界面-方案2.psd",
+      "layer": 180,
+      "layerId": 535,
       "fill": [
         252,
         209,
@@ -2236,8 +2246,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 480,
+      "source": "主界面-方案2.psd",
+      "layer": 191,
+      "layerId": 1676,
       "fill": [
         255,
         198,
@@ -2416,8 +2427,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 404
+      "source": "主界面-方案2.psd",
+      "layer": 104,
+      "layerId": 730
     },
     "queue-time": {
       "text": "00:18:23",
@@ -2591,8 +2603,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 403,
+      "source": "主界面-方案2.psd",
+      "layer": 103,
+      "layerId": 728,
       "shadow": {
         "color": [
           0,
@@ -2778,28 +2791,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 406,
-      "stroke": {
-        "size": 2.0,
-        "color": [
-          0,
-          0,
-          0
-        ]
-      },
-      "shadow": {
-        "color": [
-          0,
-          0,
-          0
-        ],
-        "size": 2.0,
-        "spread": 1.0,
-        "distance": 1.0,
-        "angle": 90.0,
-        "opacity": 1.0
-      }
+      "source": "主界面-方案2.psd",
+      "layer": 106,
+      "layerId": 732
     },
     "troops-text": {
       "text": "39.8K/56.8K",
@@ -2973,8 +2967,9 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 409,
+      "source": "主界面-方案2.psd",
+      "layer": 109,
+      "layerId": 736,
       "shadow": {
         "color": [
           0,
@@ -3178,8 +3173,21 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 352
+      "source": "主界面-方案2.psd",
+      "layer": 18,
+      "layerId": 200,
+      "shadow": {
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "size": 2.0,
+        "spread": 1.0,
+        "distance": 1.0,
+        "angle": 90.0,
+        "opacity": 1.0
+      }
     },
     "chat-1": {
       "text": "Bkiaooy:  link",
@@ -3338,8 +3346,21 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 351
+      "source": "主界面-方案2.psd",
+      "layer": 17,
+      "layerId": 199,
+      "shadow": {
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "size": 2.0,
+        "spread": 1.0,
+        "distance": 1.0,
+        "angle": 90.0,
+        "opacity": 1.0
+      }
     },
     "chat-2": {
       "text": "Harrils:  come here",
@@ -3498,8 +3519,21 @@
         ],
         "IsJoinable": 1
       },
-      "source": "主界面-方案1.psd",
-      "layer": 350
+      "source": "主界面-方案2.psd",
+      "layer": 16,
+      "layerId": 198,
+      "shadow": {
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "size": 2.0,
+        "spread": 1.0,
+        "distance": 1.0,
+        "angle": 90.0,
+        "opacity": 1.0
+      }
     },
     "energy": {
       "text": "120",
@@ -4613,27 +4647,6 @@
     }
   },
   "assets": {
-    "timer-gold-face": {
-      "file": "layers/timer-gold-face.webp",
-      "rect": [
-        330,
-        77,
-        421,
-        168
-      ],
-      "size": [
-        91,
-        91
-      ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
-      "layers": [
-        464
-      ],
-      "names": [
-        "椭圆 523"
-      ]
-    },
     "timer-gold-ring": {
       "file": "layers/timer-gold-ring.webp",
       "rect": [
@@ -4646,68 +4659,89 @@
         138,
         138
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        465,
-        466,
-        467,
-        468
+        174,
+        175,
+        176,
+        177,
+        178
+      ],
+      "layerIds": [
+        2285,
+        533,
+        531,
+        532,
+        1191
       ],
       "names": [
+        "圆形进度条1",
         "组 6346 拷贝",
         "椭圆 978",
         "椭圆 978 拷贝",
         "色相/饱和度 601"
-      ]
+      ],
+      "role": "progress"
     },
     "timer-red-face": {
       "file": "layers/timer-red-face.webp",
       "rect": [
-        330,
-        77,
-        421,
-        168
+        327,
+        73,
+        424,
+        170
       ],
       "size": [
-        91,
-        91
+        97,
+        97
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        474
+        184
+      ],
+      "layerIds": [
+        1669
       ],
       "names": [
         "椭圆 523"
-      ]
+      ],
+      "role": "plate"
     },
     "timer-red-ring": {
       "file": "layers/timer-red-ring.webp",
       "rect": [
-        365,
+        307,
         54,
-        450,
-        156
+        445,
+        192
       ],
       "size": [
-        85,
-        102
+        138,
+        138
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        475,
-        476,
-        477,
-        478
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "layerIds": [
+        2287,
+        1673,
+        1671,
+        1678,
+        1674
       ],
       "names": [
+        "圆形进度条2",
         "组 6346 拷贝",
         "椭圆 978",
         "图层 770",
         "色相/饱和度 601"
-      ]
+      ],
+      "role": "progress"
     },
     "team-yellow-track": {
       "file": "layers/team-yellow-track.webp",
@@ -4721,14 +4755,17 @@
         370,
         15
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        421
+        122
+      ],
+      "layerIds": [
+        1065
       ],
       "names": [
         "圆角矩形 524 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "defense-plate": {
       "file": "layers/defense-plate.webp",
@@ -4742,14 +4779,17 @@
         67,
         67
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        319
+        39
+      ],
+      "layerIds": [
+        666
       ],
       "names": [
         "圆角矩形 5"
-      ]
+      ],
+      "role": "plate"
     },
     "defense-icon": {
       "file": "layers/defense-icon.webp",
@@ -4763,14 +4803,17 @@
         48,
         52
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        320
+        40
+      ],
+      "layerIds": [
+        667
       ],
       "names": [
         "椭圆 3 拷贝 6"
-      ]
+      ],
+      "role": "icon"
     },
     "heal-plate": {
       "file": "layers/heal-plate.webp",
@@ -4784,14 +4827,17 @@
         67,
         67
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        322
+        42
+      ],
+      "layerIds": [
+        670
       ],
       "names": [
         "圆角矩形 5"
-      ]
+      ],
+      "role": "plate"
     },
     "heal-icon": {
       "file": "layers/heal-icon.webp",
@@ -4805,14 +4851,17 @@
         61,
         63
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        323
+        43
+      ],
+      "layerIds": [
+        671
       ],
       "names": [
         "main_icon_zhiliao2"
-      ]
+      ],
+      "role": "icon"
     },
     "relocate-plate": {
       "file": "layers/relocate-plate.webp",
@@ -4826,35 +4875,41 @@
         67,
         67
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        332
+        52
+      ],
+      "layerIds": [
+        1360
       ],
       "names": [
         "圆角矩形 5"
-      ]
+      ],
+      "role": "plate"
     },
     "relocate-icon": {
       "file": "layers/relocate-icon.webp",
       "rect": [
-        31,
-        1371,
-        83,
-        1422
+        23,
+        1363,
+        91,
+        1430
       ],
       "size": [
-        52,
-        51
+        68,
+        67
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        333
+        53
+      ],
+      "layerIds": [
+        1361
       ],
       "names": [
         "形状 1"
-      ]
+      ],
+      "role": "icon"
     },
     "mail-plate": {
       "file": "layers/mail-plate.webp",
@@ -4868,14 +4923,17 @@
         67,
         67
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        338
+        58
+      ],
+      "layerIds": [
+        678
       ],
       "names": [
         "圆角矩形 5"
-      ]
+      ],
+      "role": "plate"
     },
     "mail-icon": {
       "file": "layers/mail-icon.webp",
@@ -4889,45 +4947,53 @@
         47,
         40
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        339
+        59
+      ],
+      "layerIds": [
+        679
       ],
       "names": [
         "huaban-4919432943"
-      ]
+      ],
+      "role": "icon"
     },
     "chat-plate": {
       "file": "layers/chat-plate.webp",
       "rect": [
-        17,
+        20,
         1466,
         738,
         1610
       ],
       "size": [
-        721,
+        718,
         144
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        341,
-        342,
-        343,
-        344,
-        345,
-        346
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "layerIds": [
+        1180,
+        1165,
+        1161,
+        1162,
+        1684
       ],
       "names": [
         "聊天底",
         "圆角矩形 583 拷贝 2",
-        "矩形 586",
         "形状 1",
         "图层 586",
         "huaban-6885496625 拷贝 5"
-      ]
+      ],
+      "role": "plate"
     },
     "chat-status": {
       "file": "layers/chat-status.webp",
@@ -4941,37 +5007,44 @@
         89,
         7
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        348,
-        349
+        14,
+        15
+      ],
+      "layerIds": [
+        196,
+        197
       ],
       "names": [
         "圆角矩形 690",
         "圆角矩形 690 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "base-plate": {
       "file": "layers/base-plate.webp",
       "rect": [
-        11,
+        12,
         1474,
-        157,
-        1612
+        156,
+        1611
       ],
       "size": [
-        146,
-        138
+        144,
+        137
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        354
+        20
+      ],
+      "layerIds": [
+        1649
       ],
       "names": [
-        "返回基地"
-      ]
+        "返回基地2"
+      ],
+      "role": "plate"
     },
     "base-icon": {
       "file": "layers/base-icon.webp",
@@ -4985,14 +5058,17 @@
         54,
         47
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        357
+        24
+      ],
+      "layerIds": [
+        1642
       ],
       "names": [
         "形状 3272 1 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "base-text-358": {
       "file": "layers/base-text-358.webp",
@@ -5006,14 +5082,17 @@
         60,
         23
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        358
+        25
+      ],
+      "layerIds": [
+        1633
       ],
       "names": [
         "Base 拷贝 2"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Base",
@@ -5173,8 +5252,29 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 358
+          "source": "主界面-方案2.psd",
+          "layer": 25,
+          "layerId": 1633,
+          "stroke": {
+            "size": 1.0,
+            "color": [
+              0,
+              0,
+              0
+            ]
+          },
+          "shadow": {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "size": 2.0,
+            "spread": 1.0,
+            "distance": 1.0,
+            "angle": 90.0,
+            "opacity": 1.0
+          }
         }
       ]
     },
@@ -5190,20 +5290,26 @@
         190,
         190
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        361,
-        362,
-        363,
-        364
+        61,
+        62,
+        63,
+        64
+      ],
+      "layerIds": [
+        686,
+        683,
+        684,
+        685
       ],
       "names": [
         "异能秘境-征服者",
         "圆角矩形 2",
         "矩形 2",
         "矩形 3 拷贝 9"
-      ]
+      ],
+      "role": "plate"
     },
     "minimap-grid": {
       "file": "layers/minimap-grid.webp",
@@ -5217,83 +5323,98 @@
         172,
         172
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        365,
-        366,
-        367,
-        368
+        65,
+        66,
+        67,
+        68
+      ],
+      "layerIds": [
+        691,
+        688,
+        689,
+        690
       ],
       "names": [
         "组 1",
         "圆角矩形 4",
         "圆角矩形 4",
         "圆角矩形 4"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-369": {
       "file": "layers/minimap-icon-369.webp",
       "rect": [
-        574,
+        573,
         350,
-        596,
-        373
+        597,
+        374
       ],
       "size": [
-        22,
-        23
+        24,
+        24
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        369
+        69
+      ],
+      "layerIds": [
+        692
       ],
       "names": [
         "形状 23"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-370": {
       "file": "layers/minimap-icon-370.webp",
       "rect": [
-        686,
-        350,
-        708,
-        373
+        685,
+        349,
+        709,
+        374
       ],
       "size": [
-        22,
-        23
+        24,
+        25
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        370
+        70
+      ],
+      "layerIds": [
+        693
       ],
       "names": [
         "形状 23 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-371": {
       "file": "layers/minimap-icon-371.webp",
       "rect": [
-        629,
+        628,
         293,
-        651,
-        316
+        652,
+        317
       ],
       "size": [
-        22,
-        23
+        24,
+        24
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        371
+        71
+      ],
+      "layerIds": [
+        694
       ],
       "names": [
         "形状 23 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-372": {
       "file": "layers/minimap-icon-372.webp",
@@ -5307,56 +5428,65 @@
         26,
         24
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        372
+        72
+      ],
+      "layerIds": [
+        695
       ],
       "names": [
         "形状 3257 1"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-373": {
       "file": "layers/minimap-icon-373.webp",
       "rect": [
         656,
-        379,
+        378,
         682,
         403
       ],
       "size": [
         26,
-        24
+        25
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        373
+        73
+      ],
+      "layerIds": [
+        696
       ],
       "names": [
         "形状 3257 1 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-374": {
       "file": "layers/minimap-icon-374.webp",
       "rect": [
-        628,
-        344,
+        627,
+        343,
         651,
         376
       ],
       "size": [
-        23,
-        32
+        24,
+        33
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        374
+        74
+      ],
+      "layerIds": [
+        697
       ],
       "names": [
         "形状 24"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-375": {
       "file": "layers/minimap-icon-375.webp",
@@ -5364,20 +5494,23 @@
         657,
         320,
         681,
-        346
+        347
       ],
       "size": [
         24,
-        26
+        27
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        375
+        75
+      ],
+      "layerIds": [
+        698
       ],
       "names": [
         "形状 25"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-376": {
       "file": "layers/minimap-icon-376.webp",
@@ -5385,20 +5518,23 @@
         603,
         380,
         627,
-        406
+        407
       ],
       "size": [
         24,
-        26
+        27
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        376
+        76
+      ],
+      "layerIds": [
+        699
       ],
       "names": [
         "形状 25 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-377": {
       "file": "layers/minimap-icon-377.webp",
@@ -5406,20 +5542,23 @@
         570,
         312,
         590,
-        331
+        332
       ],
       "size": [
         20,
-        19
+        20
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        377
+        77
+      ],
+      "layerIds": [
+        700
       ],
       "names": [
         "矩形 67 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-378": {
       "file": "layers/minimap-icon-378.webp",
@@ -5427,20 +5566,23 @@
         691,
         311,
         711,
-        330
+        331
       ],
       "size": [
         20,
-        19
+        20
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        378
+        78
+      ],
+      "layerIds": [
+        701
       ],
       "names": [
         "矩形 67 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-379": {
       "file": "layers/minimap-icon-379.webp",
@@ -5448,20 +5590,23 @@
         680,
         404,
         700,
-        423
+        424
       ],
       "size": [
         20,
-        19
+        20
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        379
+        79
+      ],
+      "layerIds": [
+        702
       ],
       "names": [
         "矩形 67 拷贝 3"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-380": {
       "file": "layers/minimap-icon-380.webp",
@@ -5469,125 +5614,143 @@
         575,
         384,
         595,
-        403
+        404
       ],
       "size": [
         20,
-        19
+        20
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        380
+        80
+      ],
+      "layerIds": [
+        703
       ],
       "names": [
         "矩形 67 拷贝 4"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-381": {
       "file": "layers/minimap-icon-381.webp",
       "rect": [
-        629,
+        628,
         404,
-        651,
-        427
+        652,
+        428
       ],
       "size": [
-        22,
-        23
+        24,
+        24
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        381
+        81
+      ],
+      "layerIds": [
+        704
       ],
       "names": [
         "形状 23 拷贝 3"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-382": {
       "file": "layers/minimap-icon-382.webp",
       "rect": [
-        627,
-        275,
-        652,
-        289
+        626,
+        274,
+        653,
+        290
       ],
       "size": [
-        25,
-        14
+        27,
+        16
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        382
+        82
+      ],
+      "layerIds": [
+        705
       ],
       "names": [
         "矩形 52"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-383": {
       "file": "layers/minimap-icon-383.webp",
       "rect": [
-        627,
-        433,
-        652,
-        447
+        626,
+        432,
+        653,
+        448
       ],
       "size": [
-        25,
-        14
+        27,
+        16
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        383
+        83
+      ],
+      "layerIds": [
+        706
       ],
       "names": [
         "矩形 52 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-384": {
       "file": "layers/minimap-icon-384.webp",
       "rect": [
-        712,
-        349,
-        726,
-        374
+        711,
+        348,
+        727,
+        375
       ],
       "size": [
-        14,
-        25
+        16,
+        27
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        384
+        84
+      ],
+      "layerIds": [
+        707
       ],
       "names": [
         "矩形 52 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "minimap-icon-385": {
       "file": "layers/minimap-icon-385.webp",
       "rect": [
-        554,
-        349,
-        568,
-        374
+        553,
+        348,
+        569,
+        375
       ],
       "size": [
-        14,
-        25
+        16,
+        27
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        385
+        85
+      ],
+      "layerIds": [
+        708
       ],
       "names": [
         "矩形 52 拷贝 2"
-      ]
+      ],
+      "role": "icon"
     },
     "queue-header-plate": {
       "file": "layers/queue-header-plate.webp",
@@ -5595,20 +5758,23 @@
         20,
         204,
         284,
-        251
+        252
       ],
       "size": [
         264,
-        47
+        48
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        387
+        87
+      ],
+      "layerIds": [
+        711
       ],
       "names": [
         "矩形 50"
-      ]
+      ],
+      "role": "plate"
     },
     "queue-header-icon": {
       "file": "layers/queue-header-icon.webp",
@@ -5622,35 +5788,41 @@
         22,
         17
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        393
+        93
+      ],
+      "layerIds": [
+        718
       ],
       "names": [
         "形状 3273 2"
-      ]
+      ],
+      "role": "icon"
     },
     "queue-header-text-395": {
       "file": "layers/queue-header-text-395.webp",
       "rect": [
-        64,
-        215,
-        192,
-        236
+        56,
+        214,
+        200,
+        240
       ],
       "size": [
-        128,
-        21
+        144,
+        26
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        395
+        95
+      ],
+      "layerIds": [
+        720
       ],
       "names": [
         "March Queues"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "March Queues",
@@ -5660,13 +5832,13 @@
             0.0,
             1.1721902017291066,
             127.38378847517606,
-            232.88928697030315
+            233.88928697030315
           ],
           "bbox": [
-            64,
+            58,
             215,
-            192,
-            236
+            198,
+            237
           ],
           "fonts": [
             {
@@ -5699,7 +5871,7 @@
                 "StyleSheet": {
                   "StyleSheetData": {
                     "Font": 0,
-                    "FontSize": 18.76829,
+                    "FontSize": 20.47449,
                     "FauxBold": false,
                     "FauxItalic": false,
                     "AutoLeading": false,
@@ -5824,8 +5996,21 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 395
+          "source": "主界面-方案2.psd",
+          "layer": 95,
+          "layerId": 720,
+          "shadow": {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "size": 2.0,
+            "spread": 1.0,
+            "distance": 1.0,
+            "angle": 90.0,
+            "opacity": 1.0
+          }
         }
       ]
     },
@@ -5841,18 +6026,23 @@
         263,
         170
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        389,
-        390,
-        401
+        89,
+        90,
+        101
+      ],
+      "layerIds": [
+        713,
+        1194,
+        726
       ],
       "names": [
         "矩形 50 拷贝 2",
         "形状 604",
         "圆角矩形 2"
-      ]
+      ],
+      "role": "plate"
     },
     "queue-body-portrait": {
       "file": "layers/queue-body-portrait.webp",
@@ -5866,14 +6056,17 @@
         65,
         68
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        392
+        92
+      ],
+      "layerIds": [
+        717
       ],
       "names": [
         "图层 2 拷贝​​​11 拷贝 8"
-      ]
+      ],
+      "role": "icon"
     },
     "queue-body-add": {
       "file": "layers/queue-body-add.webp",
@@ -5887,14 +6080,17 @@
         34,
         34
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        397
+        97
+      ],
+      "layerIds": [
+        722
       ],
       "names": [
         "矩形 51 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "queue-body-recall": {
       "file": "layers/queue-body-recall.webp",
@@ -5908,35 +6104,41 @@
         38,
         39
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        399
+        99
+      ],
+      "layerIds": [
+        724
       ],
       "names": [
         "组 6321 拷贝 3"
-      ]
+      ],
+      "role": "icon"
     },
     "queue-body-text-396": {
       "file": "layers/queue-body-text-396.webp",
       "rect": [
-        103,
-        270,
-        263,
-        286
+        101,
+        269,
+        265,
+        289
       ],
       "size": [
-        160,
-        16
+        164,
+        20
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        396
+        96
+      ],
+      "layerIds": [
+        721
       ],
       "names": [
         "Head to the arsenal"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Head to the arsenal",
@@ -6110,31 +6312,47 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 396
+          "source": "主界面-方案2.psd",
+          "layer": 96,
+          "layerId": 721,
+          "shadow": {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "size": 2.0,
+            "spread": 1.0,
+            "distance": 1.0,
+            "angle": 90.0,
+            "opacity": 1.0
+          }
         }
       ]
     },
     "queue-body-text-398": {
       "file": "layers/queue-body-text-398.webp",
       "rect": [
-        116,
-        372,
-        214,
-        393
+        102,
+        373,
+        195,
+        396
       ],
       "size": [
-        98,
-        21
+        93,
+        23
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        398
+        98
+      ],
+      "layerIds": [
+        723
       ],
       "names": [
         "Add Queue"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Add Queue",
@@ -6143,13 +6361,13 @@
             0.0,
             0.0,
             1.1721902017291066,
-            165.44628847517606,
+            148.44628847517606,
             390.05547332957303
           ],
           "bbox": [
-            116,
-            372,
-            214,
+            104,
+            374,
+            193,
             393
           ],
           "fonts": [
@@ -6183,7 +6401,7 @@
                 "StyleSheet": {
                   "StyleSheetData": {
                     "Font": 0,
-                    "FontSize": 18.76829,
+                    "FontSize": 17.06208,
                     "FauxBold": false,
                     "FauxItalic": false,
                     "AutoLeading": false,
@@ -6308,8 +6526,21 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 398
+          "source": "主界面-方案2.psd",
+          "layer": 98,
+          "layerId": 723,
+          "shadow": {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "size": 2.0,
+            "spread": 1.0,
+            "distance": 1.0,
+            "angle": 90.0,
+            "opacity": 1.0
+          }
         }
       ]
     },
@@ -6319,20 +6550,23 @@
         20,
         430,
         284,
-        477
+        478
       ],
       "size": [
         264,
-        47
+        48
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        388
+        88
+      ],
+      "layerIds": [
+        712
       ],
       "names": [
         "矩形 50 拷贝 4"
-      ]
+      ],
+      "role": "plate"
     },
     "scout-row-icon": {
       "file": "layers/scout-row-icon.webp",
@@ -6346,35 +6580,41 @@
         17,
         22
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        394
+        94
+      ],
+      "layerIds": [
+        719
       ],
       "names": [
         "形状 3273 2 拷贝"
-      ]
+      ],
+      "role": "icon"
     },
     "scout-row-text-405": {
       "file": "layers/scout-row-text-405.webp",
       "rect": [
-        59,
-        443,
-        178,
-        466
+        52,
+        441,
+        185,
+        469
       ],
       "size": [
-        119,
-        23
+        133,
+        28
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        405
+        105
+      ],
+      "layerIds": [
+        731
       ],
       "names": [
         "Investigation "
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Investigation\r",
@@ -6387,9 +6627,9 @@
             461.07964234209794
           ],
           "bbox": [
-            59,
-            443,
-            178,
+            54,
+            442,
+            183,
             466
           ],
           "fonts": [
@@ -6423,7 +6663,7 @@
                 "StyleSheet": {
                   "StyleSheetData": {
                     "Font": 0,
-                    "FontSize": 18.76624,
+                    "FontSize": 20.47226,
                     "FauxBold": false,
                     "FauxItalic": false,
                     "AutoLeading": false,
@@ -6600,8 +6840,21 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 405
+          "source": "主界面-方案2.psd",
+          "layer": 105,
+          "layerId": 731,
+          "shadow": {
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "size": 2.0,
+            "spread": 1.0,
+            "distance": 1.0,
+            "angle": 90.0,
+            "opacity": 1.0
+          }
         }
       ]
     },
@@ -6617,14 +6870,17 @@
         82,
         25
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        402
+        102
+      ],
+      "layerIds": [
+        727
       ],
       "names": [
         "圆角矩形 2 拷贝 5"
-      ]
+      ],
+      "role": "progress"
     },
     "troops-plate": {
       "file": "layers/troops-plate.webp",
@@ -6638,14 +6894,17 @@
         225,
         49
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        408
+        108
+      ],
+      "layerIds": [
+        735
       ],
       "names": [
         "圆角矩形 1 拷贝 2"
-      ]
+      ],
+      "role": "plate"
     },
     "troops-icon": {
       "file": "layers/troops-icon.webp",
@@ -6659,14 +6918,17 @@
         56,
         59
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        410
+        110
+      ],
+      "layerIds": [
+        737
       ],
       "names": [
         "图层 2"
-      ]
+      ],
+      "role": "icon"
     },
     "team-blue-plate": {
       "file": "layers/team-blue-plate.webp",
@@ -6680,16 +6942,17 @@
         370,
         65
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        429,
-        430
+        130
+      ],
+      "layerIds": [
+        1101
       ],
       "names": [
-        "圆角矩形 524",
-        "huaban-6885496625 拷贝 3"
-      ]
+        "圆角矩形 524"
+      ],
+      "role": "plate"
     },
     "team-blue-track": {
       "file": "layers/team-blue-track.webp",
@@ -6703,14 +6966,17 @@
         370,
         15
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        431
+        132
+      ],
+      "layerIds": [
+        1102
       ],
       "names": [
         "圆角矩形 524 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "team-blue-progress": {
       "file": "layers/team-blue-progress.webp",
@@ -6724,44 +6990,41 @@
         213,
         15
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        432
+        133
+      ],
+      "layerIds": [
+        1103
       ],
       "names": [
         "圆角矩形 524 拷贝 2"
-      ]
+      ],
+      "role": "progress"
     },
     "team-blue-icon": {
       "file": "layers/team-blue-icon.webp",
       "rect": [
-        18,
-        55,
-        80,
-        118
+        22,
+        59,
+        76,
+        115
       ],
       "size": [
-        62,
-        63
+        54,
+        56
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        445
+        147
+      ],
+      "layerIds": [
+        1124
       ],
       "names": [
         "形状 26 拷贝 7"
       ],
-      "outerGlow": {
-        "color": [
-          1,
-          163,
-          255
-        ],
-        "radius": 13.0,
-        "opacity": 1.0
-      }
+      "role": "icon"
     },
     "team-blue-text-448": {
       "file": "layers/team-blue-text-448.webp",
@@ -6775,14 +7038,17 @@
         89,
         18
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        448
+        150
+      ],
+      "layerIds": [
+        1115
       ],
       "names": [
         "Wolf Team"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Wolf Team",
@@ -6956,8 +7222,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 448
+          "source": "主界面-方案2.psd",
+          "layer": 150,
+          "layerId": 1115,
+          "fill": [
+            190,
+            190,
+            190
+          ]
         }
       ]
     },
@@ -6967,22 +7239,23 @@
         19,
         121,
         389,
-        190
+        186
       ],
       "size": [
         370,
-        69
+        65
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        424,
-        425
+        125
+      ],
+      "layerIds": [
+        1096
       ],
       "names": [
-        "圆角矩形 524",
-        "huaban-6885496625 拷贝 4"
-      ]
+        "圆角矩形 524"
+      ],
+      "role": "plate"
     },
     "team-green-track": {
       "file": "layers/team-green-track.webp",
@@ -6990,20 +7263,23 @@
         18,
         176,
         390,
-        192
+        195
       ],
       "size": [
         372,
-        16
+        19
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        426
+        127
+      ],
+      "layerIds": [
+        1097
       ],
       "names": [
         "圆角矩形 524 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "team-green-progress": {
       "file": "layers/team-green-progress.webp",
@@ -7017,44 +7293,41 @@
         370,
         15
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        427
+        128
+      ],
+      "layerIds": [
+        1098
       ],
       "names": [
         "圆角矩形 524 拷贝 2"
-      ]
+      ],
+      "role": "progress"
     },
     "team-green-icon": {
       "file": "layers/team-green-icon.webp",
       "rect": [
-        15,
-        124,
-        84,
-        187
+        18,
+        128,
+        81,
+        184
       ],
       "size": [
-        69,
-        63
+        63,
+        56
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        450
+        152
+      ],
+      "layerIds": [
+        1123
       ],
       "names": [
         "形状 3 拷贝"
       ],
-      "outerGlow": {
-        "color": [
-          90,
-          199,
-          0
-        ],
-        "radius": 13.0,
-        "opacity": 1.0
-      }
+      "role": "icon"
     },
     "team-green-text-453": {
       "file": "layers/team-green-text-453.webp",
@@ -7068,14 +7341,17 @@
         89,
         18
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        453
+        155
+      ],
+      "layerIds": [
+        1121
       ],
       "names": [
         "Wolf Team"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Wolf Team",
@@ -7249,8 +7525,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 453
+          "source": "主界面-方案2.psd",
+          "layer": 155,
+          "layerId": 1121,
+          "fill": [
+            190,
+            190,
+            190
+          ]
         }
       ]
     },
@@ -7266,16 +7548,17 @@
         370,
         65
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        419,
-        420
+        120
+      ],
+      "layerIds": [
+        1064
       ],
       "names": [
-        "圆角矩形 524",
-        "huaban-6885496625"
-      ]
+        "圆角矩形 524"
+      ],
+      "role": "plate"
     },
     "team-yellow-progress": {
       "file": "layers/team-yellow-progress.webp",
@@ -7289,44 +7572,41 @@
         165,
         15
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        422
+        123
+      ],
+      "layerIds": [
+        1082
       ],
       "names": [
         "圆角矩形 524 拷贝 2"
-      ]
+      ],
+      "role": "progress"
     },
     "team-yellow-icon": {
       "file": "layers/team-yellow-icon.webp",
       "rect": [
-        675,
-        53,
-        735,
-        122
+        678,
+        56,
+        731,
+        118
       ],
       "size": [
-        60,
-        69
+        53,
+        62
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        435
+        137
+      ],
+      "layerIds": [
+        1077
       ],
       "names": [
         "形状 2 拷贝"
       ],
-      "outerGlow": {
-        "color": [
-          255,
-          168,
-          0
-        ],
-        "radius": 13.0,
-        "opacity": 1.0
-      }
+      "role": "icon"
     },
     "team-yellow-text-438": {
       "file": "layers/team-yellow-text-438.webp",
@@ -7340,14 +7620,17 @@
         89,
         18
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        438
+        140
+      ],
+      "layerIds": [
+        1080
       ],
       "names": [
         "Wolf Team"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Wolf Team",
@@ -7521,8 +7804,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 438
+          "source": "主界面-方案2.psd",
+          "layer": 140,
+          "layerId": 1080,
+          "fill": [
+            190,
+            190,
+            190
+          ]
         }
       ]
     },
@@ -7532,22 +7821,23 @@
         363,
         121,
         733,
-        190
+        186
       ],
       "size": [
         370,
-        69
+        65
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        414,
-        415
+        115
+      ],
+      "layerIds": [
+        1085
       ],
       "names": [
-        "圆角矩形 524",
-        "huaban-6885496625 拷贝 2"
-      ]
+        "圆角矩形 524"
+      ],
+      "role": "plate"
     },
     "team-red-track": {
       "file": "layers/team-red-track.webp",
@@ -7555,20 +7845,23 @@
         362,
         176,
         734,
-        192
+        195
       ],
       "size": [
         372,
-        16
+        19
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        416
+        117
+      ],
+      "layerIds": [
+        1086
       ],
       "names": [
         "圆角矩形 524 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "team-red-progress": {
       "file": "layers/team-red-progress.webp",
@@ -7582,44 +7875,41 @@
         370,
         15
       ],
-      "role": "progress",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        417
+        118
+      ],
+      "layerIds": [
+        1087
       ],
       "names": [
         "圆角矩形 524 拷贝 2"
-      ]
+      ],
+      "role": "progress"
     },
     "team-red-icon": {
       "file": "layers/team-red-icon.webp",
       "rect": [
-        669,
-        126,
-        735,
-        185
+        673,
+        129,
+        732,
+        182
       ],
       "size": [
-        66,
-        59
+        59,
+        53
       ],
-      "role": "icon",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        440
+        142
+      ],
+      "layerIds": [
+        1127
       ],
       "names": [
         "形状 27 拷贝 3"
       ],
-      "outerGlow": {
-        "color": [
-          255,
-          113,
-          106
-        ],
-        "radius": 13.0,
-        "opacity": 1.0
-      }
+      "role": "icon"
     },
     "team-red-text-443": {
       "file": "layers/team-red-text-443.webp",
@@ -7633,14 +7923,17 @@
         89,
         18
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        443
+        145
+      ],
+      "layerIds": [
+        1093
       ],
       "names": [
         "Wolf Team"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Wolf Team",
@@ -7814,31 +8107,40 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 443
+          "source": "主界面-方案2.psd",
+          "layer": 145,
+          "layerId": 1093,
+          "fill": [
+            190,
+            190,
+            190
+          ]
         }
       ]
     },
     "timer-base-plate": {
       "file": "layers/timer-base-plate.webp",
       "rect": [
-        292,
-        47,
-        461,
-        202
+        291,
+        46,
+        460,
+        201
       ],
       "size": [
         169,
         155
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        459
+        159
+      ],
+      "layerIds": [
+        1184
       ],
       "names": [
         "图层 5731 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "timer-base-disc": {
       "file": "layers/timer-base-disc.webp",
@@ -7852,35 +8154,41 @@
         123,
         123
       ],
-      "role": "plate",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        460
+        160
+      ],
+      "layerIds": [
+        1130
       ],
       "names": [
         "椭圆 523 拷贝"
-      ]
+      ],
+      "role": "plate"
     },
     "timer-gold-label": {
       "file": "layers/timer-gold-label.webp",
       "rect": [
-        348,
+        343,
         103,
-        403,
-        118
+        409,
+        148
       ],
       "size": [
-        55,
-        15
+        66,
+        45
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        469
+        179
+      ],
+      "layerIds": [
+        534
       ],
       "names": [
         "Remain"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Remain",
@@ -8054,8 +8362,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 469
+          "source": "主界面-方案2.psd",
+          "layer": 179,
+          "layerId": 534,
+          "fill": [
+            252,
+            167,
+            1
+          ]
         }
       ]
     },
@@ -8071,14 +8385,17 @@
         55,
         15
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        479
+        190
+      ],
+      "layerIds": [
+        1675
       ],
       "names": [
         "Remain"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "Remain",
@@ -8252,8 +8569,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 479
+          "source": "主界面-方案2.psd",
+          "layer": 190,
+          "layerId": 1675,
+          "fill": [
+            252,
+            167,
+            1
+          ]
         }
       ]
     },
@@ -14236,14 +14559,17 @@
         66,
         22
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        470
+        180
+      ],
+      "layerIds": [
+        535
       ],
       "names": [
         " 18:42"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": " 18:42",
@@ -14417,8 +14743,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 470
+          "source": "主界面-方案2.psd",
+          "layer": 180,
+          "layerId": 535,
+          "fill": [
+            252,
+            209,
+            67
+          ]
         }
       ]
     },
@@ -14434,14 +14766,17 @@
         66,
         20
       ],
-      "role": "text",
-      "source": "主界面-方案1.psd",
+      "source": "主界面-方案2.psd",
       "layers": [
-        480
+        191
+      ],
+      "layerIds": [
+        1676
       ],
       "names": [
         "00:09"
       ],
+      "role": "text",
       "textRuns": [
         {
           "text": "00:09",
@@ -14615,8 +14950,14 @@
             ],
             "IsJoinable": 1
           },
-          "source": "主界面-方案1.psd",
-          "layer": 480
+          "source": "主界面-方案2.psd",
+          "layer": 191,
+          "layerId": 1676,
+          "fill": [
+            255,
+            198,
+            172
+          ]
         }
       ]
     },
@@ -14671,6 +15012,45 @@
       "names": [
         "矩形 2711 拷贝 2​​​ 拷贝 4"
       ]
+    },
+    "timer-base-center": {
+      "file": "layers/timer-base-center.webp",
+      "rect": [
+        326,
+        71,
+        425,
+        170
+      ],
+      "size": [
+        99,
+        99
+      ],
+      "source": "主界面-方案2.psd",
+      "layers": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        168
+      ],
+      "layerIds": [
+        2284,
+        2280,
+        2281,
+        2363,
+        2362,
+        2282
+      ],
+      "names": [
+        "中间",
+        "椭圆 1 拷贝",
+        "形状 26",
+        "图层 841",
+        "椭圆 979",
+        "形状 27"
+      ],
+      "role": "plate"
     }
   }
 }

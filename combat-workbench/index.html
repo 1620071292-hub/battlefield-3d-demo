@@ -20,7 +20,6 @@ if(!complete||!globalThis.crypto?.subtle||!globalThis.DecompressionStream){
 addEventListener('hashchange',()=>location.reload());
 addEventListener('pageshow',()=>{pw.value=''});
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const salt=bytes('mJXwIgs+W+sc1TTbvzHgcA=='),iv=bytes('i6efcNkyy/BurJqS');
 let busy=false;
 form.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -29,11 +28,16 @@ form.addEventListener('submit',async e=>{
   try{
     const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(fragment+'|'+pw.value),'PBKDF2',false,['deriveKey']);
     pw.value='';
+    const current=await fetch('./release.json?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!current.ok)throw Error('无法检查版本');
+    const release=await current.json();
+    if(!/^workbench-[0-9a-f]{16}\.bin$/.test(release.name))throw Error('版本无效');
+    const salt=bytes(release.salt),iv=bytes(release.iv);
     const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:900000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['decrypt']);
     const decrypt=(buf,part)=>{const nonce=iv.slice();nonce[11]^=part;return crypto.subtle.decrypt({name:'AES-GCM',iv:nonce},key,buf)};
-    try{await decrypt(bytes('pvD+xqWzX2R243RmbNdlgoPntGd+x47b33f5/87TJhY='),0)}catch{throw Error('密码或链接不正确，请检查后重试。')}
+    try{await decrypt(bytes(release.proof),0)}catch{throw Error('密码或链接不正确，请检查后重试。')}
     btn.textContent='正在加载工作台…';
-    const res=await fetch('./workbench-e31fada282a9e2f0.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+    const res=await fetch('./'+release.name,{credentials:'omit',referrerPolicy:'no-referrer'});
     if(!res.ok)throw Error('下载失败');
     const data=await decrypt(await res.arrayBuffer(),1);
     const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));

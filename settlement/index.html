@@ -529,7 +529,7 @@ const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>cl
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
 const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,427,258,0],targets=[0,0,88,82,84];
 function duration(p,c){return p===5?17:targets[p]}
-const bleed=208;
+const bleed=208,overlap=12,exitFrames=17;
 // Extend the two text-free margins. Keep the entire original face untouched.
 function titleStrip(header,surf){
  const h=header.height,band=surf(W+2*bleed,h),g=band.getContext('2d');
@@ -632,7 +632,7 @@ function createSlide(surf){
  }
  return {slide,depart,panBlur,sweep};
 }
-function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas')}){
+function create({canvas,images:im,firstPage,makeCanvas=()=>document.createElement('canvas')}){
  const core=root.SettlementMotion,layout=root.SceneAssets,ctx=canvas.getContext('2d');
  const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
  const prior=surf(W+bleed,H),pg=prior.getContext('2d'),sand=root.SettlementSand.create({images:im,makeCanvas,core});
@@ -650,23 +650,16 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   const r=Math.max(0,t-22)/60,a=clamp(r*2)*motion;
   return [pan[page]+a*(4.2*Math.sin(r*1.52)+1.9*Math.sin(r*2.44)),a*(2.3*Math.sin(r*1.95)+1.8*Math.sin(r*1.2))];
  }
- let firstVista,returnVista;
+ let returnVista;
  function landscape(g,page,t,prev,c,opt){
   if(!c.background)return;
-  const first=page===2,u=first&&prev===-1?1:unit(t,0,22),cur=camera(page,t,opt.drift);
-  const last=first?[0,0]:camera(page-1,prev,opt.drift);
-  const k=ease(u),velocity=(first?W:cur[0]-last[0])*6*u*(1-u)/22;
-  if(first&&u<1){
-   if(!firstVista){
-    firstVista=surf(W,H);
-    firstVista.getContext('2d').drawImage(im.panorama,24+pan[2],24,W,H,0,0,W,H);
-   }
-   sweep(g,im.background,firstVista,k,velocity,opt.blur);
-  }else{
-   const sx=24+lerp(last[0],cur[0],k),sy=24+lerp(last[1],cur[1],k);
-   panBlur(g,im.panorama,sx,sy,velocity,opt.blur);
-  }
-  g.save();g.globalAlpha=.6*(first?ease(clamp(u*2.2)):1);g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();
+  // The first exit has already positioned the desert behind the MVP panel.
+  const u=page===2?1:unit(t,0,22),cur=camera(page,t,opt.drift);
+  const last=page===2?cur:camera(page-1,prev,opt.drift);
+  const k=ease(u),velocity=(cur[0]-last[0])*6*u*(1-u)/22;
+  const sx=24+lerp(last[0],cur[0],k),sy=24+lerp(last[1],cur[1],k);
+  panBlur(g,im.panorama,sx,sy,velocity,opt.blur);
+  g.save();g.globalAlpha=.6;g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();
  }
  function score(g,i,f,start,end){
   const key='num'+i,[x,y,w,h]=layout[key],u=unit(f,start,end-start);
@@ -770,7 +763,22 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
    g.save();g.translate(0,-98);confetti.draw(g,f,fx,f);g.restore();
   }
  }
- function draw(page,f,c,prev=165,opt={blur:1,drift:1,pulse:1}){
+ // Use the same composite for playback, exit preview, seeking and export.
+ function drawFirst(frame,c,fxFrame=frame,opt={blur:1,drift:1,pulse:1}){
+  const state=firstPage.draw(frame,c,fxFrame,opt.blur);
+  const u=state.exit.progress;
+  if(!u)return;
+  // Synchronize custom exit curves to actual travel, including a fast ease-out.
+  const phase=c.tracks.exit.easing==='smooth'?u:
+   .5-Math.sin(Math.asin(1-2*clamp(state.exit.x/824))/3);
+  const incoming=overlap-exitFrames*(1-phase);
+  if(incoming>0)ui(ctx,2,incoming,c,opt);
+ }
+ function draw(page,f,c,prev=0,opt={blur:1,drift:1,pulse:1}){
+  if(page===2&&f<overlap){
+   const exit=c.tracks.exit,frame=exit.start+exit.duration*(1-(overlap-f)/exitFrames);
+   drawFirst(frame,c,frame+prev,opt);return;
+  }
   ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   if(page===5){
    if(c.background){
@@ -793,9 +801,9 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   }
   if(page<5)ui(ctx,page,f,c,opt);
  }
- return {draw,reroll(){podium=nextPodium(podium);priorKey=''},getPodium:()=>({order:podium.order.slice(),starts:podium.starts.slice()})};
+ return {draw,drawFirst,reroll(){podium=nextPodium(podium);priorKey=''},getPodium:()=>({order:podium.order.slice(),starts:podium.starts.slice()})};
 }
-root.SettlementScenes={create,duration,createSlide,titleStrip,titlePose,bleed,firstPan:pan[2],nextPodium,scoreStop,flipStart,flipGap,flipLength};
+root.SettlementScenes={create,overlap,duration,createSlide,titleStrip,titlePose,bleed,firstPan:pan[2],nextPodium,scoreStop,flipStart,flipGap,flipLength};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -837,7 +845,7 @@ function syncGate(){
  if(waiting){clock.seek(core.contentEnd(clock.config));fxOffset=0}
  else if(clock.frame<clock.config.tracks.exit.start)resetGate();
 }
-function paint(){if(chapter!==1){renderScene();return}if(ready)renderer.draw(clock.frame,clock.config,clock.frame+fxOffset,params.blur);update()}
+function paint(){if(chapter!==1){renderScene();return}if(ready)scenes.drawFirst(clock.frame,clock.config,clock.frame+fxOffset,params);update()}
 function seek(frame){if(chapter!==1)pageMode(1);resetGate();clock.seek(frame);exiting=clock.frame>clock.config.tracks.exit.start;last=performance.now();paint()}
 function choose(key){if(!core.labels[key])return;selected=key;clock.playing=false;syncFields();update()}
 function switchMode(next,play=true){if(!['entry','exit','full'].includes(next))return false;pageMode(1);resetGate();mode=next;if(mode==='entry')selected='title';if(mode==='exit')selected='exit';$$('[data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===mode)));clock.range=range();clock.seek(clock.range[0]);if(play&&ready)clock.play(clock.range);syncFields();paint();last=performance.now();return true}
@@ -898,7 +906,7 @@ function pageMode(n){
  for(const b of $$('[data-mode]'))b.setAttribute('aria-selected','false');
  $('pageTitle').textContent=chapters[n];
  $('sceneNext').textContent=n<4?'下一页 · '+chapters[n+1]:n===4?'返回战场':'重播完整结算';
- $('sceneCaption').textContent=['','','标题从左侧滑入，第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
+ $('sceneCaption').textContent=['','','上一页右滑时，标题提前 12 帧接入。第 1 名先落下，后三名随机跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
  $('sceneTimeline').hidden=n===5;
  $('sceneAdjust').hidden=n===5;
  $('pageReplay').hidden=n===5;
@@ -925,13 +933,13 @@ function renderScene(){
  scenes.draw(chapter,sceneFrame,clock.config,previousTime,params);
  sceneStatus();
 }
-function enterScene(n,from=null){
+function enterScene(n,from=null,startFrame=0){
  if(!ready||!scenes)return;
  if(n===1){switchMode('full');return}
  if(n===2)scenes.reroll();
  resetGate();clock.playing=false;clock.frame=core.timing(clock.config).total;
  previousTime=from??(n>2?Math.max(164,SettlementScenes.duration(n-1,clock.config)+22):0);
- sceneFrame=0;run=true;last=performance.now();pageMode(n);renderScene();
+ sceneFrame=startFrame;run=true;last=performance.now();pageMode(n);renderScene();
 }
 function nextScene(){
  if(chapter===1||sceneFrame<sceneEnd()||clock.suspended||document.hidden)return;
@@ -973,15 +981,16 @@ function tick(now){
   else if(waiting){
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     fxOffset+=dt*60*clock.speed;
-    renderer.draw(clock.frame,clock.config,clock.frame+fxOffset,params.blur);
+    scenes.drawFirst(clock.frame,clock.config,clock.frame+fxOffset,params);
    }
   }else if(clock.playing){
    const before=clock.frame, end=core.contentEnd(clock.config);
    if(mode==='full'&&!componentOnly&&!exiting&&before+dt*60*clock.speed>=end){
     clock.seek(Math.max(before,end));waiting=true;
    }else{
-    const startNext=chain&&mode==='full'&&!componentOnly&&before+dt*60*clock.speed>=core.timing(clock.config).total;
-    if(startNext){enterScene(2,-1);requestAnimationFrame(tick);return}
+    const spill=before+dt*60*clock.speed-core.timing(clock.config).total;
+    const startNext=chain&&mode==='full'&&!componentOnly&&spill>=0;
+    if(startNext){enterScene(2,fxOffset,SettlementScenes.overlap+spill);requestAnimationFrame(tick);return}
     clock.step(dt,false);
     if(clock.frame<before)resetGate(componentOnly);
    }
@@ -993,7 +1002,7 @@ function tick(now){
 const sources={...Object.fromEntries(Object.keys(SceneAssets).map(k=>[k,'scenes/'+k+'.png'])),blurred:'blurred.png',scores:'scores.png',background:'background.png',veil:'blue_veil.png',header:'header.png',bar1:'bar1.png',bar2:'bar2.png',bar3:'bar3.png',bar4:'bar4.png'};
 const preload=Promise.resolve();
 const sourceURL=path=>window.demoArt[path];
-preload.then(()=>Promise.all([ConfettiBurst.loadSprites(),document.fonts.load('52px AWSaira'),...Array.from({length:4},(_,i)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images['sand'+i]=image;resolve()};image.onerror=()=>reject(Error('沙暴素材加载失败，请刷新页面'));image.src=sourceURL('sandstorm/sandstorm-'+i+'.png')})),...Object.entries(sources).map(([key,file])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve()};image.onerror=()=>reject(Error('无法加载 '+file));image.src=sourceURL('assets/'+file)}))])).then(()=>{renderer=SettlementMotionRenderer.create({canvas:$('canvas'),images});scenes=SettlementScenes.create({canvas:$('canvas'),images});ready=true;window.workbenchReady=true;$('loading').hidden=true;switchMode('full',!matchMedia('(prefers-reduced-motion: reduce)').matches)}).catch(error=>{$('loading').textContent=error.message;window.workbenchError=error.message});
+preload.then(()=>Promise.all([ConfettiBurst.loadSprites(),document.fonts.load('52px AWSaira'),...Array.from({length:4},(_,i)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images['sand'+i]=image;resolve()};image.onerror=()=>reject(Error('沙暴素材加载失败，请刷新页面'));image.src=sourceURL('sandstorm/sandstorm-'+i+'.png')})),...Object.entries(sources).map(([key,file])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve()};image.onerror=()=>reject(Error('无法加载 '+file));image.src=sourceURL('assets/'+file)}))])).then(()=>{renderer=SettlementMotionRenderer.create({canvas:$('canvas'),images});scenes=SettlementScenes.create({canvas:$('canvas'),images,firstPage:renderer});ready=true;window.workbenchReady=true;$('loading').hidden=true;switchMode('full',!matchMedia('(prefers-reduced-motion: reduce)').matches)}).catch(error=>{$('loading').textContent=error.message;window.workbenchError=error.message});
 window.SettlementWorkbench={showPage:n=>{if([1,2,3,4,5].includes(n))enterScene(n)},seek(seconds,play=false){seek(seconds*60);if(play)clock.play([clock.frame,core.timing(clock.config).total])},seekFrame:seek,switchView:switchMode,play:()=>{if(chapter===1)resume();else if(!run)pauseScene()},pause:()=>{if(chapter!==1)run=false;clock.playing=false;update()},stop:()=>{pageMode(1);resetGate();clock.stop();paint()},suspend(value){release();clock.suspended=Boolean(value);last=performance.now();update()},setSpeed(value){if([.25,.5,1,1.5,2].includes(value)){clock.speed=value;$('speed').value=value}},getConfig:()=>clone(clock.config),setConfig(value){edit(c=>Object.assign(c,value))},snapshot:()=>({...clock.snapshot(),mode,selected,ready,chapter,podium:scenes?.getPodium(),sceneFrame,sceneEnd:sceneEnd(),waitingForExit:chapter===1?waiting:sceneFrame>=sceneEnd()}),composite:()=>$('canvas'),dispose(){disposed=true;release()}};
 syncFields();paint();if(loaded)status('已载入你保存的动效参数。');requestAnimationFrame(tick);
 })();

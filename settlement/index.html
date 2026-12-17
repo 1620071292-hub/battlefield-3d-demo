@@ -287,7 +287,8 @@ root.SettlementConfetti={create,stateAt};
 (function(root){'use strict';
 const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>{
  const ctx=canvas.getContext('2d'),core=root.SettlementMotion,cache=new Map(),W=750,H=1624;
- const surface=()=>{const c=makeCanvas();c.width=W;c.height=H;return c},ui=surface(),ug=ui.getContext('2d'),front=surface(),fg=front.getContext("2d"),sand=root.SettlementSand.create({images,makeCanvas,core}),confetti=root.SettlementConfetti.create();const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
+ const {bleed,titleStrip}=root.SettlementScenes;
+ const surface=(width=W)=>{const c=makeCanvas();c.width=width;c.height=H;return c},ui=surface(W+bleed),ug=ui.getContext('2d'),front=surface(W+bleed),fg=front.getContext("2d"),sand=root.SettlementSand.create({images,makeCanvas,core}),confetti=root.SettlementConfetti.create();const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
  const {sweep,depart}=root.SettlementScenes.createSlide(surf);
  let desert=null,firstBg=null,bgKey='',frontKey='';
  function nextBackground(){
@@ -323,25 +324,11 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
   }
  }
  function transform(g,p){g.translate(p.x,p.y);g.rotate(p.rotation);g.scale(p.scale,p.scale);g.globalAlpha*=p.alpha;}
- function titlePainter(header,top){
- // Extend only the background edge pixels: the title lettering stays unchanged.
- const titleFace=makeCanvas(),leftEdge=makeCanvas(),rightEdge=makeCanvas(),feather=144,titleH=header.height;
- titleFace.width=W+feather;titleFace.height=titleH;leftEdge.width=256;rightEdge.width=1;leftEdge.height=rightEdge.height=titleH;
- // Reflect the text-free background to continue its dots without smear lines.
- const lg=leftEdge.getContext('2d');lg.drawImage(header,0,0,128,titleH,0,0,128,titleH);lg.translate(256,0);lg.scale(-1,1);lg.drawImage(header,0,0,128,titleH,0,0,128,titleH);const leftPattern=ug.createPattern(leftEdge,'repeat-x');
- rightEdge.getContext('2d').drawImage(header,W-1,0,1,titleH,0,0,1,titleH);
- const tg=titleFace.getContext('2d');tg.drawImage(header,0,0,W,titleH);tg.drawImage(rightEdge,W,0,feather,titleH);
- const edgeFade=tg.createLinearGradient(W,0,W+feather,0);edgeFade.addColorStop(0,'#fff');edgeFade.addColorStop(.25,'rgba(255,255,255,.85)');edgeFade.addColorStop(.55,'rgba(255,255,255,.40)');edgeFade.addColorStop(.8,'rgba(255,255,255,.10)');edgeFade.addColorStop(1,'rgba(255,255,255,0)');
- tg.globalCompositeOperation='destination-in';tg.fillStyle=edgeFade;tg.fillRect(0,0,titleFace.width,titleH);tg.globalCompositeOperation='source-over';
+ const titleFace=titleStrip(images.header,surf);
  function drawTitle(g,p){
-  // Inverse-transform the viewport to keep the extended left edge outside it,
-  // including user-adjusted bounce, horizontal offset, scale and rotation.
-  const co=Math.cos(p.rotation),si=Math.sin(p.rotation),minX=Math.min(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>((x-375-p.x)*co+(y-720-p.y)*si)/p.scale)),extension=Math.max(64,Math.ceil(-375-minX+8));
-  g.save();transform(g,p);g.translate(-375,top-720);g.fillStyle=leftPattern;g.fillRect(-extension,0,extension,titleH);g.drawImage(titleFace,0,0,W+feather,titleH);g.restore();
+  g.save();transform(g,p);g.drawImage(titleFace,-375-bleed,257-720);g.restore();
  }
- return drawTitle;}
- const drawTitle=titlePainter(images.header,257);
- function drawUI(g,s){g.resetTransform();g.clearRect(0,0,W,H);g.globalAlpha=1;g.save();g.translate(375,720);drawTitle(g,s.title);
+ function drawUI(g,s){g.resetTransform();g.clearRect(0,0,ui.width,H);g.globalAlpha=1;g.save();g.translate(375,720);drawTitle(g,s.title);
   for(let i=0;i<4;i++){const first=i===0,width=first?724:653,height=first?125:100,y=[630.5,766,884,1002][i]-720,x=(first?380:380.5)-375;g.save();transform(g,s.rows[i]);g.drawImage(images['bar'+(i+1)],x-width/2,y-height/2,width,height);drawScore(g,s.scores[i],i);g.restore();}g.restore();}
  function foreground(g,s,frame,c,fxFrame){
   g.save();g.translate(c.sand.offsetX,c.sand.offsetY);sand.title(g,fxFrame,c,s);g.restore();
@@ -369,7 +356,7 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
    // Sample exactly what was visible on tap, including the user's wait time.
    const phase=exit.start+(fxFrame-frame),key=JSON.stringify([c,phase.toFixed(5)]);
    if(frontKey!==key){
-    fg.clearRect(0,0,W,H);
+    fg.clearRect(0,0,front.width,H);
     foreground(fg,core.stateAt(exit.start,c),exit.start,c,phase);
     frontKey=key;
    }
@@ -377,7 +364,7 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
   }
   return s;
  }
- return {draw,titlePainter,clearCache:()=>{cache.clear();frontKey=''},snapshot:()=>canvas};
+ return {draw,clearCache:()=>{cache.clear();frontKey=''},snapshot:()=>canvas};
 };root.SettlementMotionRenderer={create};
 })(typeof window==='object'?window:globalThis);
 
@@ -540,7 +527,33 @@ window.SceneAssets={
 const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>clamp((frame-start)/len);
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
 const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,0,169,427],targets=[0,0,88,82,84];
-function duration(p,c){return p===2?Math.max(88,c.tracks.title.start+c.tracks.title.duration+4):targets[p]}
+function duration(p,c){return p===5?17:targets[p]}
+const bleed=208;
+// Extend the two text-free margins. Keep the entire original face untouched.
+function titleStrip(header,surf){
+ const h=header.height,band=surf(W+2*bleed,h),g=band.getContext('2d');
+ const tile=104;
+ g.drawImage(header,bleed,0);
+ for(const right of [false,true]){
+  const src=right?W-tile:0,end=right?bleed+W:bleed;
+  g.save();g.translate(end,0);g.scale(-1,1);
+  g.drawImage(header,src,0,tile,h,right?-tile:0,0,tile,h);g.restore();
+  g.drawImage(header,src,0,tile,h,right?end+tile:0,0,tile,h);
+ }
+ // Keep a solid margin during the first title's small overshoot.
+ const fade=g.createLinearGradient(0,0,band.width,0);
+ for(let j=0;j<=16;j++){
+  const p=j/16,x=p*(bleed-36)/band.width,color='rgba(255,255,255,'+ease(p)+')';
+  fade.addColorStop(x,color);fade.addColorStop(1-x,color);
+ }
+ g.globalCompositeOperation='destination-in';g.fillStyle=fade;g.fillRect(0,0,band.width,h);
+ g.globalCompositeOperation='source-over';
+ return band;
+}
+function titlePose(f){
+ const u=unit(f,3,18),x=812*(1-ease(u));
+ return {x,y:0,progress:u,alpha:ease(unit(812-x,0,180)),scale:1,rotation:0,speed:812*6*u*(1-u)/18};
+}
 // First place lands at 28f. Draw a new permutation once per play, never per frame.
 const podiumOrders=[[2,3,4],[2,4,3],[3,2,4],[3,4,2],[4,2,3],[4,3,2]];
 function nextPodium(previous,random=Math.random){
@@ -552,22 +565,22 @@ function nextPodium(previous,random=Math.random){
 }
 const scoreStop=82,flipStart=39,flipGap=6,flipLength=12;
 function createSlide(surf){
- const buffers=[surf(490,900),surf(490,900)];
+ const buffers=[surf(600,900),surf(600,900)];
  // Integrate positions across a horizontal shutter. A reduced intermediate
  // surface keeps moving full-screen layers affordable, sharp frames bypass it.
  function slide(g,pic,x,y,v,strength){
   const span=Math.min(74,Math.abs(v)*.84*strength);
   if(span<1.4){g.drawImage(pic,x,y);return}
-  const w=pic.width,h=pic.height,r=Math.min(.78,480/(w+span),894/h);
+  const w=pic.width,h=pic.height,r=Math.min(.78,594/(w+span),894/h);
   const sw=Math.ceil((w+span)*r),sh=Math.ceil(h*r);
   // Accumulate a 2^n-sample blur in pairs to avoid 8-bit alpha banding.
   const passes=Math.min(5,Math.max(2,Math.ceil(Math.log2(span*r+1))));
   const dx=span*r/((1<<passes)-1);
   const base=buffers[0].getContext('2d');
-  base.clearRect(0,0,490,900);base.drawImage(pic,span*r/2,0,w*r,h*r);
+  base.clearRect(0,0,600,900);base.drawImage(pic,span*r/2,0,w*r,h*r);
   for(let i=0;i<passes;i++){
    const src=buffers[i%2],dest=buffers[1-i%2].getContext('2d'),shift=dx*(1<<i)*.5;
-   dest.clearRect(0,0,490,900);dest.save();dest.globalCompositeOperation='lighter';
+   dest.clearRect(0,0,600,900);dest.save();dest.globalCompositeOperation='lighter';
    dest.globalAlpha=.5;dest.drawImage(src,-shift,0);dest.drawImage(src,shift,0);dest.restore();
   }
   g.drawImage(buffers[passes%2],0,0,sw,sh,x-span/2,y,sw/r,sh/r);
@@ -577,7 +590,10 @@ function createSlide(surf){
   const custom=track&&track.easing!=='smooth';
   const curve=p=>custom?root.SettlementMotion.ease(p,track):ease(p);
   const slope=custom?(curve(u+.001)-curve(u-.001))/.002:6*u*(1-u);
-  slide(g,layer,-824*curve(u),0,824*slope/duration,strength);
+  // Keep the overscan in the outgoing snapshot until its tail vanishes.
+  const travel=824*curve(u);
+  g.save();g.globalAlpha*=1-ease(unit(travel,688,136));
+  slide(g,layer,-travel,0,824*slope/duration,strength);g.restore();
  }
  // Sample the moving scenery in panorama space. Pad both sides of the
  // shutter, average opaque samples, then crop so even the edges stay solid.
@@ -615,11 +631,11 @@ function createSlide(surf){
  }
  return {slide,depart,panBlur,sweep};
 }
-function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'),titlePainter}){
+function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas')}){
  const core=root.SettlementMotion,layout=root.SceneAssets,ctx=canvas.getContext('2d');
  const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
- const prior=surf(W,H),pg=prior.getContext('2d'),sand=root.SettlementSand.create({images:im,makeCanvas,core});
- const confetti=root.SettlementConfetti.create(),paintTitle=titlePainter(im.title2,225);
+ const prior=surf(W+bleed,H),pg=prior.getContext('2d'),sand=root.SettlementSand.create({images:im,makeCanvas,core});
+ const confetti=root.SettlementConfetti.create(),titles=[null,null,...[2,3,4].map(n=>titleStrip(im['title'+n],surf))];
  const numbers=surf(416,150),ng=numbers.getContext('2d');
  let priorKey='';
  function place(g,key,dx=0,dy=0){const [x,y]=layout[key];g.drawImage(im[key],x+dx,y+dy)}
@@ -730,10 +746,11 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   local(g,375,1248,s,s,0,clamp(btn*2.6),()=>place(g,'back',0,(1-out(btn))*24));
  }
  function ui(g,page,f,c,opt){
+  const p=titlePose(f);
   if(page===2){
-   const p=core.pose(f,c.tracks.title),identity={x:0,y:0,rotation:0,scale:1,alpha:1,progress:0};
-   g.save();g.translate(c.sand.offsetX,c.sand.offsetY-123);
-   sand.title(g,f,c,{title:p,exit:identity});g.restore();
+   const fx={...c,tracks:{...c.tracks,title:{start:3}}};
+   g.save();g.translate(c.sand.offsetX+750,c.sand.offsetY-123);g.scale(-1,1);
+   sand.title(g,f,fx,{title:{...p,x:-p.x},exit:{x:0,y:0,rotation:0,scale:1,progress:0}});g.restore();
   }
   if(page<4){
    const start=page===2?15:18;light(g,page,f-start-10,opt);
@@ -742,31 +759,35 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
     for(const rank of podium.order)portrait(g,rank,f,podium.starts[rank],scoreStop);
    }else portrait(g,5,f,start,76);
   }else reward(g,f,opt);
-  if(page===2){
-   g.save();g.translate(375,720);paintTitle(g,core.pose(f,c.tracks.title));g.restore();
-  }else{
-   const u=unit(f,3,18),x=812*(1-ease(u));
-   slide(g,im['title'+page],x,225,812*6*u*(1-u)/18,opt.blur);
+  if(p.alpha>0){
+   g.save();g.globalAlpha*=p.alpha;
+   slide(g,titles[page],p.x-bleed,225,p.speed,opt.blur);g.restore();
   }
-  if(page<4&&f<1550+c.tracks.title.start){
-   const title=page===2?c.tracks.title:{start:6,toX:0,toY:0};
+  if(page<4&&f<1556){
+   const title={start:page===2?3:6,toX:0,toY:0};
    const fx={...c,tracks:{title,exit:{start:5000,duration:1}}};
    g.save();g.translate(0,-98);confetti.draw(g,f,fx,f);g.restore();
   }
  }
  function draw(page,f,c,prev=165,opt={blur:1,drift:1,pulse:1}){
   ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
-  landscape(ctx,page,f,prev,c,opt);
+  if(page===5){
+   if(c.background){
+    const a=ease(unit(f,0,17));
+    if(a<1)landscape(ctx,4,prev,prev,c,opt);
+    ctx.save();ctx.globalAlpha=a;ctx.drawImage(im.background,0,0);ctx.restore();
+   }
+  }else landscape(ctx,page,f,prev,c,opt);
   if(page>2&&f<17){
    const key=JSON.stringify([page,prev,c,opt]);
-   if(key!==priorKey){pg.clearRect(0,0,W,H);ui(pg,page-1,prev,c,opt);priorKey=key}
+   if(key!==priorKey){pg.clearRect(0,0,prior.width,H);ui(pg,page-1,prev,c,opt);priorKey=key}
    depart(ctx,prior,unit(f,0,17),opt.blur);
   }
-  ui(ctx,page,f,c,opt);
+  if(page<5)ui(ctx,page,f,c,opt);
  }
  return {draw,reroll(){podium=nextPodium(podium);priorKey=''},getPodium:()=>({order:podium.order.slice(),starts:podium.starts.slice()})};
 }
-root.SettlementScenes={create,duration,createSlide,nextPodium,scoreStop,flipStart,flipGap,flipLength};
+root.SettlementScenes={create,duration,createSlide,titleStrip,titlePose,bleed,nextPodium,scoreStop,flipStart,flipGap,flipLength};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -856,7 +877,7 @@ $('exitBlur').oninput=()=>{
  paint();
 };
 let chapter=1,sceneFrame=0,previousTime=0,run=true,scenes,chain=false;
-const sceneEnd=()=>chapter===5?0:SettlementScenes.duration(chapter,clock.config);
+const sceneEnd=()=>SettlementScenes.duration(chapter,clock.config);
 function pageMode(n){
  chapter=n;stage.dataset.page=String(n);inspector.classList.toggle('later',n!==1);
  $('sceneTools').hidden=n===1;intro.textContent=n===1?originalIntro:pageHelp[n];
@@ -869,7 +890,7 @@ function pageMode(n){
  for(const b of $$('[data-mode]'))b.setAttribute('aria-selected','false');
  $('pageTitle').textContent=chapters[n];
  $('sceneNext').textContent=n<4?'下一页 · '+chapters[n+1]:n===4?'返回战场':'重播完整结算';
- $('sceneCaption').textContent=['','','第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
+ $('sceneCaption').textContent=['','','标题从右侧滑入，第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
  $('sceneTimeline').hidden=n===5;
  $('sceneAdjust').hidden=n===5;
  $('pageReplay').hidden=n===5;
@@ -888,14 +909,12 @@ function sceneStatus(){
  $('backAction').hidden=!(done&&chapter===4);
  $('sceneNext').disabled=!done;
  $('pagePlay').textContent=run?'暂停':'继续';
- $('sceneBadge').textContent=chapter===5?'已返回':!run?'已暂停':done?chapter===4?'等待返回':'等待点击':'播放中';
+ $('sceneBadge').textContent=chapter===5?(done?'已返回':'返回中'):!run?'已暂停':done?chapter===4?'等待返回':'等待点击':'播放中';
  $('pageFrame').textContent=fmt(Math.min(end,sceneFrame))+' / '+fmt(end)+' 帧';
  $('pageScrub').max=end;$('pageScrub').value=Math.min(end,sceneFrame);
 }
 function renderScene(){
- if(chapter===5){
-  const g=$('canvas').getContext('2d');g.resetTransform();g.globalAlpha=1;g.drawImage(images.background,0,0);
- }else scenes.draw(chapter,sceneFrame,clock.config,previousTime,params);
+ scenes.draw(chapter,sceneFrame,clock.config,previousTime,params);
  sceneStatus();
 }
 function enterScene(n,from=null){
@@ -908,17 +927,18 @@ function enterScene(n,from=null){
 }
 function nextScene(){
  if(chapter===1||sceneFrame<sceneEnd()||clock.suspended||document.hidden)return;
- if(chapter===5||(chapter===4&&clock.loop))switchMode('full');
+ if(chapter===5)switchMode('full');
  else enterScene(chapter+1,sceneFrame);
 }
 function scrubScene(f){if(chapter===5)return;run=false;sceneFrame=Math.max(0,Math.min(sceneEnd(),f));renderScene()}
-function pauseScene(){run=!run;last=performance.now();sceneStatus()}
+function pauseScene(){if(chapter===5)return;run=!run;last=performance.now();sceneStatus()}
 function stepScene(dt){
- if(!run||chapter===5)return;
+ if(!run||(chapter===5&&sceneFrame>=sceneEnd()))return;
  const end=sceneEnd(),before=sceneFrame;
  if(before>=end&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  sceneFrame+=dt*60*clock.speed;
  scenes.draw(chapter,sceneFrame,clock.config,previousTime,params);
+ if(chapter===5&&sceneFrame>=end&&clock.loop){switchMode('full');return}
  if(before<end)sceneStatus();
 }
 for(const b of $$('[data-scene]'))b.onclick=()=>enterScene(+b.dataset.scene);
@@ -965,7 +985,7 @@ function tick(now){
 const sources={...Object.fromEntries(Object.keys(SceneAssets).map(k=>[k,'scenes/'+k+'.png'])),blurred:'blurred.png',scores:'scores.png',background:'background.png',veil:'blue_veil.png',header:'header.png',bar1:'bar1.png',bar2:'bar2.png',bar3:'bar3.png',bar4:'bar4.png'};
 const preload=Promise.resolve();
 const sourceURL=path=>window.demoArt[path];
-preload.then(()=>Promise.all([ConfettiBurst.loadSprites(),document.fonts.load('52px AWSaira'),...Array.from({length:4},(_,i)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images['sand'+i]=image;resolve()};image.onerror=()=>reject(Error('沙暴素材加载失败，请刷新页面'));image.src=sourceURL('sandstorm/sandstorm-'+i+'.png')})),...Object.entries(sources).map(([key,file])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve()};image.onerror=()=>reject(Error('无法加载 '+file));image.src=sourceURL('assets/'+file)}))])).then(()=>{renderer=SettlementMotionRenderer.create({canvas:$('canvas'),images});scenes=SettlementScenes.create({canvas:$('canvas'),images,titlePainter:renderer.titlePainter});ready=true;window.workbenchReady=true;$('loading').hidden=true;switchMode('full',!matchMedia('(prefers-reduced-motion: reduce)').matches)}).catch(error=>{$('loading').textContent=error.message;window.workbenchError=error.message});
+preload.then(()=>Promise.all([ConfettiBurst.loadSprites(),document.fonts.load('52px AWSaira'),...Array.from({length:4},(_,i)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images['sand'+i]=image;resolve()};image.onerror=()=>reject(Error('沙暴素材加载失败，请刷新页面'));image.src=sourceURL('sandstorm/sandstorm-'+i+'.png')})),...Object.entries(sources).map(([key,file])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve()};image.onerror=()=>reject(Error('无法加载 '+file));image.src=sourceURL('assets/'+file)}))])).then(()=>{renderer=SettlementMotionRenderer.create({canvas:$('canvas'),images});scenes=SettlementScenes.create({canvas:$('canvas'),images});ready=true;window.workbenchReady=true;$('loading').hidden=true;switchMode('full',!matchMedia('(prefers-reduced-motion: reduce)').matches)}).catch(error=>{$('loading').textContent=error.message;window.workbenchError=error.message});
 window.SettlementWorkbench={showPage:n=>{if([1,2,3,4,5].includes(n))enterScene(n)},seek(seconds,play=false){seek(seconds*60);if(play)clock.play([clock.frame,core.timing(clock.config).total])},seekFrame:seek,switchView:switchMode,play:()=>{if(chapter===1)resume();else if(!run)pauseScene()},pause:()=>{if(chapter!==1)run=false;clock.playing=false;update()},stop:()=>{pageMode(1);resetGate();clock.stop();paint()},suspend(value){release();clock.suspended=Boolean(value);last=performance.now();update()},setSpeed(value){if([.25,.5,1,1.5,2].includes(value)){clock.speed=value;$('speed').value=value}},getConfig:()=>clone(clock.config),setConfig(value){edit(c=>Object.assign(c,value))},snapshot:()=>({...clock.snapshot(),mode,selected,ready,chapter,podium:scenes?.getPodium(),sceneFrame,sceneEnd:sceneEnd(),waitingForExit:chapter===1?waiting:sceneFrame>=sceneEnd()}),composite:()=>$('canvas'),dispose(){disposed=true;release()}};
 syncFields();paint();if(loaded)status('已载入你保存的动效参数。');requestAnimationFrame(tick);
 })();

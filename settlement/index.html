@@ -45,9 +45,9 @@
 }
 </style></head><body>
 <div class="platform">
- <nav class="navigation" aria-label="演示页签"><div class="brand">结算演示平台</div><button data-mode="full"><b>完整结算</b><span>01—04 · 点击翻页</span></button><button data-scene="2"><b>四组 MVP</b><span>02 · 头像与跳分</span></button><button data-scene="3"><b>个人积分</b><span>03 · 个人表现</span></button><button data-scene="4"><b>宝箱奖励</b><span>04 · 开启奖励</span></button><button data-mode="entry"  aria-selected="true"><b>入场调节</b><span>首页 · 标题与排行</span></button><button data-mode="exit"><b>出场调节</b><span>首页 · 快速左滑</span></button><p>点击页签切换预览段落<br>调节面板跟随页面切换</p></nav>
+ <nav class="navigation" aria-label="演示页签"><div class="brand">结算演示平台</div><button data-mode="full"><b>完整结算</b><span>01—04 · 点击翻页</span></button><button data-scene="2"><b>四组 MVP</b><span>02 · 头像与跳分</span></button><button data-scene="3"><b>个人积分</b><span>03 · 个人表现</span></button><button data-scene="4"><b>宝箱奖励</b><span>04 · 开启奖励</span></button><button data-mode="entry"  aria-selected="true"><b>入场调节</b><span>首页 · 标题与排行</span></button><button data-mode="exit"><b>出场调节</b><span>首页 · 快速右滑</span></button><p>点击页签切换预览段落<br>调节面板跟随页面切换</p></nav>
  <main class="work-area">
-  <section class="stage" id="stage" aria-label="结算 UI 预览"><canvas id="canvas" width="750" height="1624" aria-label="带有原图彩带、标题沙暴与快速左滑出场的结算界面"></canvas><button type="button" id="continueExit" hidden aria-label="点击屏幕继续，播放出场动画"><span>点击屏幕继续</span></button><button hidden id="backAction" aria-label="返回战场"></button><div id="loading">正在准备设计稿…</div></section>
+  <section class="stage" id="stage" aria-label="结算 UI 预览"><canvas id="canvas" width="750" height="1624" aria-label="带有原图彩带、标题沙暴与快速右滑出场的结算界面"></canvas><button type="button" id="continueExit" hidden aria-label="点击屏幕继续，播放出场动画"><span>点击屏幕继续</span></button><button hidden id="backAction" aria-label="返回战场"></button><div id="loading">正在准备设计稿…</div></section>
   <aside class="inspector" aria-label="动效调节面板">
    <div id="pageKicker" class="eyebrow">主界面-方案1-结算 · 01 / 04</div><h1 id="pageTitle">入场动效调节</h1><p class="intro">积分定格后点击画面，依次查看四组 MVP、个人积分和宝箱奖励。左侧可单独预览每一页。</p>
    <section class="editor-card" id="sceneTools" hidden>
@@ -83,10 +83,10 @@
 <div class="fx-control"><label for="fx-titleOffsetX">标题扬沙 · 左右位置</label><input id="fx-titleOffsetX" data-sand="titleOffsetX" type="number" min="-300" max="300" step="5"><input data-sandslider="titleOffsetX" type="range" min="-300" max="300" step="5" aria-label="标题扬沙 · 左右位置"></div><div class="fx-control"><label for="fx-titleOffsetY">标题扬沙 · 上下位置</label><input id="fx-titleOffsetY" data-sand="titleOffsetY" type="number" min="-150" max="150" step="5"><input data-sandslider="titleOffsetY" type="range" min="-150" max="150" step="5" aria-label="标题扬沙 · 上下位置"></div>
       <p class="hint">标题微调会叠加在整体位置上。</p></details>
      </div>
-     <div class="two-buttons"><button id="viewTitleSand">查看标题扬沙</button><button id="viewLeft">查看左滑中段</button><button id="replayLeft">播放左滑出场</button><button id="resetSand">还原沙暴参数</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
+     <div class="two-buttons"><button id="viewTitleSand">查看标题扬沙</button><button id="viewLeft">查看右滑中段</button><button id="replayLeft">播放右滑出场</button><button id="resetSand">还原沙暴参数</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
      <p id="fxStatus" class="status" role="status">沿用当前参数，修改后点击保存。</p>
      <label class="check"><input id="sandEnabled" type="checkbox" checked>显示标题入场与停稳扬沙</label>
-     <div class="fx-group"><h3>快速左滑出场</h3><label class="adjust4">背景与界面运动模糊 · 所有页面<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">标题、排行和彩带一起向左滑出。默认 17 帧，约 0.28 秒。</p></div>
+     <div class="fx-group"><h3>快速右滑出场</h3><label class="adjust4">背景与界面运动模糊 · 所有页面<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">标题、排行和彩带一起向右滑出。默认 17 帧，约 0.28 秒。</p></div>
      <details class="fx-group" id="ribbonControls" open><summary>彩带特效 · 标题入场同步触发</summary><p id="ribbonTiming" class="hint"></p><label class="check"><input id="confettiEnabled" type="checkbox" checked>显示彩带爆开、翻转与飘落</label><div class="two-buttons"><button id="previewConfetti">从标题入场播放</button><button id="resetConfetti">还原彩带参数</button></div>
 <div class="fx-control"><label for="ribbon-offsetY">彩带上下位置 · 负数向上</label><input id="ribbon-offsetY" data-confetti="offsetY" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetY" type="range" min="-500" max="500" step="1" aria-label="彩带上下位置 · 负数向上"></div>
 <div class="fx-control"><label for="ribbon-offsetX">彩带左右位置 · 负数向左</label><input id="ribbon-offsetX" data-confetti="offsetX" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetX" type="range" min="-500" max="500" step="1" aria-label="彩带左右位置 · 负数向左"></div>
@@ -97,7 +97,7 @@
 <div class="fx-control"><label for="ribbon-gravity">下落重力</label><input id="ribbon-gravity" data-confetti="gravity" type="number" min="0.3" max="2" step="0.05"><input data-confettislider="gravity" type="range" min="0.3" max="2" step="0.05" aria-label="下落重力"></div>
 <div class="fx-control"><label for="ribbon-drag">空气阻力</label><input id="ribbon-drag" data-confetti="drag" type="number" min="0.35" max="2" step="0.05"><input data-confettislider="drag" type="range" min="0.35" max="2" step="0.05" aria-label="空气阻力"></div>
 <div class="fx-control"><label for="ribbon-speed">彩带播放速度 · 倍</label><input id="ribbon-speed" data-confetti="speed" type="number" min="0.25" max="2" step="0.05"><input data-confettislider="speed" type="range" min="0.25" max="2" step="0.05" aria-label="彩带播放速度 · 倍"></div>
-     <p class="hint">使用原图 29 种彩带。跟随标题起始帧触发一次；出场时随排名向左滑出。移动沙暴位置不会改变彩带位置。</p></details>
+     <p class="hint">使用原图 29 种彩带。跟随标题起始帧触发一次；出场时随排名向右滑出。移动沙暴位置不会改变彩带位置。</p></details>
      <div class="fx-group"><h3>标题入场与底部扬沙</h3>
       <div class="fx-control"><label for="fx-entryDensity">入场浓度</label><input id="fx-entryDensity" data-sand="entryDensity" type="number" min="0" max="2" step="0.05"><input data-sandslider="entryDensity" type="range" min="0" max="2" step="0.05" aria-label="入场浓度"></div>
       <div class="fx-control"><label for="fx-idleDensity">停稳后浓度</label><input id="fx-idleDensity" data-sand="idleDensity" type="number" min="0" max="2" step="0.05"><input data-sandslider="idleDensity" type="range" min="0" max="2" step="0.05" aria-label="停稳后浓度"></div>
@@ -115,7 +115,7 @@
     <div class="section"><label for="component">调节组件 · 共 10 个</label><select id="component"></select>
      <div class="grid"><label>起始帧<input id="start" data-track="start" type="number" min="0" max="1200" step="0.1"></label><label>持续帧数<input id="duration" data-track="duration" type="number" min="1" max="600" step="0.1"></label></div>
      <p class="hint" id="trackTiming"></p><button id="playSelected" class="wide">预览所选组件</button>
-     <label class="spaced" for="easing">缓动曲线</label><select id="easing"><option value="smooth">快速左滑 · 与后两页同步</option><option value="back">轻回弹 · 一次落稳</option><option value="out">快速进入 · 平滑停下</option><option value="in">平滑启动 · 加速收走</option><option value="inOut">缓进缓出</option><option value="linear">匀速</option><option value="bezier">自定义贝塞尔曲线</option></select>
+     <label class="spaced" for="easing">缓动曲线</label><select id="easing"><option value="smooth">快速右滑 · 与后三页同步</option><option value="back">轻回弹 · 一次落稳</option><option value="out">快速进入 · 平滑停下</option><option value="in">平滑启动 · 加速收走</option><option value="inOut">缓进缓出</option><option value="linear">匀速</option><option value="bezier">自定义贝塞尔曲线</option></select>
      <div id="strengthGroup" class="spaced"><div class="strength-line"><label for="strength">回弹强度</label><input id="strength" data-track="strength" type="number" min="0" max="3.5" step="0.05"></div><input id="strengthSlider" type="range" min="0" max="3.5" step="0.05" aria-label="回弹强度滑杆"></div>
      <svg id="curve" viewBox="0 0 300 212" aria-label="缓动曲线；拖动两个圆点或使用下方数值调节"><path class="grid-line" d="M87 18V183M142 18V183M198 18V183"/><path id="axes" class="axis"/><path id="links" class="links"/><path id="path" class="curve-line"/><circle id="handle0" class="handle" r="8"/><circle id="handle1" class="handle second" r="8"/><circle id="origin" r="3" fill="#edd5a9"/><circle id="end" r="3" fill="#edd5a9"/><text id="zero" x="6">0</text><text id="one" x="6">1</text><text x="32" y="13">进度</text><text x="124" y="204">时间 →</text></svg>
      <div class="bezier-fields"><label>起点横向<input id="x1" data-curve="0" type="number" min="0" max="1" step="0.01"></label><label>起点纵向<input id="y1" data-curve="1" type="number" min="-0.75" max="2.5" step="0.01"></label><label>终点横向<input id="x2" data-curve="2" type="number" min="0" max="1" step="0.01"></label><label>终点纵向<input id="y2" data-curve="3" type="number" min="-0.75" max="2.5" step="0.01"></label></div>
@@ -134,9 +134,9 @@
 </div><script src="art-fb43d0f364.js"></script><script>(function(root){'use strict';
 const FPS=60,clone=o=>JSON.parse(JSON.stringify(o)),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 // Legacy v3 track keys follow rank order, even when artwork changes color.
-const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'整体左滑 · 出场'};
+const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'整体右滑 · 出场'};
 const track=(start,duration,fromX=0,easing='back',strength=.45)=>({start,duration,easing,strength,curve:[.22,1,.36,1],fromX,fromY:0,toX:0,toY:0,fromScale:1,toScale:1,rotation:0,fade:.22,pop:.045});
-const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,17,0,'smooth'),curve:[1/3,0,2/3,1],toX:-824,style:'slide-left'}}};
+const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,17,0,'smooth'),curve:[1/3,0,2/3,1],toX:824,style:'slide-right'}}};
 function validate(input){const c=clone(DEFAULTS),v=input||{},num=(x,base,min,max)=>typeof x==='number'&&Number.isFinite(x)?clamp(x,min,max):base;
  c.confetti={enabled:true,count:72,power:1,gravity:1,drag:1,offsetX:0,offsetY:0,size:1,speed:1,burstSpeed:1.7};const ribbons=v.confetti||{};if(typeof ribbons.enabled==='boolean')c.confetti.enabled=ribbons.enabled;for(const [key,min,max] of [['count',20,200],['power',.4,1.8],['gravity',.3,2],['drag',.35,2],['offsetX',-500,500],['offsetY',-500,500],['size',.3,2],['speed',.25,2],['burstSpeed',.5,3]])c.confetti[key]=num(ribbons[key],c.confetti[key],min,max);c.confetti.count=Math.round(c.confetti.count);
  c.sand={enabled:true,entryDensity:1.05,idleDensity:.64,trailLength:530,turbulence:1,grainSize:3,titleWidth:1,titleHeight:1,titleOffsetX:0,titleOffsetY:0,titleTrail:1,flowSpeed:1,offsetX:0,offsetY:0};
@@ -148,12 +148,12 @@ function validate(input){const c=clone(DEFAULTS),v=input||{},num=(x,base,min,max
  if(key==='exit'){
   a.start=num(b.start,a.start,0,1200);
   // Old v3 presets keep their scheduling but cannot restore a different exit.
-  if(b.style!=='slide-left')continue;
+  if(!['slide-right','slide-left'].includes(b.style))continue;
   a.duration=num(b.duration,a.duration,1,600);
   if(b.easing==='smooth')continue;
  }
  for(const [field,min,max] of [['start',0,1200],['duration',1,600],['strength',0,3.5],['fromX',-1800,1800],['fromY',-1800,1800],['toX',-1800,1800],['toY',-1800,1800],['fromScale',.01,2],['toScale',.01,2],['rotation',-90,90],['fade',.01,.95],['pop',0,.25]])a[field]=num(b[field],a[field],min,max);if(['linear','out','in','inOut','back','bezier'].includes(b.easing))a.easing=b.easing;if(Array.isArray(b.curve)&&b.curve.length===4)a.curve=b.curve.map((n,i)=>num(n,a.curve[i],i%2?-.75:0,i%2?2.5:1));}
- Object.assign(c.tracks.exit,{fromX:0,fromY:0,toX:-824,toY:0,fromScale:1,toScale:1,rotation:0});
+ Object.assign(c.tracks.exit,{fromX:0,fromY:0,toX:824,toY:0,fromScale:1,toScale:1,rotation:0});
  // Keep the final count readable before exit, even when entry tracks are extended.
  c.tracks.exit.start=Math.max(c.tracks.exit.start,contentEnd(c)+6);
  return c;
@@ -276,7 +276,7 @@ function stateAt(frame,c,fxFrame=frame){const start=c.tracks.title.start,end=c.t
 function create(){let simulation=null,key='';
  function draw(g,frame,c,fxFrame=frame){const f=c.confetti;if(!f.enabled)return;const next=JSON.stringify([f.count,f.power,f.gravity,f.drag]);if(key!==next){simulation=root.ConfettiBurst.createSimulation({seed:71409,count:f.count,power:f.power,gravity:f.gravity,drag:f.drag});key=next;}
   const s=stateAt(frame,c,fxFrame);if(!s.active)return;
-  g.save();g.globalAlpha*=s.alpha;g.translate(c.tracks.title.toX+f.offsetX,c.tracks.title.toY+f.offsetY);g.translate(375,426);g.scale(f.size,f.size);g.translate(-375,-426);root.ConfettiBurst.paint(g,simulation,s.seconds,{clear:false,flash:true});g.restore();
+  g.save();g.globalAlpha*=s.alpha;g.translate(c.tracks.title.toX+f.offsetX,c.tracks.title.toY+f.offsetY);g.translate(375,426);g.scale(f.size,f.size);g.translate(-375,-426);g.scale(750/g.canvas.width,1);root.ConfettiBurst.paint(g,simulation,s.seconds,{clear:false,flash:true});g.restore();
  }
  return {draw};
 }
@@ -294,7 +294,7 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
  function nextBackground(){
   if(!desert){
    desert=surface();const g=desert.getContext('2d');
-   g.drawImage(images.panorama,24,24,W,H,0,0,W,H);
+   g.drawImage(images.panorama,24+root.SettlementScenes.firstPan,24,W,H,0,0,W,H);
    g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);
   }
   return desert;
@@ -328,11 +328,11 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
  function drawTitle(g,p){
   g.save();transform(g,p);g.drawImage(titleFace,-375-bleed,257-720);g.restore();
  }
- function drawUI(g,s){g.resetTransform();g.clearRect(0,0,ui.width,H);g.globalAlpha=1;g.save();g.translate(375,720);drawTitle(g,s.title);
+ function drawUI(g,s){g.resetTransform();g.clearRect(0,0,ui.width,H);g.globalAlpha=1;g.save();g.translate(375+bleed,720);drawTitle(g,s.title);
   for(let i=0;i<4;i++){const first=i===0,width=first?724:653,height=first?125:100,y=[630.5,766,884,1002][i]-720,x=(first?380:380.5)-375;g.save();transform(g,s.rows[i]);g.drawImage(images['bar'+(i+1)],x-width/2,y-height/2,width,height);drawScore(g,s.scores[i],i);g.restore();}g.restore();}
  function foreground(g,s,frame,c,fxFrame){
   g.save();g.translate(c.sand.offsetX,c.sand.offsetY);sand.title(g,fxFrame,c,s);g.restore();
-  drawUI(ug,s);g.drawImage(ui,0,0);confetti.draw(g,frame,c,fxFrame);
+  drawUI(ug,s);g.drawImage(ui,-bleed,0);confetti.draw(g,frame,c,fxFrame);
  }
  function draw(frame,c,fxFrame=frame,blur=1){
   ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
@@ -357,7 +357,8 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
    const phase=exit.start+(fxFrame-frame),key=JSON.stringify([c,phase.toFixed(5)]);
    if(frontKey!==key){
     fg.clearRect(0,0,front.width,H);
-    foreground(fg,core.stateAt(exit.start,c),exit.start,c,phase);
+    fg.save();fg.translate(bleed,0);
+    foreground(fg,core.stateAt(exit.start,c),exit.start,c,phase);fg.restore();
     frontKey=key;
    }
    depart(ctx,front,u,blur,exit.duration,exit);
@@ -526,7 +527,7 @@ window.SceneAssets={
 'use strict';
 const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>clamp((frame-start)/len);
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
-const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,0,169,427],targets=[0,0,88,82,84];
+const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,427,258,0],targets=[0,0,88,82,84];
 function duration(p,c){return p===5?17:targets[p]}
 const bleed=208;
 // Extend the two text-free margins. Keep the entire original face untouched.
@@ -551,8 +552,8 @@ function titleStrip(header,surf){
  return band;
 }
 function titlePose(f){
- const u=unit(f,3,18),x=812*(1-ease(u));
- return {x,y:0,progress:u,alpha:ease(unit(812-x,0,180)),scale:1,rotation:0,speed:812*6*u*(1-u)/18};
+ const u=unit(f,3,18),x=-812*(1-ease(u));
+ return {x,y:0,progress:u,alpha:ease(unit(812+x,0,180)),scale:1,rotation:0,speed:812*6*u*(1-u)/18};
 }
 // First place lands at 28f. Draw a new permutation once per play, never per frame.
 const podiumOrders=[[2,3,4],[2,4,3],[3,2,4],[3,4,2],[4,2,3],[4,3,2]];
@@ -593,7 +594,7 @@ function createSlide(surf){
   // Keep the overscan in the outgoing snapshot until its tail vanishes.
   const travel=824*curve(u);
   g.save();g.globalAlpha*=1-ease(unit(travel,688,136));
-  slide(g,layer,-travel,0,824*slope/duration,strength);g.restore();
+  slide(g,layer,travel-bleed,0,824*slope/duration,strength);g.restore();
  }
  // Sample the moving scenery in panorama space. Pad both sides of the
  // shutter, average opaque samples, then crop so even the edges stay solid.
@@ -626,8 +627,8 @@ function createSlide(surf){
  function sweep(g,from,to,progress,speed,strength){
   if(!strip)strip=surf(W*2,H);
   const bg=strip.getContext('2d');
-  bg.clearRect(0,0,2*W,H);bg.drawImage(from,0,0);bg.drawImage(to,W,0);
-  panBlur(g,strip,W*progress,0,speed,strength);
+  bg.clearRect(0,0,2*W,H);bg.drawImage(to,0,0);bg.drawImage(from,W,0);
+  panBlur(g,strip,W*(1-progress),0,speed,strength);
  }
  return {slide,depart,panBlur,sweep};
 }
@@ -649,7 +650,7 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   const r=Math.max(0,t-22)/60,a=clamp(r*2)*motion;
   return [pan[page]+a*(4.2*Math.sin(r*1.52)+1.9*Math.sin(r*2.44)),a*(2.3*Math.sin(r*1.95)+1.8*Math.sin(r*1.2))];
  }
- let firstVista;
+ let firstVista,returnVista;
  function landscape(g,page,t,prev,c,opt){
   if(!c.background)return;
   const first=page===2,u=first&&prev===-1?1:unit(t,0,22),cur=camera(page,t,opt.drift);
@@ -658,7 +659,7 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   if(first&&u<1){
    if(!firstVista){
     firstVista=surf(W,H);
-    firstVista.getContext('2d').drawImage(im.panorama,24,24,W,H,0,0,W,H);
+    firstVista.getContext('2d').drawImage(im.panorama,24+pan[2],24,W,H,0,0,W,H);
    }
    sweep(g,im.background,firstVista,k,velocity,opt.blur);
   }else{
@@ -749,8 +750,8 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   const p=titlePose(f);
   if(page===2){
    const fx={...c,tracks:{...c.tracks,title:{start:3}}};
-   g.save();g.translate(c.sand.offsetX+750,c.sand.offsetY-123);g.scale(-1,1);
-   sand.title(g,f,fx,{title:{...p,x:-p.x},exit:{x:0,y:0,rotation:0,scale:1,progress:0}});g.restore();
+   g.save();g.translate(c.sand.offsetX,c.sand.offsetY-123);
+   sand.title(g,f,fx,{title:p,exit:{x:0,y:0,rotation:0,scale:1,progress:0}});g.restore();
   }
   if(page<4){
    const start=page===2?15:18;light(g,page,f-start-10,opt);
@@ -773,21 +774,28 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   if(page===5){
    if(c.background){
-    const a=ease(unit(f,0,17));
-    if(a<1)landscape(ctx,4,prev,prev,c,opt);
-    ctx.save();ctx.globalAlpha=a;ctx.drawImage(im.background,0,0);ctx.restore();
+    const u=unit(f,0,17);
+    if(u>=1)ctx.drawImage(im.background,0,0);
+    else{
+     if(!returnVista)returnVista=surf(W,H);
+     const bg=returnVista.getContext('2d');
+     bg.clearRect(0,0,W,H);landscape(bg,4,prev,prev,c,opt);
+     sweep(ctx,returnVista,im.background,ease(u),W*6*u*(1-u)/17,opt.blur);
+    }
    }
   }else landscape(ctx,page,f,prev,c,opt);
   if(page>2&&f<17){
    const key=JSON.stringify([page,prev,c,opt]);
-   if(key!==priorKey){pg.clearRect(0,0,prior.width,H);ui(pg,page-1,prev,c,opt);priorKey=key}
+   if(key!==priorKey){pg.clearRect(0,0,prior.width,H);
+    // The trailing title texture lies to the left of the original viewport.
+    pg.save();pg.translate(bleed,0);ui(pg,page-1,prev,c,opt);pg.restore();priorKey=key}
    depart(ctx,prior,unit(f,0,17),opt.blur);
   }
   if(page<5)ui(ctx,page,f,c,opt);
  }
  return {draw,reroll(){podium=nextPodium(podium);priorKey=''},getPodium:()=>({order:podium.order.slice(),starts:podium.starts.slice()})};
 }
-root.SettlementScenes={create,duration,createSlide,titleStrip,titlePose,bleed,nextPodium,scoreStop,flipStart,flipGap,flipLength};
+root.SettlementScenes={create,duration,createSlide,titleStrip,titlePose,bleed,firstPan:pan[2],nextPodium,scoreStop,flipStart,flipGap,flipLength};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -816,12 +824,12 @@ function edit(fn,record=true){const next=clone(clock.config);fn(next);const vali
 function setValue(node,value){if(document.activeElement!==node)node.value=fmt(value)}
 function curve(){const t=clock.config.tracks[selected],c=core.curveFor(t);graph=drag?drag.graph:{low:Math.min(-.12,c[1]-.12,c[3]-.12),high:Math.max(1.15,c[1]+.12,c[3]+.12)};const x=n=>32+n*240,y=n=>18+(graph.high-n)/(graph.high-graph.low)*165,point=(id,a,b)=>{$(id).setAttribute('cx',x(a));$(id).setAttribute('cy',y(b))};point('handle0',c[0],c[1]);point('handle1',c[2],c[3]);point('origin',0,0);point('end',1,1);$('zero').setAttribute('y',y(0)+3);$('one').setAttribute('y',y(1)+3);$('axes').setAttribute('d','M32 '+y(0)+'H272M32 '+y(1)+'H272M32 18V183M272 18V183');$('links').setAttribute('d','M32 '+y(0)+'L'+x(c[0])+' '+y(c[1])+'M272 '+y(1)+'L'+x(c[2])+' '+y(c[3]));$('path').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/100)+' '+y(core.ease(i/100,t))).join(''));$$('[data-curve]').forEach(n=>setValue(n,c[+n.dataset.curve]));}
 function syncFields(){const c=clock.config,t=c.tracks[selected],isScore=selected.startsWith('score'),tt=core.timing(c);$('component').value=selected;$$('[data-track]').forEach(n=>setValue(n,t[n.dataset.track]));$('easing').value=t.easing;$('strengthGroup').hidden=t.easing!=='back';setValue($('strengthSlider'),t.strength);$('transformFields').hidden=isScore||selected==='exit';$('easing').querySelector('[value=smooth]').hidden=selected!=='exit';$('scoreFields').hidden=!isScore;if(isScore)setValue($('scoreTarget'),c.scores[+selected.slice(5)-1]);$('trackTiming').textContent='第 '+fmt(t.start)+' → '+fmt(t.start+t.duration)+' 帧 · 持续 '+fmt(t.duration/60)+' 秒';setValue($('hold'),(tt.exitStart-tt.entryEnd)/60);setValue($('maskOpacity'),c.maskOpacity);setValue($('veilOpacity'),c.veilOpacity);$('background').checked=c.background;$$('[data-sand]').forEach(n=>setValue(n,c.sand[n.dataset.sand]));$$('[data-sandslider]').forEach(n=>n.value=fmt(c.sand[n.dataset.sandslider]));$$('[data-confetti]').forEach(n=>setValue(n,c.confetti[n.dataset.confetti]));$$('[data-confettislider]').forEach(n=>n.value=fmt(c.confetti[n.dataset.confettislider]));$('confettiEnabled').checked=c.confetti.enabled;$('ribbonTiming').textContent='第 '+fmt(c.tracks.title.start)+' 帧开始，与黄色标题入场第一帧同步。';$('sandEnabled').checked=c.sand.enabled;for(const [key,row] of Object.entries(rows)){const a=c.tracks[key];row.button.setAttribute('aria-pressed',String(key===selected));row.bar.style.left=a.start/tt.total*100+'%';row.bar.style.width=a.duration/tt.total*100+'%';row.button.title=core.labels[key]+'：第 '+fmt(a.start)+' 帧，持续 '+fmt(a.duration)+' 帧'}curve();}
-function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'出场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'出场完成，排名已滑出':clock.frame>=tt.exitStart?'整组快速向左滑出':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'标题、排行与彩带同步左滑。默认 17 帧，可调整持续时间和缓动曲线。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewTitleSand','viewLeft','replayLeft','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
+function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'出场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'出场完成，排名已滑出':clock.frame>=tt.exitStart?'整组快速向右滑出':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'标题、排行与彩带同步右滑。默认 17 帧，可调整持续时间和缓动曲线。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewTitleSand','viewLeft','replayLeft','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
  $('play').disabled=!ready||waiting;
  if(waiting){
   $('stateBadge').textContent='等待点击';
   $('stateTitle').textContent='积分已定格';
-  $('stateDescription').textContent='点击画面向左滑出排名，进入四组 MVP。';
+  $('stateDescription').textContent='点击画面向右滑出排名，进入四组 MVP。';
   $('play').textContent='等待点击画面';
  }
  for(const row of Object.values(rows))row.head.style.left=clock.frame/tt.total*100+'%';}
@@ -890,7 +898,7 @@ function pageMode(n){
  for(const b of $$('[data-mode]'))b.setAttribute('aria-selected','false');
  $('pageTitle').textContent=chapters[n];
  $('sceneNext').textContent=n<4?'下一页 · '+chapters[n+1]:n===4?'返回战场':'重播完整结算';
- $('sceneCaption').textContent=['','','标题从右侧滑入，第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
+ $('sceneCaption').textContent=['','','标题从左侧滑入，第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
  $('sceneTimeline').hidden=n===5;
  $('sceneAdjust').hidden=n===5;
  $('pageReplay').hidden=n===5;

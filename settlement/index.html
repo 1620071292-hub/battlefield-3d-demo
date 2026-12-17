@@ -59,7 +59,7 @@
  <label for="pageScrub">本页时间轴</label><input id="pageScrub" type="range" min="0" value="0" max="107" step="0.1">
  <div class="step4"><button id="pageMinus" aria-label="上一帧">−1</button><output id="pageFrame"></output><button id="pagePlus" aria-label="下一帧">+1</button></div>
  <label for="pageSpeed">播放速度</label><select id="pageSpeed"><option value="0.25">四分之一速</option><option value="0.5">二分之一速</option><option value="1" selected>正常速度</option><option value="1.5">一点五倍速</option><option value="2">两倍速</option></select>
- </div><div class="section" id="sceneAdjust"><h3>转场与环境特效</h3><label class="adjust4">转场运动模糊<output id="fx4blurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="blur" id="fx4blur"></label><label class="adjust4">背景晃动幅度<output id="fx4driftValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="drift" id="fx4drift"></label><label class="adjust4">光效呼吸幅度<output id="fx4pulseValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="pulse" id="fx4pulse"></label>
+ </div><div class="section" id="sceneAdjust"><h3>转场与环境特效</h3><label class="adjust4">背景与界面运动模糊<output id="fx4blurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="blur" id="fx4blur"></label><label class="adjust4">背景晃动幅度<output id="fx4driftValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="drift" id="fx4drift"></label><label class="adjust4">光效呼吸幅度<output id="fx4pulseValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="pulse" id="fx4pulse"></label>
  <button id="resetScene">恢复默认效果</button></div></section>
  <div class="inspector-tabs"  role="tablist" aria-label="右侧参数分类"><button id="effectsTab" role="tab" aria-selected="true" aria-controls="effectsPanel">特效调节</button><button id="motionTab" role="tab" aria-selected="false" aria-controls="motionPanel">动效调节</button></div>
    <section class="editor-card">
@@ -86,7 +86,7 @@
      <div class="two-buttons"><button id="viewTitleSand">查看标题扬沙</button><button id="viewLeft">查看左滑中段</button><button id="replayLeft">播放左滑出场</button><button id="resetSand">还原沙暴参数</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
      <p id="fxStatus" class="status" role="status">沿用当前参数，修改后点击保存。</p>
      <label class="check"><input id="sandEnabled" type="checkbox" checked>显示标题入场与停稳扬沙</label>
-     <div class="fx-group"><h3>快速左滑出场</h3><label class="adjust4">转场运动模糊 · 所有页面<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">标题、排行和彩带一起向左滑出。默认 17 帧，约 0.28 秒。</p></div>
+     <div class="fx-group"><h3>快速左滑出场</h3><label class="adjust4">背景与界面运动模糊 · 所有页面<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">标题、排行和彩带一起向左滑出。默认 17 帧，约 0.28 秒。</p></div>
      <details class="fx-group" id="ribbonControls" open><summary>彩带特效 · 标题入场同步触发</summary><p id="ribbonTiming" class="hint"></p><label class="check"><input id="confettiEnabled" type="checkbox" checked>显示彩带爆开、翻转与飘落</label><div class="two-buttons"><button id="previewConfetti">从标题入场播放</button><button id="resetConfetti">还原彩带参数</button></div>
 <div class="fx-control"><label for="ribbon-offsetY">彩带上下位置 · 负数向上</label><input id="ribbon-offsetY" data-confetti="offsetY" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetY" type="range" min="-500" max="500" step="1" aria-label="彩带上下位置 · 负数向上"></div>
 <div class="fx-control"><label for="ribbon-offsetX">彩带左右位置 · 负数向左</label><input id="ribbon-offsetX" data-confetti="offsetX" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetX" type="range" min="-500" max="500" step="1" aria-label="彩带左右位置 · 负数向左"></div>
@@ -288,8 +288,8 @@ root.SettlementConfetti={create,stateAt};
 const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>{
  const ctx=canvas.getContext('2d'),core=root.SettlementMotion,cache=new Map(),W=750,H=1624;
  const surface=()=>{const c=makeCanvas();c.width=W;c.height=H;return c},ui=surface(),ug=ui.getContext('2d'),front=surface(),fg=front.getContext("2d"),sand=root.SettlementSand.create({images,makeCanvas,core}),confetti=root.SettlementConfetti.create();const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
- const {slide,depart}=root.SettlementScenes.createSlide(surf);
- let desert=null,frontKey='';
+ const {sweep,depart}=root.SettlementScenes.createSlide(surf);
+ let desert=null,firstBg=null,bgKey='',frontKey='';
  function nextBackground(){
   if(!desert){
    desert=surface();const g=desert.getContext('2d');
@@ -351,12 +351,18 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
   ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
   const s=core.stateAt(frame,c),exit=c.tracks.exit,u=s.exit.progress;
   if(c.background){
-   if(u<1){
-    ctx.drawImage(images.background,0,0,W,H);ctx.globalAlpha=s.mask;ctx.drawImage(images.blurred,0,0,W,H);
-    ctx.fillStyle='#000';ctx.globalAlpha=s.mask*c.maskOpacity;ctx.fillRect(0,0,W,H);
-    ctx.globalAlpha=s.mask*c.veilOpacity;ctx.drawImage(images.veil,0,0,W,H);ctx.globalAlpha=1;
+   const key=[s.mask,c.maskOpacity,c.veilOpacity].join('/');
+   if(key!==bgKey){
+    if(!firstBg)firstBg=surface();
+    const bg=firstBg.getContext('2d');bg.globalAlpha=1;bg.drawImage(images.background,0,0,W,H);
+    bg.globalAlpha=s.mask;bg.drawImage(images.blurred,0,0,W,H);
+    bg.fillStyle='#000';bg.globalAlpha=s.mask*c.maskOpacity;bg.fillRect(0,0,W,H);
+    bg.globalAlpha=s.mask*c.veilOpacity;bg.drawImage(images.veil,0,0,W,H);bg.globalAlpha=1;
+    bgKey=key;
    }
-   if(u>0)slide(ctx,nextBackground(),W*(1-u*u*(3-2*u)),0,W*6*u*(1-u)/exit.duration,blur);
+   if(u<=0)ctx.drawImage(firstBg,0,0);
+   else if(u>=1)ctx.drawImage(nextBackground(),0,0);
+   else sweep(ctx,firstBg,nextBackground(),u*u*(3-2*u),W*6*u*(1-u)/exit.duration,blur);
   }
   if(u===0)foreground(ctx,s,frame,c,fxFrame);
   else if(u<1){
@@ -533,8 +539,18 @@ window.SceneAssets={
 'use strict';
 const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>clamp((frame-start)/len);
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
-const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,0,169,427],targets=[0,0,107,82,103];
-function duration(p,c){return p===2?Math.max(107,c.tracks.title.start+c.tracks.title.duration+4):targets[p]}
+const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,0,169,427],targets=[0,0,88,82,84];
+function duration(p,c){return p===2?Math.max(88,c.tracks.title.start+c.tracks.title.duration+4):targets[p]}
+// First place lands at 28f. Draw a new permutation once per play, never per frame.
+const podiumOrders=[[2,3,4],[2,4,3],[3,2,4],[3,4,2],[4,2,3],[4,3,2]];
+function nextPodium(previous,random=Math.random){
+ const choices=podiumOrders.filter(order=>!previous||order.join()!==previous.order.join());
+ const order=choices[Math.floor(random()*choices.length)];
+ const starts=[0,15,0,0,0];
+ order.forEach((rank,i)=>{starts[rank]=22+i*4+Math.floor(random()*2)});
+ return {order:[...order],starts};
+}
+const scoreStop=82,flipStart=39,flipGap=6,flipLength=12;
 function createSlide(surf){
  const buffers=[surf(490,900),surf(490,900)];
  // Integrate positions across a horizontal shutter. A reduced intermediate
@@ -563,7 +579,41 @@ function createSlide(surf){
   const slope=custom?(curve(u+.001)-curve(u-.001))/.002:6*u*(1-u);
   slide(g,layer,-824*curve(u),0,824*slope/duration,strength);
  }
- return {slide,depart};
+ // Sample the moving scenery in panorama space. Pad both sides of the
+ // shutter, average opaque samples, then crop so even the edges stay solid.
+ let moving,strip;
+ function panBlur(g,pic,sx,sy,speed,strength){
+  const span=Math.min(116,Math.abs(speed)*4.6)*Math.min(1.3,strength);
+  if(span<1.5){g.drawImage(pic,sx,sy,W,H,0,0,W,H);return}
+  const pad=82,ww=W+2*pad,ratio=.5;
+  if(!moving)moving=[surf(ww*ratio,H),surf(ww*ratio,H)];
+  const a=moving[0].getContext('2d'),from=sx-pad;
+  a.clearRect(0,0,ww*ratio,H);a.save();a.scale(ratio,1);
+  a.drawImage(pic,-from,-sy);
+  if(from<0){a.save();a.translate(-from,0);a.scale(-1,1);a.drawImage(pic,0,-sy);a.restore()}
+  if(from+ww>pic.width){
+   a.save();a.translate(pic.width-from,0);a.scale(-1,1);a.drawImage(pic,-pic.width,-sy);a.restore();
+  }
+  a.restore();
+  // Running box integral using doubling offsets. O(log span) passes.
+  const steps=Math.min(7,Math.max(2,Math.ceil(Math.log2(span*ratio+1))));
+  const pitch=span*ratio/((1<<steps)-1);
+  for(let j=0;j<steps;j++){
+   const src=moving[j%2],dest=moving[1-j%2].getContext('2d'),shift=pitch*(1<<j)*.5;
+   dest.clearRect(0,0,ww*ratio,H);dest.save();dest.drawImage(src,-shift,0);
+   dest.globalAlpha=.5;dest.drawImage(src,shift,0);dest.restore();
+  }
+  g.drawImage(moving[steps%2],pad*ratio,0,W*ratio,H,0,0,W,H);
+  // Merge into the original pixels on the last few subpixel steps.
+  if(span<7){g.save();g.globalAlpha=1-ease((span-1.5)/5.5);g.drawImage(pic,sx,sy,W,H,0,0,W,H);g.restore()}
+ }
+ function sweep(g,from,to,progress,speed,strength){
+  if(!strip)strip=surf(W*2,H);
+  const bg=strip.getContext('2d');
+  bg.clearRect(0,0,2*W,H);bg.drawImage(from,0,0);bg.drawImage(to,W,0);
+  panBlur(g,strip,W*progress,0,speed,strength);
+ }
+ return {slide,depart,panBlur,sweep};
 }
 function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'),titlePainter}){
  const core=root.SettlementMotion,layout=root.SceneAssets,ctx=canvas.getContext('2d');
@@ -577,27 +627,27 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   if(alpha<=0||sx===0||sy===0)return;
   g.save();g.translate(x,y);if(angle)g.rotate(angle);g.scale(sx,sy);g.translate(-x,-y);g.globalAlpha*=clamp(alpha);fn();g.restore();
  }
- const {slide,depart}=createSlide(surf);
+ const {slide,depart,panBlur,sweep}=createSlide(surf);
+ let podium=nextPodium(null);
  function camera(page,t,motion){
   const r=Math.max(0,t-22)/60,a=clamp(r*2)*motion;
   return [pan[page]+a*(4.2*Math.sin(r*1.52)+1.9*Math.sin(r*2.44)),a*(2.3*Math.sin(r*1.95)+1.8*Math.sin(r*1.2))];
  }
- const bgCut=surf(842,H),bg=bgCut.getContext('2d');
+ let firstVista;
  function landscape(g,page,t,prev,c,opt){
   if(!c.background)return;
-  const u=page===2&&prev===-1?1:unit(t,0,22),first=page===2,cur=camera(page,t,opt.drift);
+  const first=page===2,u=first&&prev===-1?1:unit(t,0,22),cur=camera(page,t,opt.drift);
   const last=first?[0,0]:camera(page-1,prev,opt.drift);
-  const k=first?out(u):ease(u),velocity=first?W*3*(1-u)**2/22:(cur[0]-last[0])*6*u*(1-u)/22;
-  const sx=24+lerp(last[0],cur[0],k),sy=24+lerp(last[1],cur[1],k);
-  const x=first?W*(1-k):0;
-  if(first&&u<1)g.drawImage(im.background,0,0);
-  if(u>=1)g.drawImage(im.panorama,sx,sy,W,H,0,0,W,H);
-  else if(first){
-   bg.clearRect(0,0,842,H);bg.drawImage(im.panorama,sx,sy,W,H,46,0,W,H);
-   slide(g,bgCut,x-46,0,velocity,opt.blur);
+  const k=ease(u),velocity=(first?W:cur[0]-last[0])*6*u*(1-u)/22;
+  if(first&&u<1){
+   if(!firstVista){
+    firstVista=surf(W,H);
+    firstVista.getContext('2d').drawImage(im.panorama,24,24,W,H,0,0,W,H);
+   }
+   sweep(g,im.background,firstVista,k,velocity,opt.blur);
   }else{
-   bg.drawImage(im.panorama,sx-46,sy,842,H,0,0,842,H);
-   slide(g,bgCut,-46,0,velocity,opt.blur);
+   const sx=24+lerp(last[0],cur[0],k),sy=24+lerp(last[1],cur[1],k);
+   panBlur(g,im.panorama,sx,sy,velocity,opt.blur);
   }
   g.save();g.globalAlpha=.6*(first?ease(clamp(u*2.2)):1);g.fillStyle='#000';g.fillRect(0,0,W,H);g.restore();
  }
@@ -613,12 +663,13 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
  }
  function portrait(g,i,f,start,end){
   const age=f-start;if(age<0)return;
-  const [x,y,w,h]=layout['hero'+i],p=unit(age,0,13),q=unit(age,13,15);
+  const following=i>=2&&i<=4,dropFrames=following?10:13;
+  const [x,y,w,h]=layout['hero'+i],p=unit(age,0,dropFrames),q=unit(age,dropFrames,following?11:15);
   const bounce=Math.sin(q*Math.PI*2)*(1-q)**2;
-  const sc=1+.55*(1-ease(p))-.089*bounce;
-  const dy=-(i>1&&i<5?105:142)*(1-p*p)+13*bounce;
-  local(g,x+w/2,y+h*.57+dy,sc,sc,0,ease(unit(age,0,6)),()=>{
-   g.translate(0,dy);place(g,'hero'+i);score(g,i,f,start+12,end);
+  const sc=1+(following?.40:.55)*(1-ease(p))-.089*bounce;
+  const dy=-(following?76:142)*(1-p*p)+13*bounce;
+  local(g,x+w/2,y+h*.57+dy,sc,sc,0,ease(unit(age,0,following?4:6)),()=>{
+   g.translate(0,dy);place(g,'hero'+i);score(g,i,f,start+dropFrames-1,end);
    if(i===5)place(g,'label');
   });
  }
@@ -649,25 +700,33 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
    const l=unit(post,1,11);g.save();g.globalAlpha=l;place(g,'unlock',0,(1-out(l))*14);g.restore();
   }
   for(let i=0;i<3;i++){
-   const key='line'+(i+1),[x,y,w,h]=layout[key],u=unit(f,39+i*6,25);
+   const key='line'+(i+1),[x,y,w,h]=layout[key],u=unit(f,flipStart+i*flipGap,flipLength);
    if(!u)continue;
-   if(u===1){place(g,key);continue}
-   // Perspective projection of a rigid card rotating around its horizontal axis.
-   const angle=Math.PI*2*(1-ease(u)),sin=Math.sin(angle),cos=Math.cos(angle);
-   if(Math.abs(cos)<.012)continue;
-   g.save();g.globalAlpha=clamp(u*5);
-   const strips=18,cy=y+h/2+(1-out(u))*23;
-   g.translate(x+w/2,cy);g.scale(1,cos<0?-1:1);
-   for(let j=0;j<strips;j++){
-    const h0=j*h/strips,h1=(j+1)*h/strips,z=h0-h/2;
-    const m=700/(700-z*sin),m1=700/(700-(h1-h/2)*sin),top=z*m*Math.abs(cos);
-    const hh=(h1-h/2)*m1*Math.abs(cos)-top+.55;
-    if(cos>0)g.drawImage(im[key],0,h0,w,h1-h0,-w*m/2,top,w*m,hh);
-    else{g.fillStyle='#bc843f';g.fillRect(-w*m/2,top,w*m,hh)}
+   if(u>=1){place(g,key);continue}
+   // One 180-degree turn. The back folds away above the top edge,
+   // and the printed side unfolds downward, easing to an exact stop.
+   const angle=-Math.PI*(1-u)**1.85,cos=Math.cos(angle),sin=Math.sin(angle);
+   const fold=y+h/2*(1-(1-u)**2),half=h/2;
+   g.save();g.beginPath();g.rect(x-20,y-2,w+40,h+4);g.clip();
+   g.translate(x+w/2,fold);
+   const project=z=>{const k=830/(830-z*sin);return [w*k/2,z*k*cos]};
+   const [a,b]=project(-half),[c,d]=project(half);
+   if(cos<0){
+    g.globalAlpha=ease(unit(u,0,.18))*.9;
+    const fill=g.createLinearGradient(0,d,0,b+1);
+    fill.addColorStop(0,'#a96120');fill.addColorStop(1,'#ffdb80');
+    g.fillStyle=fill;g.beginPath();g.moveTo(-a,b);g.lineTo(a,b);g.lineTo(c,d);g.lineTo(-c,d);g.closePath();g.fill();
+   }else{
+    const strips=20;
+    for(let j=0;j<strips;j++){
+     const p=h*j/strips,q=h*(j+1)/strips,[r,top]=project(p-half),[,bottom]=project(q-half);
+     g.drawImage(im[key],0,p,w,q-p,-r,top,2*r,bottom-top+.4);
+    }
    }
+   if(Math.abs(cos)<.23){g.fillStyle='#ffdf8b';g.fillRect(-w/2,-1,w,2)}
    g.restore();
   }
-  const btn=unit(f,78,18),s=.82+.18*back(btn);
+  const btn=unit(f,flipStart+2*flipGap+flipLength+1,16),s=.82+.18*back(btn);
   local(g,375,1248,s,s,0,clamp(btn*2.6),()=>place(g,'back',0,(1-out(btn))*24));
  }
  function ui(g,page,f,c,opt){
@@ -679,8 +738,8 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   if(page<4){
    const start=page===2?15:18;light(g,page,f-start-10,opt);
    if(page===2){
-    portrait(g,1,f,start,101);
-    for(let i=2;i<=4;i++)portrait(g,i,f,start+30,101);
+    portrait(g,1,f,start,scoreStop);
+    for(const rank of podium.order)portrait(g,rank,f,podium.starts[rank],scoreStop);
    }else portrait(g,5,f,start,76);
   }else reward(g,f,opt);
   if(page===2){
@@ -705,9 +764,9 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   }
   ui(ctx,page,f,c,opt);
  }
- return {draw};
+ return {draw,reroll(){podium=nextPodium(podium);priorKey=''},getPodium:()=>({order:podium.order.slice(),starts:podium.starts.slice()})};
 }
-root.SettlementScenes={create,duration,createSlide};
+root.SettlementScenes={create,duration,createSlide,nextPodium,scoreStop,flipStart,flipGap,flipLength};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -810,7 +869,7 @@ function pageMode(n){
  for(const b of $$('[data-mode]'))b.setAttribute('aria-selected','false');
  $('pageTitle').textContent=chapters[n];
  $('sceneNext').textContent=n<4?'下一页 · '+chapters[n+1]:n===4?'返回战场':'重播完整结算';
- $('sceneCaption').textContent=['','','第 1 名先落下，其他三组延迟 0.5 秒，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','宝箱左右回弹两次，信息条依次翻转，最后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
+ $('sceneCaption').textContent=['','','第 1 名先落下，后三名随机快速跟进，四组积分同步定格。','头像落下时放射光展开，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
  $('sceneTimeline').hidden=n===5;
  $('sceneAdjust').hidden=n===5;
  $('pageReplay').hidden=n===5;
@@ -842,6 +901,7 @@ function renderScene(){
 function enterScene(n,from=null){
  if(!ready||!scenes)return;
  if(n===1){switchMode('full');return}
+ if(n===2)scenes.reroll();
  resetGate();clock.playing=false;clock.frame=core.timing(clock.config).total;
  previousTime=from??(n>2?Math.max(164,SettlementScenes.duration(n-1,clock.config)+22):0);
  sceneFrame=0;run=true;last=performance.now();pageMode(n);renderScene();
@@ -906,7 +966,7 @@ const sources={...Object.fromEntries(Object.keys(SceneAssets).map(k=>[k,'scenes/
 const preload=Promise.resolve();
 const sourceURL=path=>window.demoArt[path];
 preload.then(()=>Promise.all([ConfettiBurst.loadSprites(),document.fonts.load('52px AWSaira'),...Array.from({length:4},(_,i)=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images['sand'+i]=image;resolve()};image.onerror=()=>reject(Error('沙暴素材加载失败，请刷新页面'));image.src=sourceURL('sandstorm/sandstorm-'+i+'.png')})),...Object.entries(sources).map(([key,file])=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{images[key]=image;resolve()};image.onerror=()=>reject(Error('无法加载 '+file));image.src=sourceURL('assets/'+file)}))])).then(()=>{renderer=SettlementMotionRenderer.create({canvas:$('canvas'),images});scenes=SettlementScenes.create({canvas:$('canvas'),images,titlePainter:renderer.titlePainter});ready=true;window.workbenchReady=true;$('loading').hidden=true;switchMode('full',!matchMedia('(prefers-reduced-motion: reduce)').matches)}).catch(error=>{$('loading').textContent=error.message;window.workbenchError=error.message});
-window.SettlementWorkbench={showPage:n=>{if([1,2,3,4,5].includes(n))enterScene(n)},seek(seconds,play=false){seek(seconds*60);if(play)clock.play([clock.frame,core.timing(clock.config).total])},seekFrame:seek,switchView:switchMode,play:()=>{if(chapter===1)resume();else if(!run)pauseScene()},pause:()=>{if(chapter!==1)run=false;clock.playing=false;update()},stop:()=>{pageMode(1);resetGate();clock.stop();paint()},suspend(value){release();clock.suspended=Boolean(value);last=performance.now();update()},setSpeed(value){if([.25,.5,1,1.5,2].includes(value)){clock.speed=value;$('speed').value=value}},getConfig:()=>clone(clock.config),setConfig(value){edit(c=>Object.assign(c,value))},snapshot:()=>({...clock.snapshot(),mode,selected,ready,chapter,sceneFrame,sceneEnd:sceneEnd(),waitingForExit:chapter===1?waiting:sceneFrame>=sceneEnd()}),composite:()=>$('canvas'),dispose(){disposed=true;release()}};
+window.SettlementWorkbench={showPage:n=>{if([1,2,3,4,5].includes(n))enterScene(n)},seek(seconds,play=false){seek(seconds*60);if(play)clock.play([clock.frame,core.timing(clock.config).total])},seekFrame:seek,switchView:switchMode,play:()=>{if(chapter===1)resume();else if(!run)pauseScene()},pause:()=>{if(chapter!==1)run=false;clock.playing=false;update()},stop:()=>{pageMode(1);resetGate();clock.stop();paint()},suspend(value){release();clock.suspended=Boolean(value);last=performance.now();update()},setSpeed(value){if([.25,.5,1,1.5,2].includes(value)){clock.speed=value;$('speed').value=value}},getConfig:()=>clone(clock.config),setConfig(value){edit(c=>Object.assign(c,value))},snapshot:()=>({...clock.snapshot(),mode,selected,ready,chapter,podium:scenes?.getPodium(),sceneFrame,sceneEnd:sceneEnd(),waitingForExit:chapter===1?waiting:sceneFrame>=sceneEnd()}),composite:()=>$('canvas'),dispose(){disposed=true;release()}};
 syncFields();paint();if(loaded)status('已载入你保存的动效参数。');requestAnimationFrame(tick);
 })();
 </script></body></html>

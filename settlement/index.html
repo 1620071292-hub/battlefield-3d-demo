@@ -45,9 +45,9 @@
 }
 </style></head><body>
 <div class="platform">
- <nav class="navigation" aria-label="演示页签"><div class="brand">结算演示平台</div><button data-mode="full"><b>完整结算</b><span>01—04 · 点击翻页</span></button><button data-scene="2"><b>四组 MVP</b><span>02 · 头像与跳分</span></button><button data-scene="3"><b>个人积分</b><span>03 · 个人表现</span></button><button data-scene="4"><b>宝箱奖励</b><span>04 · 开启奖励</span></button><button data-mode="entry"  aria-selected="true"><b>入场调节</b><span>首页 · 标题与排行</span></button><button data-mode="exit"><b>出场调节</b><span>首页 · 砂化收起</span></button><p>点击页签切换预览段落<br>调节面板跟随页面切换</p></nav>
+ <nav class="navigation" aria-label="演示页签"><div class="brand">结算演示平台</div><button data-mode="full"><b>完整结算</b><span>01—04 · 点击翻页</span></button><button data-scene="2"><b>四组 MVP</b><span>02 · 头像与跳分</span></button><button data-scene="3"><b>个人积分</b><span>03 · 个人表现</span></button><button data-scene="4"><b>宝箱奖励</b><span>04 · 开启奖励</span></button><button data-mode="entry"  aria-selected="true"><b>入场调节</b><span>首页 · 标题与排行</span></button><button data-mode="exit"><b>出场调节</b><span>首页 · 快速左滑</span></button><p>点击页签切换预览段落<br>调节面板跟随页面切换</p></nav>
  <main class="work-area">
-  <section class="stage" id="stage" aria-label="结算 UI 预览"><canvas id="canvas" width="750" height="1624" aria-label="带有原图彩带、标题沙暴与出场砂砾消散的结算界面"></canvas><button type="button" id="continueExit" hidden aria-label="点击屏幕继续，播放出场动画"><span>点击屏幕继续</span></button><button hidden id="backAction" aria-label="返回战场"></button><div id="loading">正在准备设计稿…</div></section>
+  <section class="stage" id="stage" aria-label="结算 UI 预览"><canvas id="canvas" width="750" height="1624" aria-label="带有原图彩带、标题沙暴与快速左滑出场的结算界面"></canvas><button type="button" id="continueExit" hidden aria-label="点击屏幕继续，播放出场动画"><span>点击屏幕继续</span></button><button hidden id="backAction" aria-label="返回战场"></button><div id="loading">正在准备设计稿…</div></section>
   <aside class="inspector" aria-label="动效调节面板">
    <div id="pageKicker" class="eyebrow">主界面-方案1-结算 · 01 / 04</div><h1 id="pageTitle">入场动效调节</h1><p class="intro">积分定格后点击画面，依次查看四组 MVP、个人积分和宝箱奖励。左侧可单独预览每一页。</p>
    <section class="editor-card" id="sceneTools" hidden>
@@ -59,7 +59,7 @@
  <label for="pageScrub">本页时间轴</label><input id="pageScrub" type="range" min="0" value="0" max="107" step="0.1">
  <div class="step4"><button id="pageMinus" aria-label="上一帧">−1</button><output id="pageFrame"></output><button id="pagePlus" aria-label="下一帧">+1</button></div>
  <label for="pageSpeed">播放速度</label><select id="pageSpeed"><option value="0.25">四分之一速</option><option value="0.5">二分之一速</option><option value="1" selected>正常速度</option><option value="1.5">一点五倍速</option><option value="2">两倍速</option></select>
- </div><div class="section" id="sceneAdjust"><h3>第 2 至 4 页共用特效</h3><label class="adjust4">转场运动模糊<output id="fx4blurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="blur" id="fx4blur"></label><label class="adjust4">背景晃动幅度<output id="fx4driftValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="drift" id="fx4drift"></label><label class="adjust4">光效呼吸幅度<output id="fx4pulseValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="pulse" id="fx4pulse"></label>
+ </div><div class="section" id="sceneAdjust"><h3>转场与环境特效</h3><label class="adjust4">转场运动模糊<output id="fx4blurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="blur" id="fx4blur"></label><label class="adjust4">背景晃动幅度<output id="fx4driftValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="drift" id="fx4drift"></label><label class="adjust4">光效呼吸幅度<output id="fx4pulseValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" data-fx4="pulse" id="fx4pulse"></label>
  <button id="resetScene">恢复默认效果</button></div></section>
  <div class="inspector-tabs"  role="tablist" aria-label="右侧参数分类"><button id="effectsTab" role="tab" aria-selected="true" aria-controls="effectsPanel">特效调节</button><button id="motionTab" role="tab" aria-selected="false" aria-controls="motionPanel">动效调节</button></div>
    <section class="editor-card">
@@ -69,9 +69,9 @@
     <div class="progress"><i id="progress"></i></div>
     <div class="two-buttons"><button id="play" class="accent">预览入场</button><button id="replay">从头预览</button></div>
     <div class="two-buttons"><button id="playFull">完整播放</button><button id="stop">停止 / 回到首帧</button></div>
-    <label for="scrub">时间轴 · 拖动逐帧查看</label><input id="scrub" type="range" min="0" max="201" step="0.1" value="0">
-    <div class="frame-line"><button id="previous" aria-label="前一帧">−1</button><label for="frame">当前帧</label><input id="frame" type="number" min="0" max="201" step="0.1" value="0"><button id="next" aria-label="后一帧">+1</button></div>
-    <div class="speed-line"><span id="total">共 201 帧 · 3.35 秒</span><select id="speed" aria-label="预览速度"><option value="1">正常速度</option><option value="0.5">二分之一速</option><option value="0.25">四分之一速</option><option value="1.5">一点五倍速</option><option value="2">两倍速</option></select></div>
+    <label for="scrub">时间轴 · 拖动逐帧查看</label><input id="scrub" type="range" min="0" max="180" step="0.1" value="0">
+    <div class="frame-line"><button id="previous" aria-label="前一帧">−1</button><label for="frame">当前帧</label><input id="frame" type="number" min="0" max="180" step="0.1" value="0"><button id="next" aria-label="后一帧">+1</button></div>
+    <div class="speed-line"><span id="total">共 180 帧 · 3 秒</span><select id="speed" aria-label="预览速度"><option value="1">正常速度</option><option value="0.5">二分之一速</option><option value="0.25">四分之一速</option><option value="1.5">一点五倍速</option><option value="2">两倍速</option></select></div>
     <label class="check"><input id="loop" type="checkbox">循环当前预览段落</label>
     </details>
     <section id="effectsPanel" class="section sand-controls" role="tabpanel" aria-labelledby="effectsTab">
@@ -79,14 +79,14 @@
      <div class="fx-position"><h3>沙暴与砂粒位置 · 像素</h3><p class="hint">上下位置填负数即可往上移，例如 −30；左右位置填负数往左移。整体位置同时移动沙暴和砂粒。</p>
 <div class="fx-control"><label for="fx-offsetY">整体上下 · 负数向上</label><input id="fx-offsetY" data-sand="offsetY" type="number" min="-500" max="500" step="1"><input data-sandslider="offsetY" type="range" min="-500" max="500" step="1" aria-label="整体上下 · 负数向上"></div><div class="fx-control"><label for="fx-offsetX">整体左右 · 负数向左</label><input id="fx-offsetX" data-sand="offsetX" type="number" min="-500" max="500" step="1"><input data-sandslider="offsetX" type="range" min="-500" max="500" step="1" aria-label="整体左右 · 负数向左"></div>
       <div class="position-buttons"><button id="moveFxUp">↑ 上移 10</button><button id="moveFxDown">↓ 下移 10</button><button id="resetFxPosition">位置归零</button></div>
-      <details><summary>单独微调标题 / 出场位置</summary>
-<div class="fx-control"><label for="fx-titleOffsetX">标题扬沙 · 左右位置</label><input id="fx-titleOffsetX" data-sand="titleOffsetX" type="number" min="-300" max="300" step="5"><input data-sandslider="titleOffsetX" type="range" min="-300" max="300" step="5" aria-label="标题扬沙 · 左右位置"></div><div class="fx-control"><label for="fx-titleOffsetY">标题扬沙 · 上下位置</label><input id="fx-titleOffsetY" data-sand="titleOffsetY" type="number" min="-150" max="150" step="5"><input data-sandslider="titleOffsetY" type="range" min="-150" max="150" step="5" aria-label="标题扬沙 · 上下位置"></div><div class="fx-control"><label for="fx-exitOffsetY">出场拖尾与砂粒 · 上下</label><input id="fx-exitOffsetY" data-sand="exitOffsetY" type="number" min="-400" max="400" step="1"><input data-sandslider="exitOffsetY" type="range" min="-400" max="400" step="1" aria-label="出场拖尾与砂粒 · 上下"></div><div class="fx-control"><label for="fx-exitOffsetX">出场拖尾与砂粒 · 左右</label><input id="fx-exitOffsetX" data-sand="exitOffsetX" type="number" min="-400" max="400" step="1"><input data-sandslider="exitOffsetX" type="range" min="-400" max="400" step="1" aria-label="出场拖尾与砂粒 · 左右"></div>
-      <p class="hint">单独微调会叠加在整体位置上；侵蚀蒙版始终贴着 UI 边缘。</p></details>
+      <details><summary>单独微调标题扬沙位置</summary>
+<div class="fx-control"><label for="fx-titleOffsetX">标题扬沙 · 左右位置</label><input id="fx-titleOffsetX" data-sand="titleOffsetX" type="number" min="-300" max="300" step="5"><input data-sandslider="titleOffsetX" type="range" min="-300" max="300" step="5" aria-label="标题扬沙 · 左右位置"></div><div class="fx-control"><label for="fx-titleOffsetY">标题扬沙 · 上下位置</label><input id="fx-titleOffsetY" data-sand="titleOffsetY" type="number" min="-150" max="150" step="5"><input data-sandslider="titleOffsetY" type="range" min="-150" max="150" step="5" aria-label="标题扬沙 · 上下位置"></div>
+      <p class="hint">标题微调会叠加在整体位置上。</p></details>
      </div>
-     <div class="two-buttons"><button id="viewTitleSand">查看标题扬沙</button><button id="viewExitSand">查看出场砂化</button><button id="replaySand">播放出场特效</button><button id="resetSand">还原沙暴参数</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
+     <div class="two-buttons"><button id="viewTitleSand">查看标题扬沙</button><button id="viewLeft">查看左滑中段</button><button id="replayLeft">播放左滑出场</button><button id="resetSand">还原沙暴参数</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
      <p id="fxStatus" class="status" role="status">沿用当前参数，修改后点击保存。</p>
-     <label class="check"><input id="sandEnabled" type="checkbox" checked>显示标题扬沙与出场沙暴</label>
-     <label class="check"><input id="erosionEnabled" type="checkbox" checked>启用砂砾侵蚀与碎粒消散</label>
+     <label class="check"><input id="sandEnabled" type="checkbox" checked>显示标题入场与停稳扬沙</label>
+     <div class="fx-group"><h3>快速左滑出场</h3><label class="adjust4">转场运动模糊 · 所有页面<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">标题、排行和彩带一起向左滑出。默认 17 帧，约 0.28 秒。</p></div>
      <details class="fx-group" id="ribbonControls" open><summary>彩带特效 · 标题入场同步触发</summary><p id="ribbonTiming" class="hint"></p><label class="check"><input id="confettiEnabled" type="checkbox" checked>显示彩带爆开、翻转与飘落</label><div class="two-buttons"><button id="previewConfetti">从标题入场播放</button><button id="resetConfetti">还原彩带参数</button></div>
 <div class="fx-control"><label for="ribbon-offsetY">彩带上下位置 · 负数向上</label><input id="ribbon-offsetY" data-confetti="offsetY" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetY" type="range" min="-500" max="500" step="1" aria-label="彩带上下位置 · 负数向上"></div>
 <div class="fx-control"><label for="ribbon-offsetX">彩带左右位置 · 负数向左</label><input id="ribbon-offsetX" data-confetti="offsetX" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetX" type="range" min="-500" max="500" step="1" aria-label="彩带左右位置 · 负数向左"></div>
@@ -97,7 +97,7 @@
 <div class="fx-control"><label for="ribbon-gravity">下落重力</label><input id="ribbon-gravity" data-confetti="gravity" type="number" min="0.3" max="2" step="0.05"><input data-confettislider="gravity" type="range" min="0.3" max="2" step="0.05" aria-label="下落重力"></div>
 <div class="fx-control"><label for="ribbon-drag">空气阻力</label><input id="ribbon-drag" data-confetti="drag" type="number" min="0.35" max="2" step="0.05"><input data-confettislider="drag" type="range" min="0.35" max="2" step="0.05" aria-label="空气阻力"></div>
 <div class="fx-control"><label for="ribbon-speed">彩带播放速度 · 倍</label><input id="ribbon-speed" data-confetti="speed" type="number" min="0.25" max="2" step="0.05"><input data-confettislider="speed" type="range" min="0.25" max="2" step="0.05" aria-label="彩带播放速度 · 倍"></div>
-     <p class="hint">使用原图 29 种彩带。跟随标题起始帧触发一次；出场时同步淡出。移动沙暴位置不会改变彩带位置。</p></details>
+     <p class="hint">使用原图 29 种彩带。跟随标题起始帧触发一次；出场时随排名向左滑出。移动沙暴位置不会改变彩带位置。</p></details>
      <div class="fx-group"><h3>标题入场与底部扬沙</h3>
       <div class="fx-control"><label for="fx-entryDensity">入场浓度</label><input id="fx-entryDensity" data-sand="entryDensity" type="number" min="0" max="2" step="0.05"><input data-sandslider="entryDensity" type="range" min="0" max="2" step="0.05" aria-label="入场浓度"></div>
       <div class="fx-control"><label for="fx-idleDensity">停稳后浓度</label><input id="fx-idleDensity" data-sand="idleDensity" type="number" min="0" max="2" step="0.05"><input data-sandslider="idleDensity" type="range" min="0" max="2" step="0.05" aria-label="停稳后浓度"></div>
@@ -107,32 +107,15 @@
       <div class="fx-control"><label for="fx-flowSpeed">翻动速度 · 倍</label><input id="fx-flowSpeed" data-sand="flowSpeed" type="number" min="0" max="3" step="0.05"><input data-sandslider="flowSpeed" type="range" min="0" max="3" step="0.05" aria-label="翻动速度 · 倍"></div>
       <div class="fx-control"><label for="fx-turbulence">扰动幅度</label><input id="fx-turbulence" data-sand="turbulence" type="number" min="0" max="2" step="0.05"><input data-sandslider="turbulence" type="range" min="0" max="2" step="0.05" aria-label="扰动幅度"></div>
      </div>
-     <div class="fx-group"><h3>出场沙暴拖尾</h3>
-      <div class="fx-control"><label for="fx-exitDensity">拖尾浓度</label><input id="fx-exitDensity" data-sand="exitDensity" type="number" min="0" max="2" step="0.05"><input data-sandslider="exitDensity" type="range" min="0" max="2" step="0.05" aria-label="拖尾浓度"></div>
       <div class="fx-control"><label for="fx-trailLength">拖尾长度 · 像素</label><input id="fx-trailLength" data-sand="trailLength" type="number" min="100" max="1000" step="10"><input data-sandslider="trailLength" type="range" min="100" max="1000" step="10" aria-label="拖尾长度 · 像素"></div>
-      <div class="fx-control"><label for="fx-tailWidth">拖尾宽度 · 倍</label><input id="fx-tailWidth" data-sand="tailWidth" type="number" min="0.3" max="3" step="0.05"><input data-sandslider="tailWidth" type="range" min="0.3" max="3" step="0.05" aria-label="拖尾宽度 · 倍"></div>
-     </div>
-     <div class="fx-group"><h3>砂砾侵蚀蒙版</h3>
-      <div class="fx-control"><label for="fx-erosionStart">开始侵蚀 · 出场比例</label><input id="fx-erosionStart" data-sand="erosionStart" type="number" min="0" max="0.75" step="0.01"><input data-sandslider="erosionStart" type="range" min="0" max="0.75" step="0.01" aria-label="开始侵蚀 · 出场比例"></div>
-      <div class="fx-control"><label for="fx-erosionEnd">完全砂化 · 出场比例</label><input id="fx-erosionEnd" data-sand="erosionEnd" type="number" min="0.2" max="1" step="0.01"><input data-sandslider="erosionEnd" type="range" min="0.2" max="1" step="0.01" aria-label="完全砂化 · 出场比例"></div>
-      <div class="fx-control"><label for="fx-erosionRoughness">边缘破碎程度</label><input id="fx-erosionRoughness" data-sand="erosionRoughness" type="number" min="0" max="3" step="0.05"><input data-sandslider="erosionRoughness" type="range" min="0" max="3" step="0.05" aria-label="边缘破碎程度"></div>
-      <div class="fx-control"><label for="fx-erosionSoftness">侵蚀边缘柔和度</label><input id="fx-erosionSoftness" data-sand="erosionSoftness" type="number" min="0.2" max="4" step="0.1"><input data-sandslider="erosionSoftness" type="range" min="0.2" max="4" step="0.1" aria-label="侵蚀边缘柔和度"></div>
-      <p id="erosionFrames" class="hint"></p>
-     </div>
-     <div class="fx-group"><h3>脱落砂粒</h3>
       <div class="fx-control"><label for="fx-grainSize">砂粒大小 · 像素</label><input id="fx-grainSize" data-sand="grainSize" type="number" min="1" max="10" step="0.25"><input data-sandslider="grainSize" type="range" min="1" max="10" step="0.25" aria-label="砂粒大小 · 像素"></div>
-      <div class="fx-control"><label for="fx-debris">砂粒数量 · 倍</label><input id="fx-debris" data-sand="debris" type="number" min="0" max="2" step="0.1"><input data-sandslider="debris" type="range" min="0" max="2" step="0.1" aria-label="砂粒数量 · 倍"></div>
-      <div class="fx-control"><label for="fx-debrisSpeed">飞散速度 · 倍</label><input id="fx-debrisSpeed" data-sand="debrisSpeed" type="number" min="0" max="3" step="0.05"><input data-sandslider="debrisSpeed" type="range" min="0" max="3" step="0.05" aria-label="飞散速度 · 倍"></div>
-      <div class="fx-control"><label for="fx-debrisSpread">散开幅度 · 倍</label><input id="fx-debrisSpread" data-sand="debrisSpread" type="number" min="0" max="3" step="0.05"><input data-sandslider="debrisSpread" type="range" min="0" max="3" step="0.05" aria-label="散开幅度 · 倍"></div>
-      <div class="fx-control"><label for="fx-debrisLife">存留时长 · 倍</label><input id="fx-debrisLife" data-sand="debrisLife" type="number" min="0.2" max="3" step="0.05"><input data-sandslider="debrisLife" type="range" min="0.2" max="3" step="0.05" aria-label="存留时长 · 倍"></div>
-     </div>
-     <p class="hint">侵蚀比例随出场帧数同步；砂粒最晚在结算收尾时清空。特效参数与动效参数一并保存、导出和撤销。</p>
+<p class="hint">标题扬沙与彩带设置可以保存和导出。运动模糊在本次预览中生效。</p>
     </section>
     <div id="motionPanel" role="tabpanel" aria-labelledby="motionTab" hidden>
     <div class="section"><label for="component">调节组件 · 共 10 个</label><select id="component"></select>
      <div class="grid"><label>起始帧<input id="start" data-track="start" type="number" min="0" max="1200" step="0.1"></label><label>持续帧数<input id="duration" data-track="duration" type="number" min="1" max="600" step="0.1"></label></div>
      <p class="hint" id="trackTiming"></p><button id="playSelected" class="wide">预览所选组件</button>
-     <label class="spaced" for="easing">缓动曲线</label><select id="easing"><option value="back">轻回弹 · 一次落稳</option><option value="out">快速进入 · 平滑停下</option><option value="in">平滑启动 · 加速收走</option><option value="inOut">缓进缓出</option><option value="linear">匀速</option><option value="bezier">自定义贝塞尔曲线</option></select>
+     <label class="spaced" for="easing">缓动曲线</label><select id="easing"><option value="smooth">快速左滑 · 与后两页同步</option><option value="back">轻回弹 · 一次落稳</option><option value="out">快速进入 · 平滑停下</option><option value="in">平滑启动 · 加速收走</option><option value="inOut">缓进缓出</option><option value="linear">匀速</option><option value="bezier">自定义贝塞尔曲线</option></select>
      <div id="strengthGroup" class="spaced"><div class="strength-line"><label for="strength">回弹强度</label><input id="strength" data-track="strength" type="number" min="0" max="3.5" step="0.05"></div><input id="strengthSlider" type="range" min="0" max="3.5" step="0.05" aria-label="回弹强度滑杆"></div>
      <svg id="curve" viewBox="0 0 300 212" aria-label="缓动曲线；拖动两个圆点或使用下方数值调节"><path class="grid-line" d="M87 18V183M142 18V183M198 18V183"/><path id="axes" class="axis"/><path id="links" class="links"/><path id="path" class="curve-line"/><circle id="handle0" class="handle" r="8"/><circle id="handle1" class="handle second" r="8"/><circle id="origin" r="3" fill="#edd5a9"/><circle id="end" r="3" fill="#edd5a9"/><text id="zero" x="6">0</text><text id="one" x="6">1</text><text x="32" y="13">进度</text><text x="124" y="204">时间 →</text></svg>
      <div class="bezier-fields"><label>起点横向<input id="x1" data-curve="0" type="number" min="0" max="1" step="0.01"></label><label>起点纵向<input id="y1" data-curve="1" type="number" min="-0.75" max="2.5" step="0.01"></label><label>终点横向<input id="x2" data-curve="2" type="number" min="0" max="1" step="0.01"></label><label>终点纵向<input id="y2" data-curve="3" type="number" min="-0.75" max="2.5" step="0.01"></label></div>
@@ -151,31 +134,39 @@
 </div><script src="art-fb43d0f364.js"></script><script>(function(root){'use strict';
 const FPS=60,clone=o=>JSON.parse(JSON.stringify(o)),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 // Legacy v3 track keys follow rank order, even when artwork changes color.
-const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'整体界面 · 出场'};
+const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'整体左滑 · 出场'};
 const track=(start,duration,fromX=0,easing='back',strength=.45)=>({start,duration,easing,strength,curve:[.22,1,.36,1],fromX,fromY:0,toX:0,toY:0,fromScale:1,toScale:1,rotation:0,fade:.22,pop:.045});
-const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,32,0,'in'),curve:[.55,0,.9,.55],toX:690,toY:-850,toScale:.055,rotation:-5,fade:.58}}};
+const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,17,0,'smooth'),curve:[1/3,0,2/3,1],toX:-824,style:'slide-left'}}};
 function validate(input){const c=clone(DEFAULTS),v=input||{},num=(x,base,min,max)=>typeof x==='number'&&Number.isFinite(x)?clamp(x,min,max):base;
  c.confetti={enabled:true,count:72,power:1,gravity:1,drag:1,offsetX:0,offsetY:0,size:1,speed:1,burstSpeed:1.7};const ribbons=v.confetti||{};if(typeof ribbons.enabled==='boolean')c.confetti.enabled=ribbons.enabled;for(const [key,min,max] of [['count',20,200],['power',.4,1.8],['gravity',.3,2],['drag',.35,2],['offsetX',-500,500],['offsetY',-500,500],['size',.3,2],['speed',.25,2],['burstSpeed',.5,3]])c.confetti[key]=num(ribbons[key],c.confetti[key],min,max);c.confetti.count=Math.round(c.confetti.count);
- c.sand={enabled:true,entryDensity:1.05,idleDensity:.64,exitDensity:1.1,trailLength:530,turbulence:1,erosion:true,erosionStart:.08,erosionEnd:.91,grainSize:3,debris:1,titleWidth:1,titleHeight:1,titleOffsetX:0,titleOffsetY:0,titleTrail:1,flowSpeed:1,tailWidth:1,erosionRoughness:1,erosionSoftness:1,debrisSpeed:1,debrisSpread:1,debrisLife:1,offsetX:0,offsetY:0,exitOffsetX:0,exitOffsetY:0};
- const fx=v.sand||{};for(const key of ['enabled','erosion'])if(typeof fx[key]==='boolean')c.sand[key]=fx[key];
- for(const [key,min,max] of [['entryDensity',0,2],['idleDensity',0,2],['exitDensity',0,2],['trailLength',100,1000],['turbulence',0,2],['erosionStart',0,.75],['erosionEnd',.2,1],['grainSize',1,10],['debris',0,2],['titleWidth',.3,2],['titleHeight',.3,3],['titleOffsetX',-300,300],['titleOffsetY',-150,150],['titleTrail',0,3],['flowSpeed',0,3],['tailWidth',.3,3],['erosionRoughness',0,3],['erosionSoftness',.2,4],['debrisSpeed',0,3],['debrisSpread',0,3],['debrisLife',.2,3],['offsetX',-500,500],['offsetY',-500,500],['exitOffsetX',-400,400],['exitOffsetY',-400,400]])c.sand[key]=num(fx[key],c.sand[key],min,max);
- c.sand.erosionEnd=Math.max(c.sand.erosionStart+.1,c.sand.erosionEnd);
+ c.sand={enabled:true,entryDensity:1.05,idleDensity:.64,trailLength:530,turbulence:1,grainSize:3,titleWidth:1,titleHeight:1,titleOffsetX:0,titleOffsetY:0,titleTrail:1,flowSpeed:1,offsetX:0,offsetY:0};
+ const fx=v.sand||{};if(typeof fx.enabled==='boolean')c.sand.enabled=fx.enabled;
+ for(const [key,min,max] of [['entryDensity',0,2],['idleDensity',0,2],['trailLength',100,1000],['turbulence',0,2],['grainSize',1,10],['titleWidth',.3,2],['titleHeight',.3,3],['titleOffsetX',-300,300],['titleOffsetY',-150,150],['titleTrail',0,3],['flowSpeed',0,3],['offsetX',-500,500],['offsetY',-500,500]])c.sand[key]=num(fx[key],c.sand[key],min,max);
  if(typeof v.background==='boolean')c.background=v.background;c.maskOpacity=num(v.maskOpacity,c.maskOpacity,0,.9);c.veilOpacity=num(v.veilOpacity,c.veilOpacity,0,1);
  c.scores=c.scores.map((n,i)=>Math.round(num(v.scores?.[i],n,0,9999999)));
- for(const key of Object.keys(labels)){const a=c.tracks[key],b=v.tracks?.[key]||{};for(const [field,min,max] of [['start',0,1200],['duration',1,600],['strength',0,3.5],['fromX',-1800,1800],['fromY',-1800,1800],['toX',-1800,1800],['toY',-1800,1800],['fromScale',.01,2],['toScale',.01,2],['rotation',-90,90],['fade',.01,.95],['pop',0,.25]])a[field]=num(b[field],a[field],min,max);if(['linear','out','in','inOut','back','bezier'].includes(b.easing))a.easing=b.easing;if(Array.isArray(b.curve)&&b.curve.length===4)a.curve=b.curve.map((n,i)=>num(n,a.curve[i],i%2?-.75:0,i%2?2.5:1));}
+ for(const key of Object.keys(labels)){const a=c.tracks[key],b=v.tracks?.[key]||{};
+ if(key==='exit'){
+  a.start=num(b.start,a.start,0,1200);
+  // Old v3 presets keep their scheduling but cannot restore a different exit.
+  if(b.style!=='slide-left')continue;
+  a.duration=num(b.duration,a.duration,1,600);
+  if(b.easing==='smooth')continue;
+ }
+ for(const [field,min,max] of [['start',0,1200],['duration',1,600],['strength',0,3.5],['fromX',-1800,1800],['fromY',-1800,1800],['toX',-1800,1800],['toY',-1800,1800],['fromScale',.01,2],['toScale',.01,2],['rotation',-90,90],['fade',.01,.95],['pop',0,.25]])a[field]=num(b[field],a[field],min,max);if(['linear','out','in','inOut','back','bezier'].includes(b.easing))a.easing=b.easing;if(Array.isArray(b.curve)&&b.curve.length===4)a.curve=b.curve.map((n,i)=>num(n,a.curve[i],i%2?-.75:0,i%2?2.5:1));}
+ Object.assign(c.tracks.exit,{fromX:0,fromY:0,toX:-824,toY:0,fromScale:1,toScale:1,rotation:0});
  // Keep the final count readable before exit, even when entry tracks are extended.
  c.tracks.exit.start=Math.max(c.tracks.exit.start,contentEnd(c)+6);
  return c;
 }
 function contentEnd(c){return Math.max(...Object.entries(c.tracks).filter(([k])=>k!=='exit').map(([k,t])=>t.start+t.duration+(k.startsWith('score')?10:0)));}
-function timing(c){const exit=c.tracks.exit;return {entryEnd:contentEnd(c),exitStart:exit.start,exitEnd:exit.start+exit.duration,total:exit.start+exit.duration+6};}
+function timing(c){const exit=c.tracks.exit;return {entryEnd:contentEnd(c),exitStart:exit.start,exitEnd:exit.start+exit.duration,total:exit.start+exit.duration};}
 const cubic=(t,a,b)=>3*(1-t)**2*t*a+3*(1-t)*t*t*b+t*t*t;
-function curveFor(t){return {linear:[1/3,1/3,2/3,2/3],out:[.18,1,.34,1],in:[.55,0,.9,.55],inOut:[.42,0,.58,1],back:[1/3,1+t.strength/3,2/3,1]}[t.easing]||[...t.curve];}
-function ease(p,t){p=clamp(p);if(p===0||p===1)return p;const c=curveFor(t);let lo=0,hi=1,u=p;for(let i=0;i<27;i++){u=(lo+hi)/2;if(cubic(u,c[0],c[2])<p)lo=u;else hi=u;}return cubic(u,c[1],c[3]);}
+function curveFor(t){return {smooth:[1/3,0,2/3,1],linear:[1/3,1/3,2/3,2/3],out:[.18,1,.34,1],in:[.55,0,.9,.55],inOut:[.42,0,.58,1],back:[1/3,1+t.strength/3,2/3,1]}[t.easing]||[...t.curve];}
+function ease(p,t){p=clamp(p);if(t.easing==="smooth")return smooth(p);if(p===0||p===1)return p;const c=curveFor(t);let lo=0,hi=1,u=p;for(let i=0;i<27;i++){u=(lo+hi)/2;if(cubic(u,c[0],c[2])<p)lo=u;else hi=u;}return cubic(u,c[1],c[3]);}
 const smooth=p=>{p=clamp(p);return p*p*(3-2*p)};
-function pose(frame,t,exit=false){const p=clamp((frame-t.start)/t.duration),e=ease(p,t);return {x:t.fromX+(t.toX-t.fromX)*e,y:t.fromY+(t.toY-t.fromY)*e,scale:Math.max(.001,t.fromScale+(t.toScale-t.fromScale)*e),rotation:t.rotation*e*Math.PI/180,alpha:exit?1-smooth((p-t.fade)/(1-t.fade)):smooth(p/t.fade),progress:p};}
+function pose(frame,t,exit=false){const p=clamp((frame-t.start)/t.duration),e=ease(p,t);return {x:t.fromX+(t.toX-t.fromX)*e,y:t.fromY+(t.toY-t.fromY)*e,scale:Math.max(.001,t.fromScale+(t.toScale-t.fromScale)*e),rotation:t.rotation*e*Math.PI/180,alpha:exit?1:smooth(p/t.fade),progress:p};}
 function score(frame,i,c){const t=c.tracks['score'+(i+1)],p=clamp((frame-t.start)/t.duration),settle=clamp((frame-t.start-t.duration)/10);return {value:p>=1?c.scores[i]:Math.floor(c.scores[i]*clamp(ease(p,t))),scale:1+t.pop*Math.sin(settle*Math.PI)**2,progress:p};}
-function stateAt(frame,c){const tt=timing(c),exit=pose(frame,c.tracks.exit,true),mask=smooth(frame/9)*(1-smooth((frame-tt.exitStart)/(tt.exitEnd+6-tt.exitStart)));return {title:pose(frame,c.tracks.title),rows:['gold','blue','green','red'].map(k=>pose(frame,c.tracks[k])),scores:[0,1,2,3].map(i=>score(frame,i,c)),exit,mask,done:frame>=tt.total};}
+function stateAt(frame,c){const tt=timing(c),exit=pose(frame,c.tracks.exit,true),mask=smooth(frame/9);return {title:pose(frame,c.tracks.title),rows:['gold','blue','green','red'].map(k=>pose(frame,c.tracks[k])),scores:[0,1,2,3].map(i=>score(frame,i,c)),exit,mask,done:frame>=tt.total};}
 function rangeFor(mode,c,selected='title'){const t=timing(c);if(mode==='entry')return [0,t.entryEnd+6];if(mode==='exit')return [Math.max(0,t.exitStart-12),t.total];if(mode==='selected'){const a=c.tracks[selected];return [Math.max(0,a.start-2),Math.min(t.total,a.start+a.duration+(selected.startsWith('score')?12:6))]}return [0,t.total];}
 class Clock{constructor(config){this.config=validate(config);this.frame=0;this.playing=false;this.speed=1;this.suspended=false;this.loop=false;this.range=rangeFor('entry',this.config);}seek(frame){if(Number.isFinite(frame))this.frame=clamp(frame,0,timing(this.config).total);this.playing=false;}play(range=this.range){this.range=[...range];if(this.frame<this.range[0]||this.frame>=this.range[1]-1e-7)this.frame=this.range[0];this.playing=true;}replay(range){this.range=[...range];this.frame=range[0];this.playing=true;}stop(){this.frame=0;this.playing=false;}step(dt,hidden=false){if(!this.playing||this.suspended||hidden||!Number.isFinite(dt)||dt<=0)return;this.frame+=dt*FPS*this.speed;if(this.frame>=this.range[1]-1e-7){const span=this.range[1]-this.range[0];if(this.loop&&span>0)this.frame=this.range[0]+(this.frame-this.range[0])%span;else{this.frame=this.range[1];this.playing=false;}}}configure(config){this.config=validate(config);this.frame=Math.min(this.frame,timing(this.config).total);this.playing=false;}snapshot(){return {frame:this.frame,time:this.frame/FPS,playing:this.playing,speed:this.speed,loop:this.loop,suspended:this.suspended,range:[...this.range],config:clone(this.config),...timing(this.config)};}}
 const api={FPS,labels,defaults:()=>validate(DEFAULTS),validate,timing,contentEnd,curveFor,ease,pose,score,stateAt,rangeFor,Clock};root.SettlementMotion=api;if(typeof module==='object'&&module.exports)module.exports=api;
@@ -187,27 +178,15 @@ const api={FPS,labels,defaults:()=>validate(DEFAULTS),validate,timing,contentEnd
 // WebGL context, or independent animation loop is created by this adapter.
 const W=750,H=1624,clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)},fract=n=>n-Math.floor(n);
 const random=n=>fract(Math.sin(n*127.1+311.7)*43758.5453);
-function noise(x,y){const ix=Math.floor(x),iy=Math.floor(y),u=smooth(x-ix),v=smooth(y-iy),h=(a,b)=>random(a*37.71+b*191.13);return (h(ix,iy)*(1-u)+h(ix+1,iy)*u)*(1-v)+(h(ix,iy+1)*(1-u)+h(ix+1,iy+1)*u)*v;}
-function direction(c){const t=c.tracks.exit,dx=t.toX-t.fromX,dy=t.toY-t.fromY,len=Math.hypot(dx,dy);return len>1?{x:dx/len,y:dy/len}:{x:.63,y:-.777};}
-function projection(x,y,d){const a=d.x*x+d.y*y,values=[d.x*0+d.y*330,d.x*750+d.y*330,d.x*0+d.y*1080,d.x*750+d.y*1080],lo=Math.min(...values),hi=Math.max(...values);return (a-lo)/(hi-lo);}
-function field(x,y,grain,d,roughness=1){return projection(x,y,d)+roughness*((noise(x/64,y/64)-.5)*.115+(noise(x/(grain*2.3),y/(grain*2.3))-.5)*.10+(random(Math.floor(x/grain)+Math.floor(y/grain)*997)-.5)*.035);}
-const eroded=(p,f)=>clamp((p-f.erosionStart)/(f.erosionEnd-f.erosionStart));
 function create({images,makeCanvas,core}){
- const surface=(w,h)=>{const c=makeCanvas();c.width=w;c.height=h;return c},sample=surface(375,812),sg=sample.getContext('2d'),flow=surface(600,190),fg=flow.getContext('2d'),mask=surface(375,812),mg=mask.getContext('2d');
- let fieldKey='',fields,maskData,particles=null,particleKey='';
+ const surface=(w,h)=>{const c=makeCanvas();c.width=w;c.height=h;return c},sample=surface(375,812),sg=sample.getContext('2d'),flow=surface(600,190),fg=flow.getContext('2d');
  function atlas(seconds,weight,title=false){const frame=clamp(seconds*30,0,96),a=Math.floor(frame),b=Math.min(96,a+1),mix=frame-a;sg.clearRect(0,0,375,812);for(const [idx,alpha] of [[a,1-mix],[b,mix]]){if(!alpha)continue;const im=images['sand'+Math.floor(idx/32)];if(!im)continue;const cell=idx%32;sg.globalCompositeOperation='lighter';sg.globalAlpha=alpha;sg.drawImage(im,(cell%8)*375,Math.floor(cell/8)*812,375,812,0,0,375,812);}sg.globalCompositeOperation='source-over';sg.globalAlpha=1;fg.globalAlpha=weight;fg.drawImage(sample,0,title?450:180,375,title?150:480,0,0,600,190);}
  function ribbon(time,turbulence,title=false){fg.clearRect(0,0,600,190);fg.globalCompositeOperation='lighter';for(const offset of [0,.5]){const phase=fract(time*(.7+turbulence*.4)+offset),weight=Math.sin(Math.PI*phase)**2;atlas(.66+phase*.8,weight,title);}fg.globalAlpha=1;fg.globalCompositeOperation='destination-in';const gx=fg.createLinearGradient(0,0,600,0);gx.addColorStop(0,'transparent');gx.addColorStop(.14,'#fff');gx.addColorStop(.82,'#fff');gx.addColorStop(1,'transparent');fg.fillStyle=gx;fg.fillRect(0,0,600,190);const gy=fg.createLinearGradient(0,0,0,190);gy.addColorStop(0,'transparent');gy.addColorStop(.22,'#fff');gy.addColorStop(.62,'#fff');gy.addColorStop(1,'transparent');fg.fillStyle=gy;fg.fillRect(0,0,600,190);fg.globalCompositeOperation='source-over';return flow;}
  function transform(g,p,alpha=true){g.translate(p.x,p.y);g.rotate(p.rotation);g.scale(p.scale,p.scale);if(alpha)g.globalAlpha*=p.alpha;}
  function title(g,frame,c,s){const f=c.sand;if(!f.enabled||s.title.progress<=0||s.exit.progress>=.45)return;const t=(frame-c.tracks.title.start)/60,settled=smooth(s.title.progress),density=f.entryDensity*(1-settled)+f.idleDensity*settled,alpha=s.title.alpha*(1-smooth(s.exit.progress/.45));if(density<=0)return;ribbon(t*f.flowSpeed,f.turbulence,true);g.save();g.translate(375,720);transform(g,s.exit,false);transform(g,s.title,false);g.globalAlpha=clamp(density*alpha);const extra=f.trailLength*.30*f.titleTrail*(1-settled);g.drawImage(flow,-405*f.titleWidth-extra+f.titleOffsetX,-255+f.titleOffsetY,(810+extra)*f.titleWidth,(102+f.turbulence*14)*f.titleHeight);for(let i=0;i<48;i++){const phase=fract(t*f.flowSpeed*(.48+random(i+81)*.7)+random(i+190)),x=-400+phase*820-extra*(1-phase),y=-203+Math.sin(phase*6.28+i)*13*f.turbulence+random(i+92)*24,size=(.8+random(i+17)*1.5)*f.grainSize/3;g.globalAlpha=clamp(alpha*density*Math.sin(phase*Math.PI)*.58);g.fillStyle=i%3?'#e5b969':'#ffe0a0';g.fillRect(x*f.titleWidth+f.titleOffsetX,-220+(y+220)*f.titleHeight+f.titleOffsetY,size*1.6,size*.8);}g.restore();}
- function exitTrail(g,frame,c,s){const f=c.sand,p=s.exit.progress;if(!f.enabled||p<=0||p>=1||!f.exitDensity)return;const d=direction(c),angle=Math.atan2(d.y,d.x),envelope=smooth(p/.13)*(1-smooth((p-.68)/.32)),scale=s.exit.scale,er=eroded(p,f);ribbon((frame/60+1.41)*f.flowSpeed,f.turbulence);g.save();g.translate(375+s.exit.x,720+s.exit.y);g.rotate(s.exit.rotation);g.translate(d.x*(er-.5)*280*scale,d.y*(er-.5)*280*scale);g.rotate(angle);g.globalAlpha=clamp(f.exitDensity*envelope);const length=f.trailLength*(.65+.5*p),height=(160+135*scale)*(.7+f.turbulence*.3)*f.tailWidth;g.drawImage(flow,-length,-height/2,length+90,height);g.restore();}
- function prepare(c){const d=direction(c),key=[c.sand.grainSize,c.sand.erosionRoughness,d.x,d.y].join('|');if(fieldKey===key)return;fieldKey=key;fields=new Float32Array(375*812);maskData=mg.createImageData(375,812);for(let y=0;y<812;y++)for(let x=0;x<375;x++){const i=y*375+x;fields[i]=field(x*2,y*2,c.sand.grainSize,d,c.sand.erosionRoughness);maskData.data[i*4]=maskData.data[i*4+1]=maskData.data[i*4+2]=255;}}
- function erosion(ui,frame,c,s){const f=c.sand,p=s.exit.progress;if(!f.erosion||p<=f.erosionStart)return;if(p>=f.erosionEnd){ui.clearRect(0,0,W,H);return;}prepare(c);const boundary=-.075+eroded(p,f)*1.15,data=maskData.data;for(let i=0;i<fields.length;i++)data[i*4+3]=Math.round(smooth((fields[i]-boundary)/(.018*f.erosionSoftness)+.5)*255);mg.putImageData(maskData,0,0);ui.save();ui.globalCompositeOperation='destination-in';ui.drawImage(mask,0,0,W,H);ui.restore();}
- function seed(source,c){const key=JSON.stringify([c.tracks,c.scores,c.sand.grainSize,c.sand.erosionStart,c.sand.erosionEnd,c.sand.debris,c.sand.erosionRoughness]);if(particleKey===key)return;particleKey=key;particles=[];const pixels=source.getContext('2d').getImageData(0,0,W,H).data,d=direction(c),f=c.sand;for(let i=0;i<2000*f.debris;i++){const x=10+random(i+317)*730,y=340+random(i+819)*715,k=(Math.floor(y)*W+Math.floor(x))*4;if(pixels[k+3]<150)continue;const birth=f.erosionStart+clamp((field(x,y,f.grainSize,d,f.erosionRoughness)+.075)/1.15)*(f.erosionEnd-f.erosionStart),color=`rgb(${Math.round(pixels[k]*.22+216*.78)},${Math.round(pixels[k+1]*.22+173*.78)},${Math.round(pixels[k+2]*.22+100*.78)})`;particles.push({x,y,birth,color,id:i});}}
- function debris(g,frame,c,s){const f=c.sand,p=s.exit.progress;if(!f.erosion||!particles||p<=f.erosionStart||s.done)return;const d=direction(c),track=c.tracks.exit;for(const a of particles){const birthFrame=track.start+a.birth*track.duration,age=(frame-birthFrame)/60;if(age<0)continue;const life=(.16+random(a.id+711)*.31)*f.debrisLife;if(age>life)continue;const pose=core.pose(birthFrame,track,true),co=Math.cos(pose.rotation),si=Math.sin(pose.rotation),lx=(a.x-375)*pose.scale,ly=(a.y-720)*pose.scale,spread=(random(a.id+610)-.5)*(90+f.turbulence*70)*f.debrisSpread,distance=age*(120+random(a.id+93)*280)*f.debrisSpeed,x=375+pose.x+co*lx-si*ly+d.x*distance-d.y*spread*age,y=720+pose.y+si*lx+co*ly+d.y*distance+d.x*spread*age,size=f.grainSize*(.5+random(a.id+727)*1.15)*Math.max(.5,pose.scale)*(1-age/life*.6);g.globalAlpha=clamp((1-smooth(age/life))*(1-smooth((frame-core.timing(c).exitEnd)/6)));g.fillStyle=a.id%4?a.color:'#e7bd73';g.save();g.translate(x,y);g.rotate(random(a.id+12)*6.28+age*3);g.fillRect(-size/2,-size/2,size*(1+age*2),size*.72);g.restore();}g.globalAlpha=1;}
- function edge(g,frame,c,s){const f=c.sand,p=s.exit.progress;if(!f.enabled||!f.erosion||p<=f.erosionStart||p>=f.erosionEnd||!f.exitDensity)return;const d=direction(c),boundary=-.075+eroded(p,f)*1.15,vals=[d.y*330,d.x*750+d.y*330,d.y*1080,d.x*750+d.y*1080],lo=Math.min(...vals),span=Math.max(...vals)-lo;if(Math.abs(d.x)<.1)return;g.save();g.translate(375,720);transform(g,s.exit,false);for(const [i,y] of [465,631,766,884,1002].entries()){const x=(boundary*span+lo-d.y*y)/d.x;if(x<0||x>750)continue;g.save();g.translate(x-375,y-720);g.rotate(Math.atan2(d.y,d.x));g.globalAlpha=clamp(f.exitDensity*.65*smooth(p/.12)*(1-smooth((p-.7)/.3)));g.drawImage(flow,-135-i*2,-46,200+i*4,92);g.restore();}g.restore();}
- return {title,exitTrail,erosion,seed,debris,edge,prepare,clear(){particles=null;particleKey='';},stats:()=>({particles:particles?.length||0,fieldKey})};
+ return {title};
 }
-root.SettlementSand={create,direction,projection,field,eroded};
+root.SettlementSand={create};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -308,7 +287,17 @@ root.SettlementConfetti={create,stateAt};
 (function(root){'use strict';
 const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>{
  const ctx=canvas.getContext('2d'),core=root.SettlementMotion,cache=new Map(),W=750,H=1624;
- const surface=()=>{const c=makeCanvas();c.width=W;c.height=H;return c},ui=surface(),ug=ui.getContext('2d'),seed=surface(),seedCtx=seed.getContext('2d'),sand=root.SettlementSand.create({images,makeCanvas,core}),confetti=root.SettlementConfetti.create();let seedKey='';
+ const surface=()=>{const c=makeCanvas();c.width=W;c.height=H;return c},ui=surface(),ug=ui.getContext('2d'),front=surface(),fg=front.getContext("2d"),sand=root.SettlementSand.create({images,makeCanvas,core}),confetti=root.SettlementConfetti.create();const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
+ const {slide,depart}=root.SettlementScenes.createSlide(surf);
+ let desert=null,frontKey='';
+ function nextBackground(){
+  if(!desert){
+   desert=surface();const g=desert.getContext('2d');
+   g.drawImage(images.panorama,24,24,W,H,0,0,W,H);
+   g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,W,H);
+  }
+  return desert;
+ }
  function number(value){
   if(cache.has(value))return cache.get(value);
   const c=makeCanvas();c.width=268;c.height=68;
@@ -354,17 +343,35 @@ const create=({canvas,images,makeCanvas=()=>document.createElement('canvas')})=>
  const drawTitle=titlePainter(images.header,257);
  function drawUI(g,s){g.resetTransform();g.clearRect(0,0,W,H);g.globalAlpha=1;g.save();g.translate(375,720);drawTitle(g,s.title);
   for(let i=0;i<4;i++){const first=i===0,width=first?724:653,height=first?125:100,y=[630.5,766,884,1002][i]-720,x=(first?380:380.5)-375;g.save();transform(g,s.rows[i]);g.drawImage(images['bar'+(i+1)],x-width/2,y-height/2,width,height);drawScore(g,s.scores[i],i);g.restore();}g.restore();}
- function drawSand(fn,frame,c,s,outgoing=false){ctx.save();ctx.translate(c.sand.offsetX+(outgoing?c.sand.exitOffsetX:0),c.sand.offsetY+(outgoing?c.sand.exitOffsetY:0));fn(ctx,frame,c,s);ctx.restore();}
- function draw(frame,c,fxFrame=frame){ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);const s=core.stateAt(frame,c);
-  if(c.background){ctx.drawImage(images.background,0,0,W,H);ctx.globalAlpha=s.mask;ctx.drawImage(images.blurred,0,0,W,H);ctx.fillStyle='#000';ctx.globalAlpha=s.mask*c.maskOpacity;ctx.fillRect(0,0,W,H);ctx.globalAlpha=s.mask*c.veilOpacity;ctx.drawImage(images.veil,0,0,W,H);ctx.globalAlpha=1;}
-  if(s.done)return s;
-  if(c.sand.erosion)sand.prepare(c);
-  drawSand(sand.title,fxFrame,c,s);drawSand(sand.exitTrail,frame,c,s,true);drawUI(ug,s);
-  if(c.sand.erosion&&s.exit.progress>0){const key=JSON.stringify([c.tracks,c.scores,c.sand]);if(seedKey!==key){drawUI(seedCtx,core.stateAt(c.tracks.exit.start,c));sand.seed(seed,c);seedKey=key;}sand.erosion(ug,frame,c,s);}
-  ctx.save();ctx.translate(375,720);const p={...s.exit};if(c.sand.erosion)p.alpha=1;transform(ctx,p);ctx.drawImage(ui,-375,-720);ctx.restore();confetti.draw(ctx,frame,c,fxFrame);drawSand(sand.edge,frame,c,s,true);drawSand(sand.debris,frame,c,s,true);
-  ctx.resetTransform();ctx.globalAlpha=1;return s;
+ function foreground(g,s,frame,c,fxFrame){
+  g.save();g.translate(c.sand.offsetX,c.sand.offsetY);sand.title(g,fxFrame,c,s);g.restore();
+  drawUI(ug,s);g.drawImage(ui,0,0);confetti.draw(g,frame,c,fxFrame);
  }
- return {draw,titlePainter,clearCache:()=>{cache.clear();sand.clear();seedKey='';},snapshot:()=>canvas,fxStats:sand.stats};
+ function draw(frame,c,fxFrame=frame,blur=1){
+  ctx.resetTransform();ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);
+  const s=core.stateAt(frame,c),exit=c.tracks.exit,u=s.exit.progress;
+  if(c.background){
+   if(u<1){
+    ctx.drawImage(images.background,0,0,W,H);ctx.globalAlpha=s.mask;ctx.drawImage(images.blurred,0,0,W,H);
+    ctx.fillStyle='#000';ctx.globalAlpha=s.mask*c.maskOpacity;ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=s.mask*c.veilOpacity;ctx.drawImage(images.veil,0,0,W,H);ctx.globalAlpha=1;
+   }
+   if(u>0)slide(ctx,nextBackground(),W*(1-u*u*(3-2*u)),0,W*6*u*(1-u)/exit.duration,blur);
+  }
+  if(u===0)foreground(ctx,s,frame,c,fxFrame);
+  else if(u<1){
+   // Sample exactly what was visible on tap, including the user's wait time.
+   const phase=exit.start+(fxFrame-frame),key=JSON.stringify([c,phase.toFixed(5)]);
+   if(frontKey!==key){
+    fg.clearRect(0,0,W,H);
+    foreground(fg,core.stateAt(exit.start,c),exit.start,c,phase);
+    frontKey=key;
+   }
+   depart(ctx,front,u,blur,exit.duration,exit);
+  }
+  return s;
+ }
+ return {draw,titlePainter,clearCache:()=>{cache.clear();frontKey=''},snapshot:()=>canvas};
 };root.SettlementMotionRenderer={create};
 })(typeof window==='object'?window:globalThis);
 
@@ -528,18 +535,8 @@ const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>cl
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
 const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,0,169,427],targets=[0,0,107,82,103];
 function duration(p,c){return p===2?Math.max(107,c.tracks.title.start+c.tracks.title.duration+4):targets[p]}
-function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'),titlePainter}){
- const core=root.SettlementMotion,layout=root.SceneAssets,ctx=canvas.getContext('2d');
- const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
- const prior=surf(W,H),pg=prior.getContext('2d'),sand=root.SettlementSand.create({images:im,makeCanvas,core});
- const confetti=root.SettlementConfetti.create(),paintTitle=titlePainter(im.title2,225);
- const buffers=[surf(490,900),surf(490,900)],numbers=surf(416,150),ng=numbers.getContext('2d');
- let priorKey='';
- function place(g,key,dx=0,dy=0){const [x,y]=layout[key];g.drawImage(im[key],x+dx,y+dy)}
- function local(g,x,y,sx,sy,angle,alpha,fn){
-  if(alpha<=0||sx===0||sy===0)return;
-  g.save();g.translate(x,y);if(angle)g.rotate(angle);g.scale(sx,sy);g.translate(-x,-y);g.globalAlpha*=clamp(alpha);fn();g.restore();
- }
+function createSlide(surf){
+ const buffers=[surf(490,900),surf(490,900)];
  // Integrate positions across a horizontal shutter. A reduced intermediate
  // surface keeps moving full-screen layers affordable, sharp frames bypass it.
  function slide(g,pic,x,y,v,strength){
@@ -559,6 +556,28 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   }
   g.drawImage(buffers[passes%2],0,0,sw,sh,x-span/2,y,sw/r,sh/r);
  }
+ function depart(g,layer,u,strength,duration=17,track=null){
+  if(u>=1)return;
+  const custom=track&&track.easing!=='smooth';
+  const curve=p=>custom?root.SettlementMotion.ease(p,track):ease(p);
+  const slope=custom?(curve(u+.001)-curve(u-.001))/.002:6*u*(1-u);
+  slide(g,layer,-824*curve(u),0,824*slope/duration,strength);
+ }
+ return {slide,depart};
+}
+function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'),titlePainter}){
+ const core=root.SettlementMotion,layout=root.SceneAssets,ctx=canvas.getContext('2d');
+ const surf=(w,h)=>{const a=makeCanvas();a.width=w;a.height=h;return a};
+ const prior=surf(W,H),pg=prior.getContext('2d'),sand=root.SettlementSand.create({images:im,makeCanvas,core});
+ const confetti=root.SettlementConfetti.create(),paintTitle=titlePainter(im.title2,225);
+ const numbers=surf(416,150),ng=numbers.getContext('2d');
+ let priorKey='';
+ function place(g,key,dx=0,dy=0){const [x,y]=layout[key];g.drawImage(im[key],x+dx,y+dy)}
+ function local(g,x,y,sx,sy,angle,alpha,fn){
+  if(alpha<=0||sx===0||sy===0)return;
+  g.save();g.translate(x,y);if(angle)g.rotate(angle);g.scale(sx,sy);g.translate(-x,-y);g.globalAlpha*=clamp(alpha);fn();g.restore();
+ }
+ const {slide,depart}=createSlide(surf);
  function camera(page,t,motion){
   const r=Math.max(0,t-22)/60,a=clamp(r*2)*motion;
   return [pan[page]+a*(4.2*Math.sin(r*1.52)+1.9*Math.sin(r*2.44)),a*(2.3*Math.sin(r*1.95)+1.8*Math.sin(r*1.2))];
@@ -566,7 +585,7 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
  const bgCut=surf(842,H),bg=bgCut.getContext('2d');
  function landscape(g,page,t,prev,c,opt){
   if(!c.background)return;
-  const u=unit(t,0,22),first=page===2,cur=camera(page,t,opt.drift);
+  const u=page===2&&prev===-1?1:unit(t,0,22),first=page===2,cur=camera(page,t,opt.drift);
   const last=first?[0,0]:camera(page-1,prev,opt.drift);
   const k=first?out(u):ease(u),velocity=first?W*3*(1-u)**2/22:(cur[0]-last[0])*6*u*(1-u)/22;
   const sx=24+lerp(last[0],cur[0],k),sy=24+lerp(last[1],cur[1],k);
@@ -682,14 +701,13 @@ function create({canvas,images:im,makeCanvas=()=>document.createElement('canvas'
   if(page>2&&f<17){
    const key=JSON.stringify([page,prev,c,opt]);
    if(key!==priorKey){pg.clearRect(0,0,W,H);ui(pg,page-1,prev,c,opt);priorKey=key}
-   const u=unit(f,0,17),x=-824*ease(u);
-   slide(ctx,prior,x,0,824*6*u*(1-u)/17,opt.blur);
+   depart(ctx,prior,unit(f,0,17),opt.blur);
   }
   ui(ctx,page,f,c,opt);
  }
  return {draw};
 }
-root.SettlementScenes={create,duration};
+root.SettlementScenes={create,duration,createSlide};
 })(typeof window==='object'?window:globalThis);
 
 ;
@@ -717,13 +735,13 @@ function keep(){history.push(clone(clock.config));if(history.length>80)history.s
 function edit(fn,record=true){const next=clone(clock.config);fn(next);const valid=core.validate(next);if(JSON.stringify(valid)===JSON.stringify(clock.config))return;if(record)keep();clock.configure(valid);clock.range=range();syncGate();renderer?.clearCache();syncFields();paint();status('参数已修改，尚未保存。点击预览查看完整节奏。')}
 function setValue(node,value){if(document.activeElement!==node)node.value=fmt(value)}
 function curve(){const t=clock.config.tracks[selected],c=core.curveFor(t);graph=drag?drag.graph:{low:Math.min(-.12,c[1]-.12,c[3]-.12),high:Math.max(1.15,c[1]+.12,c[3]+.12)};const x=n=>32+n*240,y=n=>18+(graph.high-n)/(graph.high-graph.low)*165,point=(id,a,b)=>{$(id).setAttribute('cx',x(a));$(id).setAttribute('cy',y(b))};point('handle0',c[0],c[1]);point('handle1',c[2],c[3]);point('origin',0,0);point('end',1,1);$('zero').setAttribute('y',y(0)+3);$('one').setAttribute('y',y(1)+3);$('axes').setAttribute('d','M32 '+y(0)+'H272M32 '+y(1)+'H272M32 18V183M272 18V183');$('links').setAttribute('d','M32 '+y(0)+'L'+x(c[0])+' '+y(c[1])+'M272 '+y(1)+'L'+x(c[2])+' '+y(c[3]));$('path').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/100)+' '+y(core.ease(i/100,t))).join(''));$$('[data-curve]').forEach(n=>setValue(n,c[+n.dataset.curve]));}
-function syncFields(){const c=clock.config,t=c.tracks[selected],isScore=selected.startsWith('score'),tt=core.timing(c);$('component').value=selected;$$('[data-track]').forEach(n=>setValue(n,t[n.dataset.track]));$('easing').value=t.easing;$('strengthGroup').hidden=t.easing!=='back';setValue($('strengthSlider'),t.strength);$('transformFields').hidden=isScore;$('scoreFields').hidden=!isScore;if(isScore)setValue($('scoreTarget'),c.scores[+selected.slice(5)-1]);$('fadeLabel').textContent=selected==='exit'?'淡出起点 · 动作比例':'淡入占时比例';$('transformHint').textContent=selected==='exit'?(c.sand.erosion?'以结算中心为零点。已开启砂砾侵蚀，使用上方侵蚀时机取代整体淡出。':'以结算中心为零点。淡出起点 0.58 表示动作进行到 58% 后开始淡出。'):'以组件原位置为零点；缩放 1 代表原尺寸。';$('trackTiming').textContent='第 '+fmt(t.start)+' → '+fmt(t.start+t.duration)+' 帧 · 持续 '+fmt(t.duration/60)+' 秒';setValue($('hold'),(tt.exitStart-tt.entryEnd)/60);setValue($('maskOpacity'),c.maskOpacity);setValue($('veilOpacity'),c.veilOpacity);$('background').checked=c.background;$$('[data-sand]').forEach(n=>setValue(n,c.sand[n.dataset.sand]));$$('[data-sandslider]').forEach(n=>n.value=fmt(c.sand[n.dataset.sandslider]));$('erosionFrames').textContent='当前侵蚀：第 '+fmt(c.tracks.exit.start+c.tracks.exit.duration*c.sand.erosionStart)+' → '+fmt(c.tracks.exit.start+c.tracks.exit.duration*c.sand.erosionEnd)+' 帧。调整出场动作后自动同步。';$$('[data-confetti]').forEach(n=>setValue(n,c.confetti[n.dataset.confetti]));$$('[data-confettislider]').forEach(n=>n.value=fmt(c.confetti[n.dataset.confettislider]));$('confettiEnabled').checked=c.confetti.enabled;$('ribbonTiming').textContent='第 '+fmt(c.tracks.title.start)+' 帧开始，与黄色标题入场第一帧同步。';$('sandEnabled').checked=c.sand.enabled;$('erosionEnabled').checked=c.sand.erosion;for(const [key,row] of Object.entries(rows)){const a=c.tracks[key];row.button.setAttribute('aria-pressed',String(key===selected));row.bar.style.left=a.start/tt.total*100+'%';row.bar.style.width=a.duration/tt.total*100+'%';row.button.title=core.labels[key]+'：第 '+fmt(a.start)+' 帧，持续 '+fmt(a.duration)+' 帧'}curve();}
-function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'出场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'出场完成，界面已收起':clock.frame>=tt.exitStart?'整体界面向右上收起':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'出场从结果画面衔接，连续加速向右上收起。可调终点、缩放和淡出时机。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewTitleSand','viewExitSand','replaySand','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
+function syncFields(){const c=clock.config,t=c.tracks[selected],isScore=selected.startsWith('score'),tt=core.timing(c);$('component').value=selected;$$('[data-track]').forEach(n=>setValue(n,t[n.dataset.track]));$('easing').value=t.easing;$('strengthGroup').hidden=t.easing!=='back';setValue($('strengthSlider'),t.strength);$('transformFields').hidden=isScore||selected==='exit';$('easing').querySelector('[value=smooth]').hidden=selected!=='exit';$('scoreFields').hidden=!isScore;if(isScore)setValue($('scoreTarget'),c.scores[+selected.slice(5)-1]);$('trackTiming').textContent='第 '+fmt(t.start)+' → '+fmt(t.start+t.duration)+' 帧 · 持续 '+fmt(t.duration/60)+' 秒';setValue($('hold'),(tt.exitStart-tt.entryEnd)/60);setValue($('maskOpacity'),c.maskOpacity);setValue($('veilOpacity'),c.veilOpacity);$('background').checked=c.background;$$('[data-sand]').forEach(n=>setValue(n,c.sand[n.dataset.sand]));$$('[data-sandslider]').forEach(n=>n.value=fmt(c.sand[n.dataset.sandslider]));$$('[data-confetti]').forEach(n=>setValue(n,c.confetti[n.dataset.confetti]));$$('[data-confettislider]').forEach(n=>n.value=fmt(c.confetti[n.dataset.confettislider]));$('confettiEnabled').checked=c.confetti.enabled;$('ribbonTiming').textContent='第 '+fmt(c.tracks.title.start)+' 帧开始，与黄色标题入场第一帧同步。';$('sandEnabled').checked=c.sand.enabled;for(const [key,row] of Object.entries(rows)){const a=c.tracks[key];row.button.setAttribute('aria-pressed',String(key===selected));row.bar.style.left=a.start/tt.total*100+'%';row.bar.style.width=a.duration/tt.total*100+'%';row.button.title=core.labels[key]+'：第 '+fmt(a.start)+' 帧，持续 '+fmt(a.duration)+' 帧'}curve();}
+function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'出场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'出场完成，排名已滑出':clock.frame>=tt.exitStart?'整组快速向左滑出':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'标题、排行与彩带同步左滑。默认 17 帧，可调整持续时间和缓动曲线。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewTitleSand','viewLeft','replayLeft','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
  $('play').disabled=!ready||waiting;
  if(waiting){
   $('stateBadge').textContent='等待点击';
   $('stateTitle').textContent='积分已定格';
-  $('stateDescription').textContent='点击画面收起排名，进入四组 MVP。';
+  $('stateDescription').textContent='点击画面向左滑出排名，进入四组 MVP。';
   $('play').textContent='等待点击画面';
  }
  for(const row of Object.values(rows))row.head.style.left=clock.frame/tt.total*100+'%';}
@@ -731,7 +749,7 @@ function syncGate(){
  if(waiting){clock.seek(core.contentEnd(clock.config));fxOffset=0}
  else if(clock.frame<clock.config.tracks.exit.start)resetGate();
 }
-function paint(){if(chapter!==1){renderScene();return}if(ready)renderer.draw(clock.frame,clock.config,clock.frame+fxOffset);update()}
+function paint(){if(chapter!==1){renderScene();return}if(ready)renderer.draw(clock.frame,clock.config,clock.frame+fxOffset,params.blur);update()}
 function seek(frame){if(chapter!==1)pageMode(1);resetGate();clock.seek(frame);exiting=clock.frame>clock.config.tracks.exit.start;last=performance.now();paint()}
 function choose(key){if(!core.labels[key])return;selected=key;clock.playing=false;syncFields();update()}
 function switchMode(next,play=true){if(!['entry','exit','full'].includes(next))return false;pageMode(1);resetGate();mode=next;if(mode==='entry')selected='title';if(mode==='exit')selected='exit';$$('[data-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===mode)));clock.range=range();clock.seek(clock.range[0]);if(play&&ready)clock.play(clock.range);syncFields();paint();last=performance.now();return true}
@@ -746,14 +764,14 @@ for(const [key,label] of Object.entries(core.labels)){const option=document.crea
 $$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));$('component').onchange=()=>choose($('component').value);
 function numeric(node,fn){node.addEventListener('input',()=>{if(node.value.trim()==='')return;const n=Number(node.value);if(!Number.isFinite(n)||n<Number(node.min)||n>Number(node.max)){node.setAttribute('aria-invalid','true');return}node.removeAttribute('aria-invalid');edit(c=>fn(c,n))});node.addEventListener('blur',()=>{node.removeAttribute('aria-invalid');syncFields()})}
 $$('[data-track]').forEach(n=>numeric(n,(c,value)=>c.tracks[selected][n.dataset.track]=value));$$('[data-curve]').forEach(n=>numeric(n,(c,value)=>{const t=c.tracks[selected];t.curve=core.curveFor(t);t.curve[+n.dataset.curve]=value;t.easing='bezier'}));$('strengthSlider').oninput=()=>edit(c=>c.tracks[selected].strength=+$('strengthSlider').value);$('easing').onchange=()=>edit(c=>{const t=c.tracks[selected];if($('easing').value==='bezier')t.curve=core.curveFor(t);t.easing=$('easing').value});numeric($('scoreTarget'),(c,n)=>{if(selected.startsWith('score'))c.scores[+selected.slice(5)-1]=n});numeric($('hold'),(c,n)=>c.tracks.exit.start=core.contentEnd(c)+n*60);numeric($('maskOpacity'),(c,n)=>c.maskOpacity=n);numeric($('veilOpacity'),(c,n)=>c.veilOpacity=n);$('background').onchange=()=>edit(c=>c.background=$('background').checked);
-$$('[data-sand]').forEach(n=>numeric(n,(c,value)=>c.sand[n.dataset.sand]=value));$('sandEnabled').onchange=()=>edit(c=>c.sand.enabled=$('sandEnabled').checked);$('erosionEnabled').onchange=()=>edit(c=>c.sand.erosion=$('erosionEnabled').checked);$('resetSand').onclick=()=>edit(c=>c.sand=core.defaults().sand);
+$$('[data-sand]').forEach(n=>numeric(n,(c,value)=>c.sand[n.dataset.sand]=value));$('sandEnabled').onchange=()=>edit(c=>c.sand.enabled=$('sandEnabled').checked);$('resetSand').onclick=()=>edit(c=>c.sand=core.defaults().sand);
 function parameterPanel(panel){const effects=panel==='effects';$('playbackSettings').open=!effects;$('effectsPanel').hidden=!effects;$('motionPanel').hidden=effects;for(const [id,active] of [['effectsTab',effects],['motionTab',!effects]]){$(id).setAttribute('aria-selected',String(active));$(id).tabIndex=active?0:-1}}
 $('effectsTab').onclick=()=>parameterPanel('effects');$('motionTab').onclick=()=>parameterPanel('motion');for(const id of ['effectsTab','motionTab'])$(id).addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const other=id==='effectsTab'?'motionTab':'effectsTab';$(other).click();$(other).focus()}});
 $('viewTitleSand').onclick=()=>{switchMode('entry',false);seek(Math.min(clock.config.tracks.exit.start-1,core.contentEnd(clock.config)+6));parameterPanel('effects')};
-$('viewExitSand').onclick=()=>{switchMode('exit',false);const c=clock.config;seek(c.tracks.exit.start+c.tracks.exit.duration*(c.sand.erosionStart+c.sand.erosionEnd)/2);parameterPanel('effects')};
-$('replaySand').onclick=()=>{switchMode('exit');parameterPanel('effects')};$('saveEffects').onclick=()=>$('save').click();$('exportEffects').onclick=()=>$('export').click();
+$('viewLeft').onclick=()=>{switchMode('exit',false);const c=clock.config;seek(c.tracks.exit.start+c.tracks.exit.duration*.5);parameterPanel('effects')};
+$('replayLeft').onclick=()=>{switchMode('exit');parameterPanel('effects')};$('saveEffects').onclick=()=>$('save').click();$('exportEffects').onclick=()=>$('export').click();
 function moveEffect(y){if(clock.frame<=0||clock.frame>=core.timing(clock.config).exitEnd)$('viewTitleSand').click();edit(c=>c.sand.offsetY+=y)}
-$('moveFxUp').onclick=()=>moveEffect(-10);$('moveFxDown').onclick=()=>moveEffect(10);$('resetFxPosition').onclick=()=>edit(c=>{for(const key of ['offsetX','offsetY','titleOffsetX','titleOffsetY','exitOffsetX','exitOffsetY'])c.sand[key]=0});
+$('moveFxUp').onclick=()=>moveEffect(-10);$('moveFxDown').onclick=()=>moveEffect(10);$('resetFxPosition').onclick=()=>edit(c=>{for(const key of ['offsetX','offsetY','titleOffsetX','titleOffsetY'])c.sand[key]=0});
 let sliderGesture=null;
 $$('[data-sandslider]').forEach(node=>{node.addEventListener('pointerdown',()=>sliderGesture={node,saved:false});node.addEventListener('keydown',()=>sliderGesture=null);node.addEventListener('input',()=>{const value=+node.value,key=node.dataset.sandslider;if(value===clock.config.sand[key])return;const gesture=sliderGesture?.node===node?sliderGesture:null;if(gesture&&!gesture.saved){keep();gesture.saved=true}edit(c=>c.sand[key]=value,!gesture)});node.addEventListener('change',()=>{sliderGesture=null;syncFields()});node.addEventListener('blur',()=>{sliderGesture=null;syncFields()})});document.addEventListener('pointerup',()=>sliderGesture=null);document.addEventListener('pointercancel',()=>sliderGesture=null);parameterPanel('effects');
 $$('[data-confetti]').forEach(n=>numeric(n,(c,value)=>c.confetti[n.dataset.confetti]=value));
@@ -772,6 +790,12 @@ const chapters=['','队伍排名','四组 MVP','个人积分','宝箱奖励','�
 const stage=$('stage'),inspector=document.querySelector('.inspector'),intro=document.querySelector('.intro'),originalIntro=intro.textContent;
 const pageHelp=['','', '四组积分同时定格后，点击画面进入个人积分。','点击画面继续查看宝箱奖励。','三条信息翻转结束后，点击画面中的蓝色按钮返回战场。','本轮结算已结束。点击画面可重新播放完整结算。'];
 const params={blur:1,drift:1,pulse:1};
+$('exitBlur').oninput=()=>{
+ params.blur=+$('exitBlur').value;
+ $('fx4blur').value=params.blur;
+ $('exitBlurValue').textContent=$('fx4blurValue').textContent=Math.round(100*params.blur)+'%';
+ paint();
+};
 let chapter=1,sceneFrame=0,previousTime=0,run=true,scenes,chain=false;
 const sceneEnd=()=>chapter===5?0:SettlementScenes.duration(chapter,clock.config);
 function pageMode(n){
@@ -847,7 +871,8 @@ $('pagePlus').onclick=()=>scrubScene(sceneFrame+1);
 $('pageSpeed').onchange=()=>{clock.speed=+$('pageSpeed').value;$('speed').value=clock.speed};
 $('speed').addEventListener('change',()=>$('pageSpeed').value=$('speed').value);
 for(const n of $$('[data-fx4]'))n.oninput=()=>{
- params[n.dataset.fx4]=+n.value;$(n.id+'Value').textContent=Math.round(100*n.value)+'%';renderScene();
+ params[n.dataset.fx4]=+n.value;
+ if(n.dataset.fx4==='blur'){$('exitBlur').value=n.value;$('exitBlurValue').textContent=Math.round(100*params.blur)+'%'}$(n.id+'Value').textContent=Math.round(100*n.value)+'%';renderScene();
 };
 $('resetScene').onclick=()=>{for(const n of $$('[data-fx4]')){n.value=1;n.oninput()}};
 
@@ -860,7 +885,7 @@ function tick(now){
   else if(waiting){
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     fxOffset+=dt*60*clock.speed;
-    renderer.draw(clock.frame,clock.config,clock.frame+fxOffset);
+    renderer.draw(clock.frame,clock.config,clock.frame+fxOffset,params.blur);
    }
   }else if(clock.playing){
    const before=clock.frame, end=core.contentEnd(clock.config);
@@ -868,7 +893,7 @@ function tick(now){
     clock.seek(Math.max(before,end));waiting=true;
    }else{
     const startNext=chain&&mode==='full'&&!componentOnly&&before+dt*60*clock.speed>=core.timing(clock.config).total;
-    if(startNext){enterScene(2);requestAnimationFrame(tick);return}
+    if(startNext){enterScene(2,-1);requestAnimationFrame(tick);return}
     clock.step(dt,false);
     if(clock.frame<before)resetGate(componentOnly);
    }

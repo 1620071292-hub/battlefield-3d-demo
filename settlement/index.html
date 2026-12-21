@@ -89,7 +89,7 @@
  <button id="resetScene">恢复默认效果</button></div></section>
 <section class="editor-card" id="mvpPanel" hidden>
  <div class="panel-label"><strong id="mvpPhase">电视信号 · 展开</strong><output id="mvpTime"></output></div>
- <input type="range" id="mvpScrub" min="0" max="106" step=".1" value="0" aria-label="MVP 转场时间轴">
+ <input type="range" id="mvpScrub" min="0" max="73" step=".1" value="0" aria-label="MVP 转场时间轴">
  <div class="two-buttons"><button id="mvpPlay">暂停</button><button id="mvpReplay">重播转场</button></div>
  <label class="check"><input id="mvpLoop" type="checkbox">循环预览转场</label>
  <div class="mvpControls">
@@ -97,7 +97,7 @@
   <input type="range" id="mvpSpeed" min=".25" max="4" step=".05" value="1">
   <div id="mvpPresets"><button data-rate=".5">0.5×</button><button data-rate="1">1×</button><button data-rate="1.5">1.5×</button><button data-rate="2">2×</button></div>
   <div id="mvpCurve"></div>
-  <p class="hint">电视干扰淡出，网点背景渐显，MVP 从左滑入。默认速度下，转场到 1.00 秒切换为静止高亮，随后字标淡出，辉光同步减弱并收窄。</p>
+  <p class="hint">电视干扰淡出，网点背景渐显，MVP 从左滑入。默认速度下，第 1 秒结束网点干扰，标题和第一名直接入场。</p>
  </div>
  <div class="two-buttons"><button id="mvpReset">恢复默认</button><button id="mvpSave" class="accent">保存调节参数</button></div>
  <button class="wide" id="mvpFull">保存并查看完整结算</button>
@@ -121,7 +121,7 @@
      <h2>特效调节 · MVP 与彩带</h2><p class="hint">先点下方按钮定位效果，再拖动滑杆或输入数值。暂停画面会立即更新。</p>
      <div class="two-buttons"><button id="viewLeft">查看网点 MVP</button><button id="replayLeft">播放 MVP 转场</button><button id="saveEffects" class="accent">保存参数</button><button id="exportEffects">导出参数</button></div>
      <p id="fxStatus" class="status" role="status">沿用当前参数，修改后点击保存。</p>
-     <div class="fx-group"><h3>MVP 电磁干扰转场</h3><label class="adjust4">MVP 与标题运动模糊<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">左侧「MVP 转场」可调节转场速度和曲率。默认 106 帧。</p></div>
+     <div class="fx-group"><h3>MVP 电磁干扰转场</h3><label class="adjust4">MVP 与标题运动模糊<output id="exitBlurValue">100%</output><input type="range" min="0" max="2" step="0.05" value="1" id="exitBlur"></label><p class="hint">左侧「MVP 转场」可调节转场速度和曲率。默认 73 帧。</p></div>
      <details class="fx-group" id="ribbonControls" open><summary>彩带特效 · 标题入场同步触发</summary><p id="ribbonTiming" class="hint"></p><label class="check"><input id="confettiEnabled" type="checkbox" checked>显示彩带爆开、翻转与飘落</label><div class="two-buttons"><button id="previewConfetti">从标题入场播放</button><button id="resetConfetti">还原彩带参数</button></div>
 <div class="fx-control"><label for="ribbon-offsetY">彩带上下位置 · 负数向上</label><input id="ribbon-offsetY" data-confetti="offsetY" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetY" type="range" min="-500" max="500" step="1" aria-label="彩带上下位置 · 负数向上"></div>
 <div class="fx-control"><label for="ribbon-offsetX">彩带左右位置 · 负数向左</label><input id="ribbon-offsetX" data-confetti="offsetX" type="number" min="-500" max="500" step="1"><input data-confettislider="offsetX" type="range" min="-500" max="500" step="1" aria-label="彩带左右位置 · 负数向左"></div>
@@ -155,12 +155,12 @@
    <div class="footer-actions"><button id="capture">保存当前画面</button><button id="fullscreen">全屏画面</button></div><p class="footer-note">点击画面依次查看四页结算。保存的参数仅保留在当前浏览器。</p>
   </aside>
  </main>
-</div><script src="art-98d2b01392.js"></script><script>(function(root){'use strict';
+</div><script src="art-07b22db6e6.js"></script><script>(function(root){'use strict';
 const FPS=60,clone=o=>JSON.parse(JSON.stringify(o)),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 // Legacy v3 track keys follow rank order, even when artwork changes color.
 const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'MVP 电磁干扰转场'};
 const track=(start,duration,fromX=0,easing='back',strength=.45)=>({start,duration,easing,strength,curve:[.22,1,.36,1],fromX,fromY:0,toX:0,toY:0,fromScale:1,toScale:1,rotation:0,fade:.22,pop:.045});
-const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,106,0,'linear'),curve:[1/3,0,2/3,1],toX:0,style:'mvp-mix'}}};
+const DEFAULTS={version:3,fps:FPS,background:true,maskOpacity:.8,veilOpacity:1,scores:[128600,128600,128600,128600],tracks:{title:track(2,25,-850,'back',.65),gold:track(12,21,-155),blue:track(16,21,-155),green:track(20,21,-155),red:track(24,21,-155),score1:track(27,43,0,'out'),score2:track(30,43,0,'out'),score3:track(33,43,0,'out'),score4:track(36,43,0,'out'),exit:{...track(163,73,0,'linear'),curve:[1/3,0,2/3,1],toX:0,style:'mvp-direct'}}};
 function validate(input){const c=clone(DEFAULTS),v=input||{},num=(x,base,min,max)=>typeof x==='number'&&Number.isFinite(x)?clamp(x,min,max):base;
  c.confetti={enabled:true,count:72,power:1,gravity:1,drag:1,offsetX:0,offsetY:0,size:1,speed:1,burstSpeed:1.7};const ribbons=v.confetti||{};if(typeof ribbons.enabled==='boolean')c.confetti.enabled=ribbons.enabled;for(const [key,min,max] of [['count',20,200],['power',.4,1.8],['gravity',.3,2],['drag',.35,2],['offsetX',-500,500],['offsetY',-500,500],['size',.3,2],['speed',.25,2],['burstSpeed',.5,3]])c.confetti[key]=num(ribbons[key],c.confetti[key],min,max);c.confetti.count=Math.round(c.confetti.count);
  c.sand={enabled:false};
@@ -170,9 +170,11 @@ function validate(input){const c=clone(DEFAULTS),v=input||{},num=(x,base,min,max
  if(key==='exit'){
   a.start=num(b.start,a.start,0,1200);
   // Old v3 presets keep their scheduling but cannot restore a different exit.
-  if(b.style!=='mvp-glow'&&b.style!=='mvp-mix')continue;
-  // Migrate the saved rate once. The new cut is 30 frames earlier.
-  a.duration=b.style==='mvp-glow'?num(b.duration,136,34,544)*106/136:num(b.duration,106,26.5,424);
+  // Preserve the chosen rate when loading presets from earlier timelines.
+  const span=b.style==='mvp-mix'?106:b.style==='mvp-glow'?136:b.style==='mvp-direct'?73:0;
+  if(!span)continue;
+  const duration=num(b.duration,span,span/4,span*4);
+  a.duration=span===73?duration:73*(duration/span);
   if(['linear','in','out','smooth','inOut','bezier'].includes(b.easing))a.easing=b.easing;
   if(Array.isArray(b.curve)&&b.curve.length===4)a.curve=b.curve.map((n,i)=>num(n,a.curve[i],0,1));
   continue;
@@ -596,12 +598,6 @@ window.SceneAssets={
   750,
   1624
  ],
- "tvNeon": [
-  79,
-  403,
-  599,
-  415
- ],
  "lock": [
   477,
   679,
@@ -631,12 +627,6 @@ window.SceneAssets={
   0,
   630,
   630
- ],
- "mvpBloom": [
-  79,
-  403,
-  599,
-  415
  ]
 };
 
@@ -645,18 +635,18 @@ window.SceneAssets={
 'use strict';
 const W=750,H=1624,clamp=x=>Math.max(0,Math.min(1,x)),unit=(frame,start,len)=>clamp((frame-start)/len);
 const ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,back=x=>1+(x-1)**2*(2.4*x-1);
-const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,427,258,0],targets=[0,0,166,82,84];
-const bleed=208,handoff=106,drop=93;
+const lerp=(a,b,u)=>a+(b-a)*u,pan=[0,0,427,258,0],targets=[0,0,133,82,84];
+const bleed=208,handoff=73,drop=60;
 function duration(p,c){return p===2?(c?.tracks.exit.duration??handoff)+60:p===5?17:targets[p]}
 // Anchor each cut independently. Custom timing can change the glide and
-// recoil without cutting short the CRT flash or the high-yellow interval.
+// recoil without cutting short the CRT flash or the ranking entrance.
 function phase(f,c){
  const t=c.tracks.exit;
  if(f>=t.duration)return handoff+(f-t.duration);
  // Resolve fractional playback rates exactly at authored frame boundaries.
  const u=Math.round(f*handoff/t.duration*1e8)/1e8;
- if(t.easing==='linear'||u<20||u>=90)return u;
- for(const [a,b] of [[20,32],[32,38],[38,45],[66,90]]){
+ if(t.easing==='linear'||u<20||u>=45)return u;
+ for(const [a,b] of [[20,32],[32,38],[38,45]]){
   if(u>=a&&u<b){
    const p=(u-a)/(b-a);
    return a+(b-a)*lerp(p,clamp(root.SettlementMotion.ease(p,t)),.8);
@@ -689,7 +679,7 @@ function titlePose(f){
  const u=unit(f,3,18),x=-812*(1-ease(u));
  return {x,y:0,progress:u,alpha:ease(unit(812+x,0,180)),scale:1,rotation:0,speed:812*6*u*(1-u)/18};
 }
-// First place lands at 106f. Draw a new permutation once per play, never per frame.
+// First place lands at 73f. Draw a new permutation once per play, never per frame.
 const podiumOrders=[[2,3,4],[2,4,3],[3,2,4],[3,4,2],[4,2,3],[4,3,2]];
 function nextPodium(previous,random=Math.random){
  const choices=podiumOrders.filter(order=>!previous||order.join()!==previous.order.join());
@@ -698,7 +688,7 @@ function nextPodium(previous,random=Math.random){
  order.forEach((rank,i)=>{starts[rank]=handoff+i*4+Math.floor(random()*2)});
  return {order:[...order],starts};
 }
-const scoreStop=160,flipStart=39,flipGap=6,flipLength=12;
+const scoreStop=127,flipStart=39,flipGap=6,flipLength=12;
 function createSlide(surf){
  const buffers=[surf(600,900),surf(600,900)];
  // Integrate positions across a horizontal shutter. A reduced intermediate
@@ -828,7 +818,9 @@ function create({canvas,images:im,firstPage,makeCanvas=()=>document.createElemen
   const side=i===2||i===3;
   const sc=1+(side?.30:following?.40:.55)*(1-ease(p))-.089*bounce;
   const dy=-(side?31:following?76:142)*(1-p*p)+13*bounce;
-  local(g,x+w/2,y+h*.57+dy,sc,sc,0,ease(unit(age,0,following?4:6)),()=>{
+  // The first frame after the cut already contains the champion.
+  const opacity=i===1?.38+.62*ease(unit(age,0,6)):ease(unit(age,0,following?4:6));
+  local(g,x+w/2,y+h*.57+dy,sc,sc,0,opacity,()=>{
    g.translate(0,dy);if(i===1)champion(g,age);else if(i===5)personal(g,age);else place(g,'hero'+i);score(g,i,f,start+dropFrames-1,end);
    if(i===5)place(g,'label');
   });
@@ -1033,29 +1025,12 @@ function create({canvas,images:im,firstPage,makeCanvas=()=>document.createElemen
   if(f<45)return -13*(1-ease(unit(f,38,7)));
   return 0;
  }
- // Full brightness uses the original PSD. Blend narrower halo profiles in a transparent buffer.
- const [badgeX0,badgeY0,badgeW,badgeH]=layout.tvNeon;
- const badgeBuffer=surf(badgeW,badgeH),badgeCtx=badgeBuffer.getContext('2d');
- function luminousMvp(g,f){
-  if(f<=66){place(g,'tvNeon');return}
-  const a=1-ease(unit(f,66,24)),level=8*a,low=Math.floor(level),fraction=level-low;
-  function layer(index,weight){
-   if(weight<=0)return;
-   badgeCtx.globalAlpha=weight;
-   if(index===8)badgeCtx.drawImage(im.tvNeon,0,0);
-   else badgeCtx.drawImage(im.mvpBloom,(index%4)*badgeW,Math.floor(index/4)*badgeH,badgeW,badgeH,0,0,badgeW,badgeH);
-  }
-  badgeCtx.clearRect(0,0,badgeW,badgeH);
-  badgeCtx.globalCompositeOperation='lighter';
-  layer(low,1-fraction);layer(low+1,fraction);
-  g.save();g.globalAlpha=a;g.drawImage(badgeBuffer,badgeX0,badgeY0);g.restore();
- }
- // At one second from the tap, cut both the scene and lettering together.
+ // Switch directly from the dotted badge to the first-place drop.
  function mvp(g,f,c,opt){
   g.resetTransform();g.globalAlpha=1;g.clearRect(0,0,W,H);
   if(f<30)television(g,f);
   if(f<18)return;
-  if(f<60){
+  if(f<drop){
    const blend=ease(unit(f,18,12));
    g.save();
    if(c.background){
@@ -1071,7 +1046,6 @@ function create({canvas,images:im,firstPage,makeCanvas=()=>document.createElemen
    return;
   }
   if(c.background)place(g,'tvVista');
-  if(f<90)luminousMvp(g,f);
  }
 
  // A damped double swing, a short rest, then a slow 2.6-second idle.
@@ -1165,7 +1139,7 @@ function edit(fn,record=true){const next=clone(clock.config);fn(next);const vali
 function setValue(node,value){if(document.activeElement!==node)node.value=fmt(value)}
 function curve(){const t=clock.config.tracks[selected],c=core.curveFor(t);graph=drag?drag.graph:{low:Math.min(-.12,c[1]-.12,c[3]-.12),high:Math.max(1.15,c[1]+.12,c[3]+.12)};const x=n=>32+n*240,y=n=>18+(graph.high-n)/(graph.high-graph.low)*165,point=(id,a,b)=>{$(id).setAttribute('cx',x(a));$(id).setAttribute('cy',y(b))};point('handle0',c[0],c[1]);point('handle1',c[2],c[3]);point('origin',0,0);point('end',1,1);$('zero').setAttribute('y',y(0)+3);$('one').setAttribute('y',y(1)+3);$('axes').setAttribute('d','M32 '+y(0)+'H272M32 '+y(1)+'H272M32 18V183M272 18V183');$('links').setAttribute('d','M32 '+y(0)+'L'+x(c[0])+' '+y(c[1])+'M272 '+y(1)+'L'+x(c[2])+' '+y(c[3]));$('path').setAttribute('d',Array.from({length:101},(_,i)=>(i?'L':'M')+x(i/100)+' '+y(core.ease(i/100,t))).join(''));$$('[data-curve]').forEach(n=>setValue(n,c[+n.dataset.curve]));}
 function syncFields(){syncMvp();document.querySelector('[for=easing]').textContent=selected==='exit'?'转场曲率 · 缓动曲线':'缓动曲线';const c=clock.config,t=c.tracks[selected],isScore=selected.startsWith('score'),tt=core.timing(c);$('component').value=selected;$$('[data-track]').forEach(n=>setValue(n,t[n.dataset.track]));$('easing').value=t.easing;$('strengthGroup').hidden=t.easing!=='back';setValue($('strengthSlider'),t.strength);$('transformFields').hidden=isScore||selected==='exit';$('easing').querySelector('[value=smooth]').hidden=selected!=='exit';$('scoreFields').hidden=!isScore;if(isScore)setValue($('scoreTarget'),c.scores[+selected.slice(5)-1]);$('trackTiming').textContent='第 '+fmt(t.start)+' → '+fmt(t.start+t.duration)+' 帧 · 持续 '+fmt(t.duration/60)+' 秒';setValue($('hold'),(tt.exitStart-tt.entryEnd)/60);setValue($('maskOpacity'),c.maskOpacity);setValue($('veilOpacity'),c.veilOpacity);$('background').checked=c.background;$$('[data-confetti]').forEach(n=>setValue(n,c.confetti[n.dataset.confetti]));$$('[data-confettislider]').forEach(n=>n.value=fmt(c.confetti[n.dataset.confettislider]));$('confettiEnabled').checked=c.confetti.enabled;$('ribbonTiming').textContent='第 '+fmt(c.tracks.title.start)+' 帧开始，与黄色标题入场第一帧同步。';for(const [key,row] of Object.entries(rows)){const a=c.tracks[key];row.button.setAttribute('aria-pressed',String(key===selected));row.bar.style.left=a.start/tt.total*100+'%';row.bar.style.width=a.duration/tt.total*100+'%';row.button.title=core.labels[key]+'：第 '+fmt(a.start)+' 帧，持续 '+fmt(a.duration)+' 帧'}curve();}
-function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'MVP 转场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'MVP 亮相，第一名落地':clock.frame>=tt.exitStart?'MVP 电磁干扰':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'电视干扰淡出时，网点 MVP 从左滑入，干扰停止时字标和背景同步切换，黄字原地淡出，辉光同步收窄。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewLeft','replayLeft','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
+function update(){if(chapter!==1){sceneStatus();return}const tt=core.timing(clock.config),ended=clock.frame>=clock.range[1]-1e-7;const title={full:'完整结算演示',entry:'入场动效调节',exit:'MVP 转场动效调节'}[mode];$('pageTitle').textContent=title;$('panelTitle').textContent=title;$('stateBadge').textContent=!ready?'准备中':clock.suspended||document.hidden?'已冻结':clock.playing?'播放中':ended?'预览完成':'已暂停';$('stateTitle').textContent=!ready?'正在准备设计稿':clock.frame>=tt.total?'第一名落地':clock.frame>=tt.exitStart?'MVP 电磁干扰':clock.frame>=tt.entryEnd?'入场已落稳，积分已定格':'标题与排行依次进入';$('stateDescription').textContent=mode==='entry'?'入场预览结束会停住，方便检查落位。修改参数后，点“从头预览”看新节奏。':mode==='exit'?'电视干扰淡出时，网点 MVP 从左滑入，干扰结束后直接进入四组排名。':'积分定格后，点击预览画面播放出场。';$('progress').style.width=clock.frame/tt.total*100+'%';$('scrub').max=tt.total;$('frame').max=tt.total;$('scrub').value=clock.frame;setValue($('frame'),clock.frame);$('total').textContent='全程 '+fmt(tt.total)+' 帧 · '+fmt(tt.total/60)+' 秒';$('play').textContent=clock.playing?'暂停预览':{entry:'预览入场',exit:'预览出场',full:'播放 / 继续'}[mode];for(const id of ['play','replay','playFull','stop','previous','next','playSelected','capture','viewLeft','replayLeft','previewConfetti'])$(id).disabled=!ready;prompt.hidden=!waiting;
  if(mode==='exit')mvpProgress();
  $('play').disabled=!ready||waiting;
  if(waiting){
@@ -1236,7 +1210,7 @@ function pageMode(n){
  for(const b of $$('[data-mode]'))b.setAttribute('aria-selected','false');
  $('pageTitle').textContent=chapters[n];
  $('sceneNext').textContent=n<4?'下一页 · '+chapters[n+1]:n===4?'返回战场':'重播完整结算';
- $('sceneCaption').textContent=['','','黄字淡出后，背景保持原位，标题与第一名同时入场。麦穗晃两下，停稳后轻摆。后三名随机跟进。','网点放射光随头像弹出，麦穗晃两下，停稳后轻摆，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
+ $('sceneCaption').textContent=['','','网点干扰结束，标题与第一名直接入场。麦穗晃两下，停稳后轻摆。后三名随机跟进。','网点放射光随头像弹出，麦穗晃两下，停稳后轻摆，个人积分跳至 38,070。','三条信息自上而下翻转半圈，每条间隔 0.1 秒，停稳后显示按钮。','点击「完整结算」可从第一页重新开始。'][n];
  $('sceneTimeline').hidden=n===5;
  $('sceneAdjust').hidden=n===5;
  $('pageReplay').hidden=n===5;
@@ -1309,31 +1283,31 @@ function panelMode(on){
  $('mvpPanel').hidden=!on;
  (on?$('mvpCurve'):$('curveHome')).append($('curveBlock'));
  if(on){
-  intro.textContent='队伍排名 → 四组 MVP　·　默认 106 帧，约 1.77 秒';
+  intro.textContent='队伍排名 → 四组 MVP　·　默认 73 帧，约 1.22 秒';
   $('pageKicker').textContent='主界面-方案1-结算 · 01 → 02';
  }
  inspector.scrollTop=0;
 }
 function syncMvp(){
- const t=clock.config.tracks.exit, v=106/t.duration;
+ const t=clock.config.tracks.exit, v=73/t.duration;
  $('mvpSpeed').value=v;
  $('mvpRate').textContent=fmt(v)+'×  ·  '+fmt(t.duration)+' 帧';
  for(const n of $$('[data-rate]'))n.setAttribute('aria-pressed',String(Math.abs(+n.dataset.rate-v)<.001));
  const m=selected==='exit';
  $('easing').querySelector('[value=back]').hidden=m;
- $('duration').min=m?26.5:1;$('duration').max=m?424:600;
+ $('duration').min=m?18.25:1;$('duration').max=m?292:600;
  for(const id of ['y1','y2']){$(id).min=m?0:-.75;$(id).max=m?1:2.5}
 }
 function mvpProgress(){
  const t=clock.config.tracks.exit,f=Math.max(0,clock.frame-t.start),v=SettlementScenes.phase(f,clock.config);
  $('mvpScrub').max=t.duration;$('mvpScrub').value=f;
  $('mvpTime').textContent=(f/60).toFixed(2)+' / '+(t.duration/60).toFixed(2)+' 秒';
- $('mvpPhase').textContent=v<10?'电视信号 · 展开':v<18?'电视信号 · 干扰':v<30?'背景交叠 · 字标滑入':v<45?'MVP · 滑入回弹':v<60?'MVP · 网点干扰':v<66?'MVP · 高亮辉光':v<90?'MVP · 辉光收窄与淡出':v<93?'结算 2 · 背景静止':v<106?'结算 2 · 排名入场':'第一名 · 落地';
+ $('mvpPhase').textContent=v<10?'电视信号 · 展开':v<18?'电视信号 · 干扰':v<30?'背景交叠 · 字标滑入':v<45?'MVP · 滑入回弹':v<60?'MVP · 网点干扰':v<73?'结算 2 · 排名入场':'第一名 · 落地';
  $('mvpPlay').textContent=clock.playing?'暂停':f>=t.duration?'播放':'继续';
 }
 function setMvpSpeed(v,record=true){
  const t=clock.config.tracks.exit,position=(clock.frame-t.start)/t.duration;
- edit(c=>c.tracks.exit.duration=106/v,record);
+ edit(c=>c.tracks.exit.duration=73/v,record);
  const next=clock.config.tracks.exit;
  seek(next.start+position*next.duration);
 }

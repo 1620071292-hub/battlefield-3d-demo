@@ -155,7 +155,7 @@
    <div class="footer-actions"><button id="capture">保存当前画面</button><button id="fullscreen">全屏画面</button></div><p class="footer-note">点击画面依次查看四页结算。保存的参数仅保留在当前浏览器。</p>
   </aside>
  </main>
-</div><script src="art-1f1e7ab570.js"></script><script>(function(root){'use strict';
+</div><script src="art-98d2b01392.js"></script><script>(function(root){'use strict';
 const FPS=60,clone=o=>JSON.parse(JSON.stringify(o)),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 // Legacy v3 track keys follow rank order, even when artwork changes color.
 const labels={title:'黄色标题 · 入场',gold:'蓝色排行 · 入场',blue:'金色排行 · 入场',green:'绿色排行 · 入场',red:'红色排行 · 入场',score1:'蓝队积分 · 跳分',score2:'金队积分 · 跳分',score3:'绿队积分 · 跳分',score4:'红队积分 · 跳分',exit:'MVP 电磁干扰转场'};
@@ -633,10 +633,10 @@ window.SceneAssets={
   630
  ],
  "mvpBloom": [
-  0,
-  320,
-  750,
-  580
+  79,
+  403,
+  599,
+  415
  ]
 };
 
@@ -1033,20 +1033,22 @@ function create({canvas,images:im,firstPage,makeCanvas=()=>document.createElemen
   if(f<45)return -13*(1-ease(unit(f,38,7)));
   return 0;
  }
- // Interpolate adjacent halo widths without moving the letter edges.
+ // Full brightness uses the original PSD. Blend narrower halo profiles in a transparent buffer.
+ const [badgeX0,badgeY0,badgeW,badgeH]=layout.tvNeon;
+ const badgeBuffer=surf(badgeW,badgeH),badgeCtx=badgeBuffer.getContext('2d');
  function luminousMvp(g,f){
-  const a=1-ease(unit(f,66,24));
-  const [x,y,w,h]=layout.mvpBloom,radius=7*a,low=Math.floor(radius),frac=radius-low;
-  function halo(index,weight){
+  if(f<=66){place(g,'tvNeon');return}
+  const a=1-ease(unit(f,66,24)),level=8*a,low=Math.floor(level),fraction=level-low;
+  function layer(index,weight){
    if(weight<=0)return;
-   g.globalAlpha=a*weight;
-   g.drawImage(im.mvpBloom,(index%4)*w/2,Math.floor(index/4)*h/2,w/2,h/2,x,y,w,h);
+   badgeCtx.globalAlpha=weight;
+   if(index===8)badgeCtx.drawImage(im.tvNeon,0,0);
+   else badgeCtx.drawImage(im.mvpBloom,(index%4)*badgeW,Math.floor(index/4)*badgeH,badgeW,badgeH,0,0,badgeW,badgeH);
   }
-  g.save();
-  g.globalCompositeOperation='lighter';
-  halo(low,1-frac);halo(low+1,frac);
-  g.restore();
-  g.save();g.globalAlpha=a;place(g,'tvNeon');g.restore();
+  badgeCtx.clearRect(0,0,badgeW,badgeH);
+  badgeCtx.globalCompositeOperation='lighter';
+  layer(low,1-fraction);layer(low+1,fraction);
+  g.save();g.globalAlpha=a;g.drawImage(badgeBuffer,badgeX0,badgeY0);g.restore();
  }
  // At one second from the tap, cut both the scene and lettering together.
  function mvp(g,f,c,opt){
